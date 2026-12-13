@@ -660,7 +660,7 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
   display: flex; align-items: center; gap: 14px; width: 100%;
   padding: 12px 16px 12px 12px; text-align: left; cursor: pointer;
   font: inherit; color: var(--tinta);
-  background: var(--papel); border: 2px solid var(--tinta); border-radius: 20px;
+  background: var(--fondo, var(--papel)); border: 2px solid var(--tinta); border-radius: 20px;
   box-shadow: var(--sombra-boton);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -669,7 +669,7 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
 .tarjeta-extra:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
 .tarjeta-extra-dibujo {
   flex: none; display: grid; place-items: center; width: 3.6em; height: 3.6em;
-  border: 2px solid var(--tinta); border-radius: 16px; transform: rotate(-3deg);
+  background: var(--papel); border: 2px solid var(--tinta); border-radius: 16px; transform: rotate(-3deg);
 }
 .tarjeta-extra-dibujo svg { width: 78%; height: 78%; }
 .tarjeta-extra-textos { flex: 1; display: grid; gap: 2px; }
@@ -677,3 +677,36 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
 .tarjeta-extra-texto { font-size: 0.85em; color: var(--tinta-cafe); line-height: 1.35; }
 .tarjeta-extra-flecha { flex: none; color: var(--naranja-texto); }
 @media (prefers-reduced-motion: reduce) { .tarjeta-extra, .tarjeta-extra:hover { transition: none; transform: none; } }
+
+
+/* ===== Bandas a lo ancho, solo color (corte recto), alternando beige y crema ===== */
+.banda {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw); /* sale del ancho del contenido y ocupa toda la pantalla */
+}
+.banda-dentro { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; }
+.banda-tibia { background: var(--papel-tibio); padding: 56px 0; }
+.banda-crema { background: var(--papel); padding: 64px 0; }
+.portada + .banda { margin-top: 48px; }
+
+.banda .tarjetas-extra { margin: 0; max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+
+.papel-y-lista { display: grid; gap: 24px; align-items: center; justify-items: center; }
+.banda-crema .tarjeta-lista { margin: 0; width: 100%; }
+.papel-flotando {
+  width: 170px; height: auto; transform: rotate(-8deg);
+  filter: drop-shadow(5px 8px 0 rgba(23, 23, 23, 0.12));
+  animation: flotar 6s ease-in-out infinite;
+}
+@keyframes flotar { 50% { transform: rotate(-6deg) translateY(-8px); } }
+@media (min-width: 800px) {
+  .papel-y-lista { grid-template-columns: 1fr 1fr; justify-items: stretch; }
+  .papel-flotando { width: 240px; justify-self: center; }
+  .banda-crema .tarjeta-lista { justify-self: end; max-width: 480px; }
+}
+@media (prefers-reduced-motion: reduce) { .papel-flotando { animation: none; } }
+
+/* Los doodles van sobre la banda beige, sin recuadro */
+.banda .doodles { background: none; border: none; border-radius: 0; margin: 0 auto; padding: 0 24px; }
+.banda-tibia:last-child { margin-bottom: -48px; } /* llega hasta el pie, sin franja crema en medio */

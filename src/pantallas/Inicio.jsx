@@ -5,6 +5,7 @@ import { FlechaMano, Nota, DoodlePostits, DoodleCrucigrama, DoodleLetra, DoodleV
 
 import { useTextos } from '../idioma'
 import TarjetaExtra from '../TarjetaExtra'
+import papel from '../assets/papel.svg'
 
 // Los textos están en src/textos.js (inicio.pasos e inicio.cosas), aquí solo el orden y los dibujos
 const ROMANOS = ['I', 'II', 'III', 'IV']
@@ -33,11 +34,6 @@ export default function Inicio({ alEmpezar, alVerMuro, alCrucigrama }) {
             </button>
           </div>
           <p className="aviso">{t.aviso}</p>
-          {/* Tarjetas secundarias: muro de logros y crucigrama */}
-          <div className="tarjetas-extra">
-            <TarjetaExtra Dibujo={DoodlePostits} fondo="#fff1b8" titulo={t.verMuro} texto={t.verMuroTexto} alTocar={alVerMuro} />
-            <TarjetaExtra Dibujo={DoodleCrucigrama} fondo="#d9f2df" titulo={todos.crucigrama.enlace} texto={todos.crucigrama.enlaceTexto} alTocar={alCrucigrama} />
-          </div>
         </div>
 
         <div className="portada-dibujo" aria-hidden="true">
@@ -52,23 +48,39 @@ export default function Inicio({ alEmpezar, alVerMuro, alCrucigrama }) {
         </div>
       </section>
 
-      {/* ---- Tarjeta con los pasos en números romanos ---- */}
-      <section className="tarjeta-lista">
-        <h2 className="tarjeta-titulo">
-          {t.tarjetaTitulo} <span className="acento">{t.tarjetaAcento}</span>
-        </h2>
-        <ol className="lista-romana">
-          {pasos.map((p) => (
-            <li key={p.numero}>
-              <span>{p.texto}</span>
-              <span className="romano" aria-hidden="true">{p.numero}</span>
-            </li>
-          ))}
-        </ol>
+      {/* ---- Banda beige: muro de logros y crucigrama ---- */}
+      <section className="banda banda-tibia">
+        <div className="banda-dentro">
+          <div className="tarjetas-extra">
+            <TarjetaExtra Dibujo={DoodlePostits} fondo="#fff1b8" titulo={t.verMuro} texto={t.verMuroTexto} alTocar={alVerMuro} />
+            <TarjetaExtra Dibujo={DoodleCrucigrama} fondo="#d9f2df" titulo={todos.crucigrama.enlace} texto={todos.crucigrama.enlaceTexto} alTocar={alCrucigrama} />
+          </div>
+        </div>
       </section>
 
-      {/* ---- Doodles dispersos con notas a mano ---- */}
-      <section className="doodles">
+      {/* ---- Banda crema: un papel flotando y los pasos en números romanos ---- */}
+      <section className="banda banda-crema">
+        <div className="banda-dentro papel-y-lista">
+          <img className="papel-flotando" src={papel} alt="" aria-hidden="true" />
+          <div className="tarjeta-lista">
+            <h2 className="tarjeta-titulo">
+              {t.tarjetaTitulo} <span className="acento">{t.tarjetaAcento}</span>
+            </h2>
+            <ol className="lista-romana">
+              {pasos.map((p) => (
+                <li key={p.numero}>
+                  <span>{p.texto}</span>
+                  <span className="romano" aria-hidden="true">{p.numero}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ---- Banda beige: doodles dispersos con notas a mano ---- */}
+      <section className="banda banda-tibia">
+      <div className="banda-dentro doodles">
         <h2 className="doodles-titulo">
           <Nota className="nota-centro">{t.notaMas}</Nota>
           {t.doodlesTitulo}
@@ -81,6 +93,7 @@ export default function Inicio({ alEmpezar, alVerMuro, alCrucigrama }) {
             </li>
           ))}
         </ul>
+      </div>
       </section>
     </>
   )
