@@ -1,0 +1,2 @@
+body { margin: 0; background: #FFF8EE; color: #2B2B2B; font-family: system-ui, sans-serif; }
+button:focus-visible { outline: 4px solid #E07A1F; outline-offset: 4px; }
