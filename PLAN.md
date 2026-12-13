@@ -1,8 +1,8 @@
-# 💛 Para todos: plan del proyecto
+# Para todos: plan del proyecto
 
 > Hackathon Bootcamp AWS de Código Facilito · **Reto 3: Impacto Social**
 > Equipo de 2 personas · Repo: `marinalili6814-web/para-todos`
-> ⏰ **Tiempo: hoy sábado (noche) y mañana domingo.**
+> **Tiempo: hoy sábado (noche) y mañana domingo.**
 
 Este documento es nuestra guía común. Si algo cambia, lo actualizamos aquí para que los dos veamos siempre lo mismo.
 
@@ -18,7 +18,7 @@ Muchas personas se quedan trabadas frente a una carta del banco, una planilla de
 ### Nuestra solución
 - **Paso a paso:** la app convierte el texto en pasos cortos, uno por pantalla, con voz.
 - **Acompañante con nombre y alma:** no es "un bot", es la *Tía Rosa* o *Don Lucho*, que hablan con cariño, sin juicio y sin prisa.
-- **Muro de logros:** cada trámite terminado se celebra ("Hoy alguien pagó su luz sola 🌱") para dar confianza.
+- **Muro de logros:** cada trámite terminado se celebra ("Hoy alguien pagó su luz sola") para dar confianza.
 - **Extra si da tiempo:** explicación en **kichwa** (lengua originaria).
 
 ### Por qué tiene impacto (lo que contamos al jurado)
@@ -43,18 +43,18 @@ Muchas personas se quedan trabadas frente a una carta del banco, una planilla de
 
 ## 3. Alcance (qué SÍ hacemos y qué NO)
 
-### ✅ Sí (lo que tiene que estar el domingo)
-1. Pantalla de inicio accesible (ya existe ✔️, solo cambian los botones)
+### Sí (lo que tiene que estar el domingo)
+1. Pantalla de inicio accesible (ya existe (listo), solo cambian los botones)
 2. Elegir acompañante (Tía Rosa o Don Lucho)
 3. **Escribir o pegar el texto**, o **contarlo con la voz** (dictado del navegador)
 4. Explicación simple: resumen + datos clave (fechas, montos, a quién llamar)
-5. Paso a paso con lectura en voz alta (🔊)
+5. Paso a paso con lectura en voz alta (botón "Escuchar")
 6. Muro de logros
 
-### ⭐ Si da tiempo (domingo en la tarde)
+### Si da tiempo (domingo en la tarde)
 - Explicación en kichwa (selector de idioma)
 
-### ❌ No
+### No
 - **Fotos ni archivos** (nada de cámara, subir imágenes ni Textract)
 - Cuentas de usuario / login
 - Voz con Polly (usamos la voz del navegador, que es gratis y ya funciona)
@@ -70,12 +70,12 @@ Muchas personas se quedan trabadas frente a una carta del banco, una planilla de
 
 | # | Pantalla | Qué ve la persona |
 |---|---|---|
-| 1 | **Inicio** | "Hola, estoy aquí para ayudarte 💛", 2 botones grandes: ✍️ **Escribir o pegar el texto** y 🎤 **Contarlo con mi voz**. Botón A+ |
+| 1 | **Inicio** | "Hola, estoy aquí para ayudarte ", 2 botones grandes: **Escribir o pegar el texto** y **Contarlo con mi voz**. Botón A+ |
 | 2 | **Elige tu acompañante** | Dos tarjetas grandes con ilustración, nombre y una frase. *Tía Rosa: "Tranquila, mijita, lo vemos juntas."* / *Don Lucho: "A ver, vamos con calma, paso por paso."* |
-| 3 | **Cuéntame** | Un cuadro de texto grande: "Pega aquí el mensaje o escribe qué tienes que hacer". Si eligió voz: botón 🎤 grande, el texto dictado va apareciendo en el cuadro y se puede corregir. Botón "Explícame" |
+| 3 | **Cuéntame** | Un cuadro de texto grande: "Pega aquí el mensaje o escribe qué tienes que hacer". Si eligió voz: botón de micrófono grande, el texto dictado va apareciendo en el cuadro y se puede corregir. Botón "Explícame" |
 | 4 | **Pensando…** | Animación suave + frase del acompañante: "Déjame leerlo con calma, un momentito…" |
-| 5 | **Explicación** | Qué es en 2–3 frases. Tarjetas: 📅 fechas, 💵 montos, 📞 a quién llamar, ⚠️ importante. Botón 🔊 y botón "Vamos paso a paso" |
-| 6 | **Paso a paso** | Un paso por pantalla, "Paso 2 de 4", texto corto, 🔊 leer, ◀ Anterior / Siguiente ▶. Al final: "¡Ya lo hice!" |
+| 5 | **Explicación** | Qué es en 2–3 frases. Tarjetas: fechas, montos, a quién llamar, importante. Botón "Escuchar" y botón "Vamos paso a paso" |
+| 6 | **Paso a paso** | Un paso por pantalla, "Paso 2 de 4", texto corto, "Escuchar", Anterior / Siguiente. Al final: "¡Ya lo hice!" |
 | 7 | **¡Lo lograste!** | Celebración del acompañante, tarjetita de logro y el **muro** con los logros de otras personas (anónimos) |
 
 **Reglas de diseño para todas las pantallas**
@@ -170,7 +170,7 @@ Es **lo más importante para no estorbarnos**. Lo acordamos hoy y no se cambia s
   "despedida": "¡Lo hiciste muy bien! Ya sabes que aquí estoy para la próxima."
 }
 ```
-- `datosClave[].tipo`: `"fecha" | "monto" | "contacto" | "alerta" | "otro"` (el frontend pone el ícono: 📅 💵 📞 ⚠️ 📌). Puede venir vacío.
+- `datosClave[].tipo`: `"fecha" | "monto" | "contacto" | "alerta" | "otro"` (el frontend pone un ícono de línea según el tipo). Puede venir vacío.
 - `pasos`: entre 2 y 6, cada `texto` de máximo ~30 palabras.
 
 **Si algo sale mal**
@@ -213,23 +213,23 @@ Los últimos 30, del más nuevo al más viejo.
 
 ## 7. Quién hace qué
 
-### 👩‍💻 Persona A: Marina · la experiencia (frontend)
+### ‍Persona A: Marina · la experiencia (frontend)
 
 - [x] Proyecto Vite + React y pantalla de inicio con A+
-- [ ] Cambiar los botones del inicio a ✍️ Escribir o pegar / 🎤 Contarlo con mi voz
+- [ ] Cambiar los botones del inicio a Escribir o pegar / Contarlo con mi voz
 - [ ] `src/api.js` + `src/datos/ejemplo-explicacion.json` (sección 6.4)
 - [ ] Manejar las pantallas con un estado sencillo (`pantalla` en `useState`), sin React Router
 - [ ] `src/acompanantes.js`: Tía Rosa y Don Lucho (nombre, emoji o imagen, color, frases de saludo/espera/ánimo/celebración)
 - [ ] Pantalla "Elige tu acompañante"; el acompañante aparece arriba en las demás pantallas (carita + globo)
-- [ ] Pantalla "Cuéntame": cuadro de texto grande + botón 🎤 que dicta con `SpeechRecognition` (`lang = 'es-EC'`)
+- [ ] Pantalla "Cuéntame": cuadro de texto grande + botón de micrófono que dicta con `SpeechRecognition` (`lang = 'es-EC'`)
 - [ ] Pantalla "Pensando…" con frases del acompañante
 - [ ] Explicación: saludo, resumen y tarjetas de `datosClave`
-- [ ] Paso a paso: un paso por pantalla, "Paso X de N", barra de progreso, Anterior/Siguiente, 🔊 con `speechSynthesis` (velocidad 0.9)
+- [ ] Paso a paso: un paso por pantalla, "Paso X de N", barra de progreso, Anterior/Siguiente, "Escuchar" con `speechSynthesis` (velocidad 0.9)
 - [ ] Pantalla de error amable usando `mensaje`
 - [ ] "¡Lo lograste!" + nombre opcional + muro de logros
 - [ ] Probar en el celular con Chrome y con letra grande
 
-### 🧑‍💻 Persona B: compañero · el cerebro (AWS + IA)
+### ‍Persona B: compañero · el cerebro (AWS + IA)
 
 - [ ] Cuenta AWS lista y **presupuesto de USD 5 con alertas** (Clase 2)
 - [ ] Región con Bedrock + Claude (ej. `us-east-1`) y acceso al modelo activado
@@ -262,11 +262,11 @@ Los últimos 30, del más nuevo al más viejo.
 ### Mañana, domingo
 | Hora (aprox.) | Marina | Compañero |
 |---|---|---|
-| 9:00 – 12:00 | "Pensando…", Explicación, Paso a paso con 🔊 | Lambda `explicar` + API Gateway + CORS |
-| 12:00 – 14:00 | 🔌 **Conectar juntos**: poner la URL real y probar con textos reales | |
+| 9:00 – 12:00 | "Pensando…", Explicación, Paso a paso con botón "Escuchar" | Lambda `explicar` + API Gateway + CORS |
+| 12:00 – 14:00 | **Conectar juntos**: poner la URL real y probar con textos reales | |
 | 14:00 – 17:00 | "¡Lo lograste!" + muro de logros, pulir accesibilidad | DynamoDB + Lambda `logros` · Publicar en Amplify |
 | 17:00 – 18:00 | Extra: selector de idioma (kichwa) | Extra: prompt en kichwa |
-| 18:00 → | 🎬 Probar en celulares, ensayar la demo 3 veces, grabar video de respaldo, README | |
+| 18:00 → | Probar en celulares, ensayar la demo 3 veces, grabar video de respaldo, README | |
 
 Si a las 14:00 AWS todavía no responde, **no pelear con eso**: la demo va con datos de ejemplo y se explica la arquitectura con un dibujo.
 
@@ -311,10 +311,10 @@ git push
 
 1. **El problema (30 s).** "Ella es Carmen, tiene 63 años. Le llegó este mensaje del banco y no entiende qué le piden. Le da vergüenza preguntar otra vez a sus hijos."
 2. **Elige a su acompañante (20 s).** Carmen elige a la Tía Rosa. "No es un robot, le habla como su familia."
-3. **Lo cuenta con su voz (30 s).** Tocar 🎤 y decir: "Me llegó un mensaje del banco que dice que mi tarjeta tiene un saldo vencido y no sé qué hacer." (o pegar el mensaje)
-4. **La explicación (40 s).** Resumen en 2 frases + tarjetas: fecha, monto, a quién llamar. Tocar 🔊 para que se escuche.
+3. **Lo cuenta con su voz (30 s).** Tocar "Contarlo con mi voz" y decir: "Me llegó un mensaje del banco que dice que mi tarjeta tiene un saldo vencido y no sé qué hacer." (o pegar el mensaje)
+4. **La explicación (40 s).** Resumen en 2 frases + tarjetas: fecha, monto, a quién llamar. Tocar "Escuchar" para que se escuche.
 5. **Paso a paso (30 s).** Mostrar 2 pasos con Anterior/Siguiente y la letra grande (A+).
-6. **El logro (20 s).** "¡Ya lo hice!" → celebración → aparece en el muro "Hoy Carmen entendió su mensaje del banco 🌱".
+6. **El logro (20 s).** "¡Ya lo hice!" → celebración → aparece en el muro "Hoy Carmen entendió su mensaje del banco".
 7. **Por dentro (20 s).** React en Amplify → API Gateway → Lambda → Bedrock (Claude); logros en DynamoDB; el texto no se guarda.
 8. **Cierre (10 s).** "Para todos: porque entender un trámite no debería depender de tener a alguien al lado."
 
@@ -333,3 +333,7 @@ git push
 | Error de CORS al conectar | CORS en API Gateway con `localhost:5173` y el dominio de Amplify |
 | No llegamos con AWS | Demo con datos de ejemplo + muro en `localStorage` |
 | Falla el internet en la demo | Video grabado de respaldo |
+
+---
+
+**Regla de estilo:** la app no usa emojis. Para lo visual usamos íconos de línea simples (`src/iconos.jsx`) o solo texto.

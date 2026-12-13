@@ -1,18 +1,20 @@
-/* ===== Colores y estilo de "Para todos" =====
-   Inspirado en DESIGN.md: papel crema, tinta oscura y un solo acento naranja.
+/* ===== Estilo de "Para todos" =====
+   Basado en DESIGN.md: papel crema, tinta oscura, notas a mano en naranja,
+   títulos gruesos redondeados en minúscula, botones píldora con borde.
    Ajustado para accesibilidad: letra grande y buen contraste. */
 :root {
-  --papel: #fdfbf9;        /* fondo: papel crema */
-  --papel-tibio: #f7efe9;  /* tarjetas */
-  --tinta: #171717;        /* texto, bordes y botones */
-  --tinta-cafe: #2b1a07;   /* títulos */
-  --naranja: #ff6f1e;      /* acento (solo fondos y subrayados) */
-  --naranja-oscuro: #b84506; /* naranja para TEXTO: se lee bien sobre crema */
-  --sombra-boton: rgba(0, 0, 0, 0.25) 0 2px 3px 0;
+  --papel: #fdfbf9;          /* fondo crema */
+  --papel-tibio: #f7efe9;    /* tarjetas */
+  --tinta: #171717;          /* texto, bordes y botones */
+  --tinta-cafe: #2b1a07;     /* títulos */
+  --naranja: #ff6f1e;        /* plumón: pie, subrayados */
+  --naranja-texto: #b84506;  /* naranja para letras (se lee bien sobre crema) */
+  --sombra-boton: rgba(0, 0, 0, 0.25) 0 1px 3px 0;
   --sombra-tarjeta: rgba(0, 0, 0, 0.06) 0 2px 20px 0;
 
-  --letra-titulo: 'Fraunces', Georgia, serif;
-  --letra-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --letra-titulo: 'Fredoka', 'Nunito', system-ui, sans-serif;  /* gruesa y redondeada */
+  --letra-texto: 'Lora', Georgia, serif;                       /* texto con serif */
+  --letra-mano: 'Caveat', 'Comic Sans MS', cursive;            /* notas a mano */
 }
 
 * { box-sizing: border-box; }
@@ -25,106 +27,161 @@ body {
   line-height: 1.5;
 }
 
-/* Contorno bien visible al navegar con teclado */
-:focus-visible { outline: 4px solid var(--naranja-oscuro); outline-offset: 4px; }
+:focus-visible { outline: 4px solid var(--naranja-texto); outline-offset: 4px; }
 
 /* ===== Página ===== */
-.pagina {
-  font-size: 22px;            /* tamaño normal */
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-.pagina.grande { font-size: 30px; }   /* con A+ todo crece */
+.pagina { font-size: 21px; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+.pagina.grande { font-size: 28px; }   /* A+ agranda todo */
 
-.contenido {
-  flex: 1;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px;
-}
+.contenido { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px 24px 48px; }
 
-.barra {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px;
-}
-.marca { font-family: var(--letra-titulo); font-weight: 600; font-size: 1.1em; color: var(--tinta-cafe); }
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1100px; width: 100%; margin: 0 auto; }
+.marca { font-family: var(--letra-titulo); font-weight: 700; font-size: 1.3em; color: var(--tinta-cafe); }
 
-/* ===== Textos ===== */
-.titulo {
+/* ===== Títulos y textos ===== */
+.titulo-grande {
   font-family: var(--letra-titulo);
-  font-weight: 600;
-  font-size: 2.2em;
-  line-height: 1.1;
+  font-weight: 700;
+  font-size: 2.7em;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: var(--tinta-cafe);
-  margin: 0.6em 0 0.3em;
+  margin: 0 0 0.35em;
 }
-.subtitulo { font-size: 1.15em; margin: 0 0 1.2em; }
+.bajada { font-size: 1.15em; line-height: 1.45; margin: 0 0 1.2em; max-width: 30em; }
+.acento { color: var(--naranja-texto); }
 
-/* Palabra resaltada con subrayado de plumón */
-.resaltado {
-  color: var(--naranja-oscuro);
-  text-decoration: underline;
-  text-decoration-color: var(--naranja);
-  text-decoration-thickness: 4px;
-  text-underline-offset: 6px;
+/* Nota manuscrita en naranja */
+.nota {
+  font-family: var(--letra-mano);
+  font-weight: 700;
+  font-size: 1.35em;
+  line-height: 1;
+  color: var(--naranja-texto);
 }
+.nota-saludo { display: block; margin: 0.8em 0 0.15em; transform: rotate(-3deg); transform-origin: left; }
+.nota-junto { display: inline-block; white-space: nowrap; font-size: 1.15em; transform: rotate(-7deg) translateY(-0.35em); margin-left: 0.2em; }
 
-/* ===== Botones ===== */
-.boton {
-  display: flex;
+.flecha-mano { color: var(--tinta); }
+
+/* ===== Botón píldora ===== */
+.pildora {
+  display: inline-flex;
   align-items: center;
-  gap: 0.6em;
-  width: 100%;
-  min-height: 72px;
-  margin: 0 0 16px;
-  padding: 0.7em 1.2em;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 64px;
+  padding: 0.55em 1.4em;
   font-family: var(--letra-texto);
-  font-size: 1.2em;
+  font-size: 1.05em;
   font-weight: 600;
-  text-align: left;
   color: var(--tinta);
   background: var(--papel);
-  border: 3px solid var(--tinta);
+  border: 2.5px solid var(--tinta);
   border-radius: 20px;
   box-shadow: var(--sombra-boton);
   cursor: pointer;
 }
-.boton:hover { background: var(--papel-tibio); }
-.boton:active { transform: translateY(2px); box-shadow: none; }
-.boton .icono { font-size: 1.4em; }
+.pildora:hover { background: var(--papel-tibio); }
+.pildora:active { transform: translateY(1px); box-shadow: none; }
+.pildora-chica { min-height: 48px; font-size: 18px; padding: 8px 18px; }
+.pildora[aria-pressed="true"] { background: var(--papel-tibio); }
+.pildora-grande { min-height: 72px; font-size: 1.15em; }
 
-.boton-chico {
-  font-family: var(--letra-texto);
-  font-size: 18px;
-  font-weight: 600;
-  padding: 10px 20px;
-  color: var(--tinta);
+.acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.aviso { font-size: 0.9em; margin: 12px 0 0; color: var(--tinta-cafe); }
+
+/* ===== Portada (asimétrica) ===== */
+.portada { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+.portada-dibujo { position: relative; height: 340px; }
+
+.sticker {
+  display: flex; align-items: flex-end; justify-content: center;
+  border: 2.5px solid var(--tinta);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.sticker img { width: 80%; height: auto; display: block; }
+.sticker-grande { position: absolute; width: 280px; height: 280px; right: 8%; top: 20px; transform: rotate(-7deg); }
+.sticker-chico  { position: absolute; width: 170px; height: 170px; left: 0; bottom: 0; transform: rotate(9deg); }
+.nota-dibujo { position: absolute; left: 4%; top: 10px; transform: rotate(-8deg); }
+.flecha-dibujo { position: absolute; left: 22%; top: 44px; }
+
+@media (min-width: 860px) {
+  .pagina { font-size: 22px; }
+  .portada { grid-template-columns: 1.1fr 1fr; min-height: 70vh; }
+  .titulo-grande { font-size: 4.2em; }
+  .portada-dibujo { height: 480px; }
+  .sticker-grande { width: 380px; height: 380px; }
+  .sticker-chico { width: 210px; height: 210px; }
+}
+
+/* ===== Tarjeta con números romanos ===== */
+.tarjeta-lista {
+  max-width: 560px;
+  margin: 56px 0;
   background: var(--papel);
   border: 2px solid var(--tinta);
+  border-radius: 12px;
+  box-shadow: var(--sombra-tarjeta);
+  overflow: hidden;
+}
+.tarjeta-titulo { font-family: var(--letra-texto); font-weight: 400; font-size: 1.5em; line-height: 1.2; margin: 0; padding: 24px; color: var(--tinta-cafe); }
+.lista-romana { list-style: none; margin: 0; padding: 0; }
+.lista-romana li {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 24px;
+  border-top: 1.5px solid var(--tinta);
+}
+.lista-romana li:first-child { color: var(--naranja-texto); background: var(--papel-tibio); }
+.romano { font-family: var(--letra-texto); font-weight: 600; }
+
+/* ===== Doodles dispersos ===== */
+.doodles { margin: 40px 0 24px; }
+.doodles-titulo { font-family: var(--letra-texto); font-weight: 400; font-size: 1.5em; text-align: center; color: var(--tinta-cafe); margin: 0 0 32px; }
+.nota-centro { display: block; font-size: 0.9em; transform: rotate(-3deg); }
+.doodles-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 16px; }
+.doodle { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; color: var(--tinta); }
+.doodle-texto { font-family: var(--letra-mano); font-weight: 600; font-size: 1.3em; line-height: 1.05; max-width: 9em; }
+.doodle-0 { transform: rotate(-6deg); }
+.doodle-1 { transform: rotate(5deg) translateY(20px); }
+.doodle-2 { transform: rotate(-3deg); }
+.doodle-3 { transform: rotate(7deg) translateY(16px); }
+.doodle-4 { transform: rotate(-8deg); }
+.doodle-5 { transform: rotate(4deg) translateY(12px); }
+@media (min-width: 860px) { .doodles-lista { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===== Elegir acompañante ===== */
+.lista-acompanantes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin: 8px 0 28px; max-width: 760px; }
+.tarjeta-acompanante {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 24px 16px;
+  font-family: var(--letra-texto); font-size: 1em; color: var(--tinta);
+  background: var(--papel);
+  border: 2.5px solid var(--tinta);
   border-radius: 20px;
-  box-shadow: var(--sombra-boton);
+  box-shadow: var(--sombra-tarjeta);
   cursor: pointer;
 }
-.boton-chico[aria-pressed="true"] { background: var(--papel-tibio); }
+.tarjeta-acompanante:hover { background: var(--papel-tibio); }
+.tarjeta-acompanante.elegida { background: var(--papel-tibio); border-width: 4px; border-color: var(--naranja-texto); }
+.tarjeta-acompanante .sticker { width: 190px; height: 190px; transform: rotate(-5deg); }
+.tarjeta-acompanante:nth-child(2) .sticker { transform: rotate(6deg); }
+.nombre-acompanante { font-family: var(--letra-titulo); font-weight: 700; font-size: 1.6em; color: var(--tinta-cafe); line-height: 1.1; margin-top: 8px; }
+.frase-acompanante { font-style: italic; text-align: center; }
+.marca-elegida { display: inline-flex; align-items: center; gap: 6px; font-family: var(--letra-mano); font-weight: 700; font-size: 1.4em; color: var(--naranja-texto); }
 
-/* ===== Tarjeta ===== */
-.tarjeta {
-  background: var(--papel-tibio);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: var(--sombra-tarjeta);
-}
+.confirmar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.confirmar-nota { display: inline-flex; align-items: center; gap: 4px; }
 
 /* ===== Pie naranja ===== */
 .pie {
   background: var(--naranja);
   color: var(--tinta);
   border-radius: 56px 56px 0 0;
-  padding: 28px 24px;
+  padding: 32px 24px;
   text-align: center;
-  font-weight: 600;
+  font-family: var(--letra-titulo);
+  font-weight: 700;
+  font-size: 1.3em;
 }
