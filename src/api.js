@@ -8,6 +8,7 @@ import ejemploQu from './datos/ejemplo-explicacion-qu.json'
 import ejemploNah from './datos/ejemplo-explicacion-nah.json'
 import ejemploYua from './datos/ejemplo-explicacion-yua.json'
 import { textosPara } from './idioma'
+import { crucigramaLocal } from './datos/crucigramas'
 
 // Ejemplos para trabajar sin AWS. Si un idioma no tiene ejemplo, se usa el de español.
 const ejemplos = { es: ejemploEs, en: ejemploEn, pt: ejemploPt, qu: ejemploQu, nah: ejemploNah, yua: ejemploYua }
@@ -121,4 +122,27 @@ export async function leerLogros() {
   } catch {
     return { ok: true, logros: [] }
   }
+}
+
+// POST /crucigrama: la IA inventa palabras y pistas nuevas (así siempre hay variedad).
+// Devuelve { titulo, palabras: [{ palabra, pista }] }. El frontend las acomoda en la grilla.
+// Sin AWS, o si la IA falla o manda algo raro, usamos un crucigrama de respaldo (src/datos/crucigramas.js).
+export async function crucigrama(tema, idioma = 'es', anterior) {
+  if (!usandoEjemplo) {
+    try {
+      const r = await fetch(`${API}/crucigrama`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tema, idioma }),
+      })
+      const datos = await r.json()
+      const palabras = (datos.palabras || []).filter((p) => typeof p.palabra === 'string' && typeof p.pista === 'string')
+      if (datos.ok && palabras.length >= 4) return { titulo: datos.titulo || '', palabras, deLaIA: true }
+    } catch {
+      // seguimos con el de respaldo
+    }
+  } else {
+    await esperar(600) // un ratito, para que se vea "Armando tu crucigrama…"
+  }
+  return crucigramaLocal(tema, idioma, anterior)
 }

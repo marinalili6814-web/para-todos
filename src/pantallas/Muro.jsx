@@ -4,7 +4,8 @@ import { acompanantes } from '../acompanantes'
 import { leerLogros } from '../api'
 import { useIdioma, useTextos } from '../idioma'
 import { infoIdioma } from '../idiomas'
-import { Nota, DoodleEstrella, DoodleCorazon, DoodleChispa, DoodleCheck } from '../dibujos'
+import { Nota, DoodleEstrella, DoodleCorazon, DoodleChispa, DoodleCheck, DoodleCrucigrama } from '../dibujos'
+import TarjetaExtra from '../TarjetaExtra'
 import pasto from '../assets/pasto.svg'
 import { IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
 
@@ -35,7 +36,7 @@ function cuando(fecha, t, idioma) {
   return t.elDia(d.toLocaleDateString(infoIdioma(idioma).voz, { day: 'numeric', month: 'long' }))
 }
 
-export default function Muro({ alOtroPapel, alInicio }) {
+export default function Muro({ alOtroPapel, alInicio, alCrucigrama }) {
   const [logros, setLogros] = useState(null)
   const idioma = useIdioma()
   const todos = useTextos()
@@ -82,6 +83,12 @@ export default function Muro({ alOtroPapel, alInicio }) {
         <button className="pildora pildora-grande" onClick={alInicio}>
           <IconoFlechaIzquierda /> {t.volverInicio}
         </button>
+      </div>
+
+      {/* Algo para relajarse después del trámite */}
+      <div className="tarjetas-extra">
+        <TarjetaExtra Dibujo={DoodleCrucigrama} fondo="#d9f2df" titulo={todos.crucigrama.enlace}
+          texto={todos.crucigrama.enlaceTexto} alTocar={alCrucigrama} />
       </div>
     </>
   )

@@ -46,6 +46,7 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 7. **Paso a paso**: un paso por pantalla, "paso 2 de 4", barra de avance, *Anterior / Siguiente / Escuchar* y una lista con números romanos para saltar a cualquier paso.
 8. **¡Lo lograste!**: celebración y un post-it con el logro ("Hoy, Carmen pagó su planilla de luz"). El nombre es opcional.
 9. **Muro de logros**: post-its de personas que lo lograron, para dar confianza a la próxima persona. Sin datos personales.
+10. **Para despejarte**: un crucigrama cortito con palabras fáciles (comida, animales, refranes, trámites), casillas grandes, botón *Dame una pista* y felicitación del acompañante. La IA inventa uno nuevo cada vez; sin conexión usa crucigramas guardados.
 
 | Explicación | Paso a paso | Muro de logros |
 |---|---|---|
@@ -54,7 +55,7 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 ### Accesibilidad
 
 - **Idioma**: selector arriba (español, inglés, portugués, kichwa, náhuatl y maya). La primera vez usa el idioma del navegador y luego lo recuerda. Toda la interfaz, la voz, el micrófono y la respuesta de la IA cambian de idioma.
-- **Voz**: lectura en voz alta y dictado con las APIs del navegador (`speechSynthesis` y `SpeechRecognition`). Funciona mejor en Chrome y Edge. En kichwa, náhuatl y maya no existe voz en los navegadores: se usa la voz en español y la app lo dice con honestidad. Las traducciones a lenguas originarias son borradores que deben revisar hablantes nativos.
+- **Voz**: lectura en voz alta y dictado con las APIs del navegador (`speechSynthesis` y `SpeechRecognition`). Funciona mejor en Edge y Chrome. Tía Rosa habla con voz de mujer y Don Lucho con voz de hombre (si el navegador no tiene ese tipo de voz, se cambia el tono). En kichwa, náhuatl y maya no existe voz en los navegadores: se usa la voz en español y la app lo dice con honestidad. Las traducciones a lenguas originarias son borradores que deben revisar hablantes nativos.
 - **Letra**: 5 tamaños con A– y A+, y todo el diseño crece con la letra.
 - **Mano que sigue al mouse** (solo en computadora): señala con claridad lo que vas a tocar. No bloquea clics, se esconde al usar el teclado y se puede quitar.
 - **Teclado y lector de pantalla**: botones con texto y `aria-label`, foco visible, tutorial como diálogo accesible (Esc para saltar).
@@ -108,7 +109,8 @@ flowchart LR
 | **Amazon CloudWatch** | Logs de las Lambdas para revisar errores. |
 | **AWS IAM** | Roles con permisos mínimos: cada Lambda solo puede hacer lo que necesita. |
 | **AWS Budgets** | Presupuesto con alerta para que el gasto no se pase. |
-| **Amazon Polly** (opcional) | Voz más natural en lugar de la voz del navegador. |
+| **AWS Lambda** `crucigrama` (opcional) | Pide a Bedrock palabras y pistas nuevas para el crucigrama y las guarda en DynamoDB (tabla `Crucigramas`) para reusarlas. |
+| **Amazon Polly** (opcional) | Voz neural más natural: Tía Rosa con voz de mujer (Lupe, Mia, Joanna, Camila) y Don Lucho con voz de hombre (Pedro, Andrés, Matthew, Thiago). |
 
 > _PENDIENTE: completar con lo que quede realmente desplegado (región, modelo exacto de Bedrock, nombre de las funciones y capturas de la consola)._
 
@@ -161,6 +163,8 @@ Respuesta:
 
 **`GET /logros`** responde `{ "ok": true, "logros": [ ... ] }` con los últimos 30.
 
+**`POST /crucigrama`** envía `{ "tema", "idioma" }` y responde `{ "ok": true, "titulo", "palabras": [{ "palabra", "pista" }] }`. La web acomoda las palabras en la grilla.
+
 El detalle completo está en [PLAN.md](PLAN.md), sección 6.
 
 ---
@@ -184,6 +188,8 @@ Abre http://localhost:5173 en Chrome.
 
 ```bash
 VITE_API_URL=https://xxxxxxxx.execute-api.us-east-1.amazonaws.com
+# opcional: voces de Amazon Polly (necesita la ruta POST /voz)
+VITE_VOZ_POLLY=si
 ```
 
 El archivo `.env` está en `.gitignore`, así que no se sube a GitHub. En Amplify, la misma variable se pone en la configuración del proyecto.
@@ -216,10 +222,11 @@ src/
 ├── ManoCursor.jsx       mano que sigue al mouse
 ├── dibujos.jsx          notas a mano, flechas y dibujitos
 ├── iconos.jsx           íconos de línea
-├── datos/               respuestas de ejemplo (una por idioma)
+├── crucigrama/          acomoda las palabras en la grilla
+├── datos/               respuestas de ejemplo y crucigramas de respaldo
 └── pantallas/           Inicio, Elegir acompañante, Cuéntame,
                          Pensando, Explicación, Paso a paso,
-                         Celebración y Muro
+                         Celebración, Muro y Crucigrama
 ```
 
 ---

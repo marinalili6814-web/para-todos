@@ -74,3 +74,21 @@ export const DoodleCheck = () => (
     <path d="M9 25 C 13 28, 16 32, 19 37 C 24 26, 31 16, 41 9" />
   </Doodle>
 )
+// Dos post-its encimados con una estrellita (muro de logros)
+export const DoodlePostits = () => (
+  <Doodle>
+    <path d="M6 13 L27 9.5 L30.5 30 L9.5 33.5 Z" />
+    <path d="M17 17 L40.5 16 L41.5 39.5 L18 40.5 Z" fill="var(--papel)" />
+    <path d="M29.5 21.5 L31.6 26 L36.4 26.4 L32.7 29.5 L33.8 34.2 L29.5 31.7 L25.3 34.2 L26.4 29.5 L22.7 26.4 L27.5 26 Z" />
+    <path d="M10 17.5 L20 16" />
+  </Doodle>
+)
+// Cuadrícula de crucigrama con un lápiz (para despejarte)
+export const DoodleCrucigrama = () => (
+  <Doodle>
+    <path d="M6 8 L15 8 L15 17 L6 17 Z" /><path d="M15 8 L24 8 L24 17 L15 17" /><path d="M24 8 L33 8 L33 17 L24 17" />
+    <path d="M15 17 L15 26 L24 26 L24 17" /><path d="M15 26 L15 35 L24 35 L24 26" />
+    <path d="M8.5 14 L10.5 11 L12.5 14" /><path d="M17.5 23 L19.5 20 L21.5 23 M18.3 21.8 L20.7 21.8" />
+    <path d="M44 22 L30 40 L26 42 L27 37.5 L41 19.5 Z" /><path d="M38.5 22.5 L41.5 25" />
+  </Doodle>
+)

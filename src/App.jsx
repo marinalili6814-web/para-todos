@@ -8,11 +8,12 @@ import Explicacion from './pantallas/Explicacion'
 import PasoAPaso from './pantallas/PasoAPaso'
 import Celebracion from './pantallas/Celebracion'
 import Muro from './pantallas/Muro'
+import Crucigrama from './pantallas/Crucigrama'
 import { explicar } from './api'
 import Tutorial from './Tutorial'
 import { BotonVoz, BotonesLetra, BotonMano, SelectorIdioma } from './Controles'
 import { NIVELES_LETRA, NIVEL_NORMAL } from './letra'
-import { hayVoz, callar, usarIdiomaDeVoz } from './voz'
+import { hayVoz, callar, usarIdiomaDeVoz, usarAcompananteDeVoz } from './voz'
 import { idiomaInicial, infoIdioma } from './idiomas'
 import { IdiomaContext, textosPara } from './idioma'
 import ManoCursor from './ManoCursor'
@@ -43,10 +44,19 @@ function App() {
 
   // ¿Se está mostrando el mini tutorial?
   const [tutorial, setTutorial] = useState(false)
-  // En qué pantalla estamos: 'inicio' | 'elegir' | 'narracion' | 'cuentame' | 'pensando' | 'explicacion' | 'pasos' | 'logro' | 'muro'
+  // En qué pantalla estamos: 'inicio' | 'elegir' | 'narracion' | 'cuentame' | 'pensando' | 'explicacion' | 'pasos' | 'logro' | 'muro' | 'crucigrama'
   const [pantalla, setPantalla] = useState('inicio')
+  // A qué pantalla vuelve el crucigrama (se puede abrir desde el inicio o desde el muro)
+  const [volverDesdeCrucigrama, setVolverDesdeCrucigrama] = useState('inicio')
+  function abrirCrucigrama(desde) {
+    setVolverDesdeCrucigrama(desde)
+    setPantalla('crucigrama')
+  }
+
   // 'rosa' o 'lucho' (se recuerda para la próxima vez)
   const [acompanante, setAcompanante] = useState(localStorage.getItem('acompanante'))
+  // La voz cambia según quién acompaña: Tía Rosa = voz de mujer, Don Lucho = voz de hombre
+  usarAcompananteDeVoz(acompanante)
 
   // Leer en voz alta: null = todavía no preguntamos, true = sí, false = no
   const guardada = localStorage.getItem('narracion')
@@ -135,7 +145,7 @@ function App() {
 
       <main className="contenido" key={pantalla}>
         {pantalla === 'inicio' && (
-          <Inicio alEmpezar={empezar} alVerMuro={() => setPantalla('muro')} />
+          <Inicio alEmpezar={empezar} alVerMuro={() => setPantalla('muro')} alCrucigrama={() => abrirCrucigrama('inicio')} />
         )}
 
         {pantalla === 'elegir' && (
@@ -209,6 +219,15 @@ function App() {
           <Muro
             alOtroPapel={() => { setTexto(''); setResultado(null); setPantalla(acompanante ? 'cuentame' : 'elegir') }}
             alInicio={() => setPantalla('inicio')}
+            alCrucigrama={() => abrirCrucigrama('muro')}
+          />
+        )}
+
+        {pantalla === 'crucigrama' && (
+          <Crucigrama
+            acompanante={acompanante}
+            narracion={narracion === true}
+            alVolver={() => setPantalla(volverDesdeCrucigrama)}
           />
         )}
       </main>

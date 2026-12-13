@@ -57,7 +57,7 @@ Muchas personas se quedan trabadas frente a una carta del banco, una planilla de
 ### No
 - **Fotos ni archivos** (nada de cámara, subir imágenes ni Textract)
 - Cuentas de usuario / login
-- Voz con Polly (usamos la voz del navegador, que es gratis y ya funciona)
+- Voz con Polly como requisito (usamos la voz del navegador, que es gratis y ya funciona). Polly queda como extra opcional: sección 6.7.
 - Guardar el texto que escribe la persona (privacidad: se procesa y se olvida)
 
 ---
@@ -228,7 +228,7 @@ Cuando la persona se queda atrancada en un paso, toca "Tengo una duda con este p
 ### 6.5 Cómo trabaja el frontend sin AWS
 - `src/datos/ejemplo-explicacion.json` con la respuesta de ejemplo de arriba.
 - Un ejemplo por idioma: `ejemplo-explicacion-en.json`, `-pt`, `-qu`, `-nah`, `-yua` (si falta, se usa el de español).
-- `src/api.js` con 4 funciones: `explicar(texto, acompanante, idioma)`, `preguntar({ ..., idioma })`, `guardarLogro()`, `leerLogros()`.
+- `src/api.js` con 5 funciones: `explicar(texto, acompanante, idioma)`, `preguntar({ ..., idioma })`, `guardarLogro()`, `leerLogros()` y `crucigrama(tema, idioma)`.
 - Si `VITE_API_URL` está vacía, devuelven los datos de ejemplo (con 2 segundos de espera para simular) y los logros se guardan en `localStorage`. Cuando el compañero pase la URL, se pone en `.env` y **no se cambia nada más**.
 - **Plan B:** si AWS no llega a tiempo, la demo funciona igual con los datos de ejemplo y el muro en `localStorage`.
 
@@ -260,6 +260,53 @@ El frontend ya manda `idioma` en `POST /explicar`, `POST /preguntar` y `POST /lo
 
 **Voz y micrófono:** usan el navegador. Español, inglés y portugués tienen voz propia. El kichwa, el náhuatl y el maya no tienen voz ni dictado en ningún navegador, así que se leen con la voz en español (de Ecuador para kichwa, de México para náhuatl y maya) y la app lo avisa con una línea en pantalla. Con Amazon Polly pasa lo mismo: no tiene ninguno de los tres.
 
+### 6.7 Voz de cada acompañante (y Amazon Polly, opcional)
+**Ya funciona sin AWS:** `src/voz.js` busca en el navegador una voz de **mujer para Tía Rosa** y una de **hombre para Don Lucho**, en el idioma elegido. Prefiere las voces "Natural" de Edge (por ejemplo Dalia y Jorge en México, Andrea y Luis en Ecuador). Si el navegador no tiene voz de ese género (pasa en Chrome, que solo trae voces de Google de mujer), usa la que haya con el tono cambiado: más agudo para Rosa y más grave para Lucho.
+
+**Extra con Polly (si a Alex le da tiempo, suma puntos en "uso de AWS"):**
+1. Lambda `voz` + ruta `POST /voz` en el mismo API Gateway.
+   ```json
+   // envía
+   { "texto": "Mijita, ¿quieres que te lea todo en voz alta?", "acompanante": "rosa", "idioma": "es" }
+   // responde
+   { "ok": true, "audio": "<mp3 en base64>" }
+   ```
+2. La Lambda llama a `SynthesizeSpeech` con `Engine: "neural"`, `OutputFormat: "mp3"` y esta voz:
+
+   | `idioma` | Tía Rosa | Don Lucho |
+   |---|---|---|
+   | `es`, `qu` | `Lupe` (es-US) | `Pedro` (es-US) |
+   | `nah`, `yua` | `Mia` (es-MX) | `Andres` (es-MX) |
+   | `en` | `Joanna` (en-US) | `Matthew` (en-US) |
+   | `pt` | `Camila` (pt-BR) | `Thiago` (pt-BR) |
+
+   Si el idioma no está en la tabla, usar la fila de `es`. Máximo 3000 caracteres por llamada.
+3. Permiso IAM de la Lambda: `polly:SynthesizeSpeech`.
+4. En el `.env` (y en Amplify) poner `VITE_VOZ_POLLY=si`. Sin esa línea, el frontend sigue con la voz del navegador.
+5. Si Polly falla o tarda, el frontend usa la voz del navegador solo, sin mostrar error.
+
+### 6.8 `POST /crucigrama` (sección "Para despejarte", opcional)
+Un crucigrama cortito para relajarse, desde el inicio o desde el muro. **Ya funciona sin AWS** con 18 crucigramas de respaldo (`src/datos/crucigramas.js`). Con la IA, cada vez sale uno distinto.
+
+```json
+// envía
+{ "tema": "comida", "idioma": "es" }
+// responde
+{
+  "ok": true,
+  "titulo": "En la cocina",
+  "palabras": [
+    { "palabra": "arroz", "pista": "Grano blanco que acompaña casi todo" },
+    { "palabra": "queso", "pista": "Se hace con leche" }
+  ]
+}
+```
+- `tema`: `comida`, `animales`, `refranes`, `tramites` o `sorpresa` (la IA elige).
+- Pedir **8 palabras** (el frontend usa 6 y descarta las que no cruzan): palabras comunes, de 3 a 9 letras, **una sola palabra sin espacios**, sin nombres propios. Pistas de una línea, muy fáciles, sin juicio. En refranes: la pista es el refrán con `___` donde va la palabra.
+- Responder en el `idioma` pedido (igual que 6.6).
+- El **frontend acomoda las palabras** en la grilla; la Lambda solo manda la lista. Si responde mal o con menos de 4 palabras, el frontend usa uno de respaldo sin mostrar error.
+- **Caché en DynamoDB:** tabla `Crucigramas` (clave `tema#idioma`, orden `id`). Cada crucigrama nuevo se guarda; si ya hay 20 de ese tema e idioma, devolver uno guardado al azar en vez de llamar a Bedrock (más rápido y más barato).
+
 ---
 
 ## 7. Quién hace qué
@@ -280,21 +327,35 @@ El frontend ya manda `idioma` en `POST /explicar`, `POST /preguntar` y `POST /lo
 - [ ] "¡Lo lograste!" + nombre opcional + muro de logros
 - [ ] Probar en el celular con Chrome y con letra grande
 
-### ‍Persona B: compañero · el cerebro (AWS + IA)
+### ‍Persona B: Alex · el cerebro (AWS + IA)
 
-- [ ] Cuenta AWS lista y **presupuesto de USD 5 con alertas** (Clase 2)
-- [ ] Región con Bedrock + Claude (ej. `us-east-1`) y acceso al modelo activado
-- [ ] **Prompt del acompañante**, probado en el playground de Bedrock con 3 textos reales (planilla de luz, mensaje del banco, indicaciones de una receta):
+**Lista completa de lo que hace Alex, en orden de prioridad.** Lo de arriba es lo que tiene que estar sí o sí; lo de abajo suma puntos si da tiempo. El frontend ya está listo para todo: solo hay que poner las URLs en el `.env` (sección 6.5) y nada más se cambia.
+
+**Prioridad 1 · Sin esto no hay demo con IA**
+- [ ] 1. Cuenta AWS, **presupuesto de USD 5 con alertas** (AWS Budgets) y región con Bedrock (ej. `us-east-1`).
+- [ ] 2. **Bedrock:** activar el acceso al modelo (Claude; si la cuenta nueva no lo da, plan B Amazon Nova Lite) y probar el prompt en el playground con 3 textos reales (planilla de luz, mensaje del banco, receta médica).
   - "Eres {Tía Rosa / Don Lucho}… explicas trámites a personas mayores o con poca experiencia… lenguaje muy sencillo… sin juicio… **nunca inventes datos que no estén en el texto**… si el texto no se entiende devuelve `NO_ENTIENDO`… responde SOLO con JSON con esta forma: (sección 6.1)"
   - Tía Rosa: cariñosa, dice "mijita/mijito". Don Lucho: calmado y práctico, dice "vamos con calma".
   - No dar consejos médicos o legales más allá del texto; si es algo urgente, recomendar llamar al número que aparezca.
-- [ ] Lambda `explicar`: valida el texto (vacío / más de 4000 caracteres), llama a Bedrock (API `Converse`), revisa que la respuesta sea JSON y la devuelve. Timeout 30 s.
-- [ ] Lambda `preguntar` + ruta `POST /preguntar` (sección 6.4): responde dudas sobre un paso
-- [ ] API Gateway (HTTP API) `POST /explicar` con **CORS** para `localhost:5173` y el dominio de Amplify
-- [ ] Pasarle a Marina la URL para `VITE_API_URL`
-- [ ] Tabla DynamoDB `Logros` (clave `id`, bajo demanda) + Lambda `logros` con `POST` y `GET`
-- [ ] Publicar en **Amplify Hosting** desde el repo (rama `main`) con la variable `VITE_API_URL`
-- [ ] (Si da tiempo) prompt multilingüe: responder en el `idioma` que llega (sección 6.6)
+- [ ] 3. **Lambda `explicar` + `POST /explicar`** (sección 6.1): valida el texto (10 a 4000 caracteres), llama a Bedrock (API `Converse`), revisa que la respuesta sea JSON (si no, reintenta una vez) y la devuelve. Timeout 30 s.
+- [ ] 4. **API Gateway (HTTP API)** con **CORS** para `http://localhost:5173` y el dominio de Amplify. Pasarle a Marina la URL para `VITE_API_URL`.
+- [ ] 5. **Probar juntos** con la URL real: el recorrido completo de punta a punta.
+
+**Prioridad 2 · Completa la experiencia**
+- [ ] 6. **Lambda `preguntar` + `POST /preguntar`** (sección 6.4): responde dudas sobre un paso, máximo 3 frases, solo con lo que dice el texto.
+- [ ] 7. **Tabla DynamoDB `Logros`** (clave `id`, bajo demanda) + **Lambda `logros`** con `POST /logros` y `GET /logros` (secciones 6.2 y 6.3).
+- [ ] 8. **Amplify Hosting:** publicar desde el repo (rama `main`) con la variable `VITE_API_URL`. Pasar el enlace para el README y la entrega.
+- [ ] 9. **Idiomas en el prompt** (sección 6.6): leer `idioma` (`es`, `en`, `pt`, `qu`, `nah`, `yua`) y responder en ese idioma con las mismas claves del JSON.
+
+**Prioridad 3 · Extras que suman en "uso de AWS"**
+- [ ] 10. **Amazon Polly** (sección 6.7): Lambda `voz` + `POST /voz`, voz de mujer para Tía Rosa y de hombre para Don Lucho. Luego `VITE_VOZ_POLLY=si`.
+- [ ] 11. **Crucigramas con IA** (sección 6.8): Lambda `crucigrama` + `POST /crucigrama`, Bedrock inventa palabras y pistas; guardar en DynamoDB (tabla `Crucigramas`) para reusar.
+
+**Prioridad 4 · Para el README, el video y la entrega (antes del lunes 14, 23:59 UTC-6)**
+- [ ] 12. Pasarle a Marina: región, **modelo exacto** de Bedrock, nombres de las Lambdas, enlace de Amplify y **capturas de la consola** (Lambda, API Gateway, DynamoDB, Bedrock, Budgets). Van en los `_PENDIENTE_` del README.
+- [ ] 13. Revisar que el diagrama de arquitectura del README coincida con lo desplegado.
+- [ ] 14. En el video, explicar 1 minuto cómo usamos AWS (es el 35 % de la nota).
+- [ ] 15. Seguridad mínima: roles IAM con solo los permisos necesarios (`bedrock:InvokeModel`, `dynamodb:PutItem/Query/Scan`, `polly:SynthesizeSpeech`), sin llaves en el código, y `.env` fuera del repo.
 
 ---
 
