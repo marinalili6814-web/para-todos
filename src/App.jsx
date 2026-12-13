@@ -10,7 +10,7 @@ function App() {
   }
 
   return (
-    <main style={{ textAlign: 'center', padding: 24 }}>
+    <main  style={{ textAlign: 'center', padding: 24 }}>
       <button onClick={() => setGrande(!grande)} aria-label="Cambiar tamaño de letra"
         style={{ fontSize: 20, padding: '8px 16px', borderRadius: 12, float: 'right' }}>
         A+ Letra grande
