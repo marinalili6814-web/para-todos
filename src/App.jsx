@@ -16,10 +16,9 @@ function App() {
         A+ Letra grande
       </button>
       <h1 style={{ fontSize: 44 * t, marginTop: 60 }}>Hola, estoy aquí para ayudarte 💛</h1>
-      <p style={{ fontSize: 26 * t }}>¿Qué documento no entiendes? Lo vemos juntos, sin prisa.</p>
+      <p style={{ fontSize: 26 * t }}>¿Qué trámite o mensaje no entiendes? Lo vemos juntos, sin prisa.</p>
       <div>
-        <button style={boton}>📷 Tomar foto</button><br />
-        <button style={boton}>📁 Subir archivo</button><br />
+        <button style={boton}>✍️ Escribir o pegar el texto</button><br />
         <button style={boton}>🎤 Contarlo con mi voz</button>
       </div>
     </main>
