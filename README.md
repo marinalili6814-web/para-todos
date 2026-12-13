@@ -31,14 +31,14 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 | Motriz o de escritura | Puede contarlo con su voz en vez de escribir |
 | Tecnológica | Sin registro ni contraseña; un solo botón para empezar |
 | Emocional | Un acompañante amable que nunca culpa y celebra cada logro |
-| Lingüística | Español sencillo (kichwa como mejora futura) |
+| Lingüística | Español, inglés, portugués y kichwa (Runa Shimi). Se agregan más idiomas con una línea |
 
 ---
 
 ## Qué hace
 
 1. **Inicio** con un solo botón grande: *Empezar*.
-2. **Mini tutorial animado** (solo la primera vez): muestra en grande los botones de voz, tamaño de letra y mano, explica cada uno y los lleva volando a su lugar arriba.
+2. **Mini tutorial animado** (solo la primera vez): muestra en grande los botones de idioma, voz, tamaño de letra y mano, explica cada uno y los lleva volando a su lugar arriba.
 3. **Elige tu acompañante**: Tía Rosa (cariñosa) o Don Lucho (calmado y práctico).
 4. **¿Quieres que te lea en voz alta?**: se pregunta una vez y se recuerda. Se puede cambiar en cualquier momento con el botón *Voz*.
 5. **Cuéntame**: un cuadro grande para escribir o pegar, y un botón para **dictar con el micrófono**.
@@ -53,7 +53,8 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 
 ### Accesibilidad
 
-- **Voz**: lectura en voz alta y dictado con las APIs del navegador (`speechSynthesis` y `SpeechRecognition`). Funciona mejor en Chrome y Edge.
+- **Idioma**: selector arriba (español, inglés, portugués y kichwa). La primera vez usa el idioma del navegador y luego lo recuerda. Toda la interfaz, la voz, el micrófono y la respuesta de la IA cambian de idioma.
+- **Voz**: lectura en voz alta y dictado con las APIs del navegador (`speechSynthesis` y `SpeechRecognition`). Funciona mejor en Chrome y Edge. En kichwa no existe voz en los navegadores: se usa la voz en español y la app lo dice con honestidad.
 - **Letra**: 5 tamaños con A– y A+, y todo el diseño crece con la letra.
 - **Mano que sigue al mouse** (solo en computadora): señala con claridad lo que vas a tocar. No bloquea clics, se esconde al usar el teclado y se puede quitar.
 - **Teclado y lector de pantalla**: botones con texto y `aria-label`, foco visible, tutorial como diálogo accesible (Esc para saltar).
@@ -149,11 +150,14 @@ Respuesta:
 ```
 
 - `acompanante`: `rosa` o `lucho`.
+- `idioma`: `es`, `en`, `pt` o `qu` (kichwa). La IA responde en ese idioma con las mismas claves del JSON. Detalle del prompt en [PLAN.md](PLAN.md), sección 6.6.
 - `datosClave[].tipo`: `fecha`, `monto`, `contacto`, `alerta` u `otro`.
 - `pasos`: de 2 a 6.
 - Si algo sale mal: `{ "ok": false, "error": "NO_ENTIENDO", "mensaje": "Uy, no te entendí bien..." }`. Errores posibles: `TEXTO_VACIO`, `TEXTO_MUY_LARGO`, `NO_ENTIENDO`, `ERROR_INTERNO`.
 
-**`POST /logros`** envía `{ "texto", "nombre", "acompanante" }` y responde `{ "ok", "id", "fecha" }`.
+**`POST /preguntar`** envía `{ "texto", "paso", "pregunta", "acompanante", "idioma" }` y responde `{ "ok": true, "respuesta": "..." }`.
+
+**`POST /logros`** envía `{ "texto", "nombre", "acompanante", "idioma" }` y responde `{ "ok", "id", "fecha" }`.
 
 **`GET /logros`** responde `{ "ok": true, "logros": [ ... ] }` con los últimos 30.
 
@@ -203,13 +207,16 @@ src/
 ├── App.jsx              pantallas y estado general
 ├── api.js               conexión con AWS (o datos de ejemplo)
 ├── voz.js               leer en voz alta y dictado
-├── acompanantes.js      Tía Rosa y Don Lucho: frases y colores
+├── acompanantes.js      Tía Rosa y Don Lucho: dibujo y colores
+├── idiomas.js           lista de idiomas (agregar uno = una línea)
+├── textos.js            todos los textos y frases, por idioma
+├── idioma.js            comparte el idioma con todas las pantallas
 ├── Tutorial.jsx         mini tutorial animado
-├── Controles.jsx        botones de voz, letra y mano
+├── Controles.jsx        botones de idioma, voz, letra y mano
 ├── ManoCursor.jsx       mano que sigue al mouse
 ├── dibujos.jsx          notas a mano, flechas y dibujitos
 ├── iconos.jsx           íconos de línea
-├── datos/               respuesta de ejemplo
+├── datos/               respuestas de ejemplo (una por idioma)
 └── pantallas/           Inicio, Elegir acompañante, Cuéntame,
                          Pensando, Explicación, Paso a paso,
                          Celebración y Muro
@@ -220,7 +227,7 @@ src/
 ## Lo que sigue
 
 - **Modo ayudante**: un funcionario o voluntario carga la guía oficial de un trámite una vez y comparte un código; la IA explica solo con esa información.
-- **Kichwa** y otras lenguas originarias.
+- **Revisión del kichwa** con hablantes nativos, y más lenguas originarias (náhuatl, guaraní, quechua sureño, aimara).
 - **Amazon Bedrock Guardrails** para filtrar datos personales.
 - **Amazon Cognito** para el acceso de los ayudantes.
 

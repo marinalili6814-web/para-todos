@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "tipoDocumento": "Electricity bill",
+  "saludo": "Relax, this is your electricity bill. It's easier than it looks.",
+  "resumen": "It's the electricity bill for November. You have to pay 23.40 dollars by December 20.",
+  "datosClave": [
+    { "tipo": "fecha", "etiqueta": "Pay by", "valor": "December 20" },
+    { "tipo": "monto", "etiqueta": "Total to pay", "valor": "$23.40" },
+    { "tipo": "contacto", "etiqueta": "If you have questions, call", "valor": "1800 123 456" },
+    { "tipo": "alerta", "etiqueta": "Important", "valor": "If you pay late, they add a late fee." }
+  ],
+  "pasos": [
+    { "numero": 1, "titulo": "Find your code", "texto": "On the bill there is a number that says 'Customer code'. That one is yours." },
+    { "numero": 2, "titulo": "Go and pay", "texto": "You can pay at the bank, at a store with 'Bill payments' or in your bank's app." },
+    { "numero": 3, "titulo": "Give your code", "texto": "Tell the cashier you want to pay the electricity bill and give them the code." },
+    { "numero": 4, "titulo": "Keep the receipt", "texto": "They will give you a receipt. Keep it until next month." }
+  ],
+  "logroSugerido": "paid the electricity bill",
+  "despedida": "You did great! You know I'm here for next time."
+}

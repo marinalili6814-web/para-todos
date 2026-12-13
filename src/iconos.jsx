@@ -44,3 +44,6 @@ export const IconoAlerta = () => (
 export const IconoPin = () => (
   <Icono><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></Icono>
 )
+export const IconoGlobo = () => (
+  <Icono tamano="1.1em"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" /></Icono>
+)

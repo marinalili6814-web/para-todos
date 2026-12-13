@@ -3,19 +3,22 @@ import { useState } from 'react'
 import { acompanantes } from '../acompanantes'
 import { IconoFlechaIzquierda, IconoCheck, IconoFlechaDerecha } from '../iconos'
 import { FlechaMano, Nota } from '../dibujos'
+import { useTextos } from '../idioma'
 
 export default function ElegirAcompanante({ elegidoAntes, alConfirmar, alVolver }) {
   const [elegido, setElegido] = useState(elegidoAntes)
+  const todos = useTextos()
+  const t = todos.elegir
 
   return (
     <>
       <button className="pildora pildora-chica" onClick={alVolver}>
-        <IconoFlechaIzquierda /> Volver
+        <IconoFlechaIzquierda /> {todos.volver}
       </button>
 
-      <Nota className="nota-saludo">elige con el corazón,</Nota>
-      <h1 className="titulo-grande">¿quién te acompaña hoy?</h1>
-      <p className="bajada">Toca a la persona con la que te sientas más a gusto.</p>
+      <Nota className="nota-saludo">{t.nota}</Nota>
+      <h1 className="titulo-grande">{t.titulo}</h1>
+      <p className="bajada">{t.bajada}</p>
 
       <div className="lista-acompanantes">
         {Object.values(acompanantes).map((a) => (
@@ -29,9 +32,9 @@ export default function ElegirAcompanante({ elegidoAntes, alConfirmar, alVolver 
               <img src={a.imagen} alt="" />
             </span>
             <span className="nombre-acompanante">{a.nombre.toLowerCase()}</span>
-            <span className="frase-acompanante">“{a.presentacion}”</span>
+            <span className="frase-acompanante">“{todos.acompanantes[a.id].presentacion}”</span>
             {elegido === a.id && (
-              <span className="marca-elegida"><IconoCheck /> {a.id === 'rosa' ? 'elegida' : 'elegido'}</span>
+              <span className="marca-elegida"><IconoCheck /> {a.id === 'rosa' ? t.elegida : t.elegido}</span>
             )}
           </button>
         ))}
@@ -40,11 +43,11 @@ export default function ElegirAcompanante({ elegidoAntes, alConfirmar, alVolver 
       {elegido && (
         <div className="confirmar">
           <button className="pildora pildora-grande" onClick={() => alConfirmar(elegido)}>
-            Seguir con {acompanantes[elegido].nombre} <IconoFlechaDerecha />
+            {t.seguirCon(acompanantes[elegido].nombre)} <IconoFlechaDerecha />
           </button>
           <span className="confirmar-nota" aria-hidden="true">
             <FlechaMano girar={200} />
-            <Nota>¡vamos!</Nota>
+            <Nota>{t.vamos}</Nota>
           </span>
         </div>
       )}

@@ -1,12 +1,14 @@
 // Pantalla 3: ¿Quieres que te lea en voz alta?
 import { useEffect } from 'react'
-import { acompanantes } from '../acompanantes'
+import { useAcompanante, useTextos } from '../idioma'
 import { hablar } from '../voz'
 import { IconoAltavoz, IconoAltavozApagado, IconoFlechaIzquierda } from '../iconos'
 import { Nota } from '../dibujos'
 
 export default function Narracion({ acompanante, alElegir, alVolver }) {
-  const a = acompanantes[acompanante]
+  const a = useAcompanante(acompanante)
+  const todos = useTextos()
+  const t = todos.narracion
 
   // La pregunta se lee en voz alta una vez, por si a la persona le cuesta leer
   useEffect(() => { hablar(a.frases.preguntaVoz) }, [a])
@@ -14,25 +16,25 @@ export default function Narracion({ acompanante, alElegir, alVolver }) {
   return (
     <>
       <button className="pildora pildora-chica" onClick={alVolver}>
-        <IconoFlechaIzquierda /> Volver
+        <IconoFlechaIzquierda /> {todos.volver}
       </button>
 
       <div className="habla">
         <span className="sticker sticker-mini" style={{ background: a.colorFondo }}>
           <img src={a.imagen} alt="" />
         </span>
-        <Nota className="nota-saludo">{a.nombre.toLowerCase()} pregunta,</Nota>
+        <Nota className="nota-saludo">{t.nota(a.nombre.toLowerCase())}</Nota>
       </div>
 
-      <h1 className="titulo-grande">¿quieres que te lea en voz alta?</h1>
-      <p className="bajada">Puedes cambiarlo cuando quieras con el botón de arriba.</p>
+      <h1 className="titulo-grande">{t.titulo}</h1>
+      <p className="bajada">{t.bajada}</p>
 
       <div className="acciones">
         <button className="pildora pildora-grande" onClick={() => alElegir(true)}>
-          <IconoAltavoz /> Sí, léeme en voz alta
+          <IconoAltavoz /> {t.si}
         </button>
         <button className="pildora pildora-grande" onClick={() => alElegir(false)}>
-          <IconoAltavozApagado /> No, prefiero leer
+          <IconoAltavozApagado /> {t.no}
         </button>
       </div>
     </>

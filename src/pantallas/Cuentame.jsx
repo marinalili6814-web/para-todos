@@ -1,12 +1,15 @@
 // Pantalla 4: Cuéntame (escribir, pegar o dictar)
 import { useEffect, useRef, useState } from 'react'
-import { acompanantes } from '../acompanantes'
+import { useAcompanante, useIdioma, useTextos } from '../idioma'
 import { hablar, callar, hayDictado, crearDictado } from '../voz'
 import { IconoAltavoz, IconoMicrofono, IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
 import { revisarTexto } from '../api'
 
 export default function Cuentame({ acompanante, narracion, texto, setTexto, alExplicar, alVolver }) {
-  const a = acompanantes[acompanante]
+  const a = useAcompanante(acompanante)
+  const idioma = useIdioma()
+  const todos = useTextos()
+  const t = todos.cuentame
   const [aviso, setAviso] = useState('')
   const [escuchando, setEscuchando] = useState(false)
   const dictado = useRef(null)
@@ -19,7 +22,7 @@ export default function Cuentame({ acompanante, narracion, texto, setTexto, alEx
 
   function pedirExplicacion() {
     dictado.current?.stop()
-    const problema = revisarTexto(texto)
+    const problema = revisarTexto(texto, idioma)
     if (problema) {
       setAviso(problema.mensaje)
       if (narracion) hablar(problema.mensaje)
@@ -47,7 +50,7 @@ export default function Cuentame({ acompanante, narracion, texto, setTexto, alEx
   return (
     <>
       <button className="pildora pildora-chica" onClick={alVolver}>
-        <IconoFlechaIzquierda /> Volver
+        <IconoFlechaIzquierda /> {todos.volver}
       </button>
 
       {/* El acompañante da la instrucción en un globito */}
@@ -57,27 +60,27 @@ export default function Cuentame({ acompanante, narracion, texto, setTexto, alEx
         </span>
         <h1 className="globo">{a.frases.instruccion}</h1>
         <button className="pildora pildora-chica" onClick={() => hablar(a.frases.instruccion)}
-          aria-label="Escuchar la instrucción otra vez">
-          <IconoAltavoz /> Escuchar
+          aria-label={t.escucharInstruccion}>
+          <IconoAltavoz /> {todos.escuchar}
         </button>
       </div>
 
-      <label className="etiqueta" htmlFor="texto">Lo que te llegó o lo que necesitas</label>
+      <label className="etiqueta" htmlFor="texto">{t.etiqueta}</label>
       <textarea id="texto" className="caja-texto" rows={6} value={texto}
         onChange={(e) => { setTexto(e.target.value); setAviso('') }}
         aria-describedby="aviso-texto" aria-invalid={aviso ? true : undefined}
-        placeholder="Por ejemplo: me llegó un mensaje del banco que dice que tengo un saldo vencido" />
+        placeholder={t.ejemplo} />
 
       <p id="aviso-texto" className="aviso-amable" role="alert">{aviso}</p>
 
       <div className="acciones fila">
         <button className="pildora pildora-grande pildora-principal" onClick={pedirExplicacion}>
-          Explícame <IconoFlechaDerecha />
+          {t.explicame} <IconoFlechaDerecha />
         </button>
         {hayDictado() && (
           <button className={escuchando ? 'pildora pildora-grande escuchando' : 'pildora pildora-grande'}
             onClick={microfono} aria-pressed={escuchando}>
-            <IconoMicrofono /> {escuchando ? 'Te escucho… toca para terminar' : 'Hablar con el micrófono'}
+            <IconoMicrofono /> {escuchando ? t.escuchando : t.microfono}
           </button>
         )}
       </div>

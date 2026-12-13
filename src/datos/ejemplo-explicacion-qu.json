@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "tipoDocumento": "Kancharimanta killka",
+  "saludo": "Ama llakikuychu, kayka kanpak kancharimanta killkami. Mana sinchichu.",
+  "resumen": "Noviembre killapak kancharimanta killkami. 23,40 dólarta kutichina kanki, diciembre killapak 20 puncha kama.",
+  "datosClave": [
+    { "tipo": "fecha", "etiqueta": "Kutichina kama", "valor": "diciembre 20" },
+    { "tipo": "monto", "etiqueta": "Tukuy kutichina", "valor": "$23,40" },
+    { "tipo": "contacto", "etiqueta": "Tapuyta charishpaka, kayman kayay", "valor": "1800 123 456" },
+    { "tipo": "alerta", "etiqueta": "Ama kunkanki", "valor": "Washalla kutichishpaka, ashtawan kullkita mañankakuna." }
+  ],
+  "pasos": [
+    { "numero": 1, "titulo": "Kanpak yupayta maskay", "texto": "Killkapi 'Código de cliente' nishka yupay tiyan. Chayka kanpakmi." },
+    { "numero": 2, "titulo": "Kutichinkapak riy", "texto": "Bancopi, 'Pago de servicios' nishka katunawasipi, kanpak bancopak appipi kutichinki." },
+    { "numero": 3, "titulo": "Yupayta kuy", "texto": "Cajerota 'kancharita kutichisha' nishpa, yupayta kuy." },
+    { "numero": 4, "titulo": "Killkata wakaychiy", "texto": "Shuk comprobanteta kunkakuna. Shamuk killa kama wakaychiy." }
+  ],
+  "logroSugerido": "kancharimanta killkata kutichirka",
+  "despedida": "¡Alli rurarkanki! Kaypimi kani shamuk kutipak."
+}

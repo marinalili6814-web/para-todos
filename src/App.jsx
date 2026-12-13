@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Inicio from './pantallas/Inicio'
 import ElegirAcompanante from './pantallas/ElegirAcompanante'
 import Narracion from './pantallas/Narracion'
@@ -10,9 +10,11 @@ import Celebracion from './pantallas/Celebracion'
 import Muro from './pantallas/Muro'
 import { explicar } from './api'
 import Tutorial from './Tutorial'
-import { BotonVoz, BotonesLetra, BotonMano } from './Controles'
+import { BotonVoz, BotonesLetra, BotonMano, SelectorIdioma } from './Controles'
 import { NIVELES_LETRA, NIVEL_NORMAL } from './letra'
-import { hayVoz, callar } from './voz'
+import { hayVoz, callar, usarIdiomaDeVoz } from './voz'
+import { idiomaInicial, infoIdioma } from './idiomas'
+import { IdiomaContext, textosPara } from './idioma'
 import ManoCursor from './ManoCursor'
 
 function App() {
@@ -21,6 +23,20 @@ function App() {
     const n = Number(localStorage.getItem('nivelLetra'))
     return Number.isInteger(n) && n >= 0 && n < NIVELES_LETRA.length && localStorage.getItem('nivelLetra') !== null ? n : NIVEL_NORMAL
   })
+  // Idioma de la app ('es', 'en', 'pt', 'qu'...). Se recuerda. La lista está en src/idiomas.js
+  const [idioma, setIdioma] = useState(idiomaInicial)
+  const t = textosPara(idioma)
+  usarIdiomaDeVoz(idioma)
+
+  // Avisamos al navegador (y a los lectores de pantalla) en qué idioma está la página
+  useEffect(() => { document.documentElement.lang = idioma }, [idioma])
+
+  function cambiarIdioma(codigo) {
+    callar()
+    localStorage.setItem('idioma', codigo)
+    setIdioma(codigo)
+  }
+
   // Lo que escribió la persona y lo que respondió la IA
   const [texto, setTexto] = useState('')
   const [resultado, setResultado] = useState(null)
@@ -58,7 +74,7 @@ function App() {
 
   async function pedirExplicacion() {
     setPantalla('pensando')
-    const r = await explicar(texto, acompanante)
+    const r = await explicar(texto, acompanante, idioma)
     setResultado(r)
     setPantalla('explicacion')
   }
@@ -73,31 +89,39 @@ function App() {
 
   // Pasos del tutorial: qué botón se muestra, qué se explica y a dónde vuela
   const pasosTutorial = [
+    {
+      destino: 'control-idioma',
+      titulo: t.tutorial.idiomaTitulo,
+      texto: t.tutorial.idiomaTexto,
+      copia: <SelectorIdioma idioma={idioma} />,
+    },
     hayVoz() && {
       destino: 'control-voz',
-      titulo: 'te leo en voz alta',
-      texto: 'Toca este botón para que te lea todo en voz alta. Tócalo otra vez para apagarlo.',
+      titulo: t.tutorial.vozTitulo,
+      texto: t.tutorial.vozTexto,
       copia: <BotonVoz prendida={narracion === true} />,
     },
     {
       destino: 'control-letra',
-      titulo: 'letra más grande o más chica',
-      texto: 'Con A+ la letra crece. Con A– se achica. Úsalo cuando quieras.',
+      titulo: t.tutorial.letraTitulo,
+      texto: t.tutorial.letraTexto,
       copia: <BotonesLetra nivel={nivel} />,
     },
     hayMouse && {
       destino: 'control-mano',
-      titulo: 'una manito te acompaña',
-      texto: 'La mano sigue a tu mouse para que veas dónde vas a tocar. Si no te gusta, quítala aquí.',
+      titulo: t.tutorial.manoTitulo,
+      texto: t.tutorial.manoTexto,
       copia: <BotonMano prendida={mano} />,
     },
   ].filter(Boolean)
 
   return (
+    <IdiomaContext.Provider value={idioma}>
     <div className="pagina" style={{ fontSize: NIVELES_LETRA[nivel] }}>
       <header className={tutorial ? 'barra encima' : 'barra'}>
         <span className="marca">para todos</span>
         <div className="barra-botones">
+          <SelectorIdioma id="control-idioma" idioma={idioma} alCambiar={cambiarIdioma} />
           {hayVoz() && (
             <BotonVoz id="control-voz" prendida={narracion === true}
               alCambiar={() => elegirNarracion(narracion !== true)} />
@@ -106,6 +130,8 @@ function App() {
           <BotonesLetra id="control-letra" nivel={nivel} alCambiar={cambiarLetra} />
         </div>
       </header>
+      {/* Aviso honesto si la voz o el micrófono no existen en este idioma (ej. kichwa) */}
+      {!infoIdioma(idioma).vozPropia && t.avisoIdioma && <p className="aviso-idioma">{t.avisoIdioma}</p>}
 
       <main className="contenido" key={pantalla}>
         {pantalla === 'inicio' && (
@@ -187,7 +213,7 @@ function App() {
         )}
       </main>
 
-      <footer className="pie">Nadie se queda atrás</footer>
+      <footer className="pie">{t.pie}</footer>
 
       {tutorial && (
         <Tutorial
@@ -199,6 +225,7 @@ function App() {
 
       <ManoCursor activa={mano} />
     </div>
+    </IdiomaContext.Provider>
   )
 }
 export default App

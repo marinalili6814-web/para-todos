@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "tipoDocumento": "Conta de luz",
+  "saludo": "Calma, esta é a sua conta de luz. É mais fácil do que parece.",
+  "resumen": "É a conta de luz de novembro. Você tem que pagar 23,40 dólares até 20 de dezembro.",
+  "datosClave": [
+    { "tipo": "fecha", "etiqueta": "Pagar até", "valor": "20 de dezembro" },
+    { "tipo": "monto", "etiqueta": "Total a pagar", "valor": "$23,40" },
+    { "tipo": "contacto", "etiqueta": "Se tiver dúvidas, ligue para", "valor": "1800 123 456" },
+    { "tipo": "alerta", "etiqueta": "Importante", "valor": "Se pagar atrasado, cobram uma multa." }
+  ],
+  "pasos": [
+    { "numero": 1, "titulo": "Procure seu código", "texto": "Na conta tem um número que diz 'Código do cliente'. Esse é o seu." },
+    { "numero": 2, "titulo": "Vá pagar", "texto": "Você pode pagar no banco, numa loja com 'Pagamento de contas' ou no app do seu banco." },
+    { "numero": 3, "titulo": "Informe seu código", "texto": "Diga ao caixa que quer pagar a luz e dê o código." },
+    { "numero": 4, "titulo": "Guarde o comprovante", "texto": "Vão te dar um comprovante. Guarde até o próximo mês." }
+  ],
+  "logroSugerido": "pagou a conta de luz",
+  "despedida": "Você foi muito bem! Já sabe que estou aqui para a próxima."
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { hablar, callar } from './voz'
 import { IconoAltavoz, IconoFlechaDerecha } from './iconos'
 import { Nota } from './dibujos'
+import { useTextos } from './idioma'
 
 const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -14,6 +15,8 @@ export default function Tutorial({ pasos, narracion, alTerminar }) {
   const copia = useRef(null)
   const botonSiguiente = useRef(null)
   const actual = pasos[paso]
+  const t = useTextos().tutorial
+  const escuchar = useTextos().escuchar
 
   // En cada paso: foco en "Siguiente" y, si la voz está prendida, leer la explicación
   useEffect(() => {
@@ -82,7 +85,7 @@ export default function Tutorial({ pasos, narracion, alTerminar }) {
     <div className={saliendo ? 'tutorial saliendo' : 'tutorial'} role="dialog" aria-modal="true"
       aria-labelledby="tutorial-titulo" aria-describedby="tutorial-texto">
       <div className="tutorial-tarjeta" key={paso}>
-        <Nota className="tutorial-contador">{paso + 1} de {pasos.length}</Nota>
+        <Nota className="tutorial-contador">{t.contador(paso + 1, pasos.length)}</Nota>
 
         <div className="tutorial-escenario">
           {/* Copia del botón, sin funcionar, solo para mostrar */}
@@ -96,12 +99,12 @@ export default function Tutorial({ pasos, narracion, alTerminar }) {
 
         <div className="tutorial-botones">
           <button ref={botonSiguiente} className="pildora pildora-grande" onClick={siguiente} disabled={volando}>
-            {paso + 1 < pasos.length ? 'Siguiente' : '¡Listo, empecemos!'} <IconoFlechaDerecha />
+            {paso + 1 < pasos.length ? t.siguiente : t.listo} <IconoFlechaDerecha />
           </button>
           <button className="pildora" onClick={() => hablar(actual.titulo + '. ' + actual.texto)}>
-            <IconoAltavoz /> Escuchar
+            <IconoAltavoz /> {escuchar}
           </button>
-          <button className="pildora" onClick={terminar}>Saltar</button>
+          <button className="pildora" onClick={terminar}>{t.saltar}</button>
         </div>
       </div>
     </div>

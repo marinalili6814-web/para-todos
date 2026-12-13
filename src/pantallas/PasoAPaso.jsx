@@ -1,6 +1,6 @@
 // Pantalla 7: un paso por pantalla
 import { useEffect, useState } from 'react'
-import { acompanantes } from '../acompanantes'
+import { useAcompanante, useTextos } from '../idioma'
 import { hablar, callar } from '../voz'
 import { Nota } from '../dibujos'
 import Duda from './Duda'
@@ -9,11 +9,13 @@ import { IconoAltavoz, IconoFlechaDerecha, IconoFlechaIzquierda, IconoCheck } fr
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 export default function PasoAPaso({ acompanante, narracion, pasos, textoOriginal, alVolver, alTerminar }) {
-  const a = acompanantes[acompanante]
+  const a = useAcompanante(acompanante)
+  const todos = useTextos()
+  const t = todos.pasos
   const [i, setI] = useState(0)
   const paso = pasos[i]
   const esUltimo = i === pasos.length - 1
-  const paraLeer = `Paso ${i + 1}. ${paso.titulo}. ${paso.texto}`
+  const paraLeer = `${t.paso(i + 1)}. ${paso.titulo}. ${paso.texto}`
 
   useEffect(() => {
     if (narracion) hablar(paraLeer)
@@ -23,13 +25,13 @@ export default function PasoAPaso({ acompanante, narracion, pasos, textoOriginal
   return (
     <>
       <button className="pildora pildora-chica" onClick={alVolver}>
-        <IconoFlechaIzquierda /> Volver a la explicación
+        <IconoFlechaIzquierda /> {t.volver}
       </button>
 
       <div className="pasos-layout">
         {/* Lista de todos los pasos, con números romanos */}
-        <nav className="tarjeta-lista pasos-lista" aria-label="Todos los pasos">
-          <h2 className="tarjeta-titulo">Lo haremos en <span className="acento">{pasos.length} pasos</span></h2>
+        <nav className="tarjeta-lista pasos-lista" aria-label={t.todos}>
+          <h2 className="tarjeta-titulo">{t.loHaremos} <span className="acento">{t.nPasos(pasos.length)}</span></h2>
           <ol className="lista-romana">
             {pasos.map((p, n) => (
               <li key={n} className={n === i ? 'actual' : n < i ? 'hecho' : ''}>
@@ -44,9 +46,9 @@ export default function PasoAPaso({ acompanante, narracion, pasos, textoOriginal
 
         {/* El paso actual, grande */}
         <section className="paso-actual" key={i} aria-live="polite">
-          <Nota className="nota-saludo">paso {i + 1} de {pasos.length}</Nota>
+          <Nota className="nota-saludo">{t.pasoDe(i + 1, pasos.length)}</Nota>
           <div className="barra-progreso" role="progressbar" aria-valuemin={1} aria-valuemax={pasos.length}
-            aria-valuenow={i + 1} aria-label="Avance">
+            aria-valuenow={i + 1} aria-label={t.avance}>
             <span style={{ width: `${((i + 1) / pasos.length) * 100}%` }} />
           </div>
           <h1 className="titulo-grande">{paso.titulo.toLowerCase()}</h1>
@@ -64,20 +66,20 @@ export default function PasoAPaso({ acompanante, narracion, pasos, textoOriginal
           <div className="acciones fila">
             {esUltimo ? (
               <button className="pildora pildora-grande pildora-principal" onClick={alTerminar}>
-                <IconoCheck /> ¡Ya lo hice!
+                <IconoCheck /> {t.yaLoHice}
               </button>
             ) : (
               <button className="pildora pildora-grande pildora-principal" onClick={() => setI(i + 1)}>
-                Siguiente <IconoFlechaDerecha />
+                {t.siguiente} <IconoFlechaDerecha />
               </button>
             )}
             {i > 0 && (
               <button className="pildora pildora-grande" onClick={() => setI(i - 1)}>
-                <IconoFlechaIzquierda /> Anterior
+                <IconoFlechaIzquierda /> {t.anterior}
               </button>
             )}
             <button className="pildora pildora-grande" onClick={() => hablar(paraLeer)}>
-              <IconoAltavoz /> Escuchar
+              <IconoAltavoz /> {todos.escuchar}
             </button>
           </div>
 

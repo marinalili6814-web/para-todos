@@ -1,12 +1,15 @@
 // "Tengo una duda": la persona pregunta sobre el paso y el acompañante responde
 import { useRef, useState } from 'react'
-import { acompanantes } from '../acompanantes'
+import { useAcompanante, useIdioma, useTextos } from '../idioma'
 import { preguntar } from '../api'
 import { hablar, callar, hayDictado, crearDictado } from '../voz'
 import { IconoAltavoz, IconoMicrofono, IconoFlechaDerecha } from '../iconos'
 
 export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
-  const a = acompanantes[acompanante]
+  const a = useAcompanante(acompanante)
+  const idioma = useIdioma()
+  const todos = useTextos()
+  const t = todos.duda
   const [abierta, setAbierta] = useState(false)
   const [pregunta, setPregunta] = useState('')
   const [respuesta, setRespuesta] = useState('')
@@ -26,7 +29,7 @@ export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
     dictado.current?.stop()
     setPensando(true)
     setAviso('')
-    const r = await preguntar({ texto: textoOriginal, paso, pregunta, acompanante })
+    const r = await preguntar({ texto: textoOriginal, paso, pregunta, acompanante, idioma })
     setPensando(false)
     if (!r.ok) {
       setAviso(r.mensaje)
@@ -62,37 +65,37 @@ export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
   if (!abierta) {
     return (
       <button className="pildora pildora-grande boton-duda" onClick={abrir}>
-        Tengo una duda con este paso
+        {t.boton}
       </button>
     )
   }
 
   return (
-    <section className="duda" aria-label="Preguntar sobre este paso">
+    <section className="duda" aria-label={t.aria}>
       {!respuesta ? (
         <>
-          <label className="etiqueta" htmlFor="pregunta">¿Qué parte no entendiste?</label>
+          <label className="etiqueta" htmlFor="pregunta">{t.pregunta}</label>
           <textarea id="pregunta" ref={caja} className="caja-texto" rows={3} value={pregunta}
             onChange={(e) => { setPregunta(e.target.value); setAviso('') }}
-            placeholder="Por ejemplo: ¿dónde encuentro el código de cliente?"
+            placeholder={t.ejemplo}
             aria-describedby="aviso-duda" />
           <p id="aviso-duda" className="aviso-amable" role="alert">{aviso}</p>
           <div className="acciones fila">
             <button className="pildora pildora-grande pildora-principal" onClick={enviar} disabled={pensando}>
-              {pensando ? `${a.nombre} está pensando…` : 'Preguntar'} {!pensando && <IconoFlechaDerecha />}
+              {pensando ? t.pensando(a.nombre) : t.preguntar} {!pensando && <IconoFlechaDerecha />}
             </button>
             {hayDictado() && (
               <button className={escuchando ? 'pildora pildora-grande escuchando' : 'pildora pildora-grande'}
                 onClick={microfono} aria-pressed={escuchando}>
-                <IconoMicrofono /> {escuchando ? 'Te escucho… toca para terminar' : 'Preguntar con mi voz'}
+                <IconoMicrofono /> {escuchando ? todos.cuentame.escuchando : t.conMiVoz}
               </button>
             )}
-            <button className="pildora pildora-grande" onClick={() => { callar(); setAbierta(false) }}>Cerrar</button>
+            <button className="pildora pildora-grande" onClick={() => { callar(); setAbierta(false) }}>{t.cerrar}</button>
           </div>
         </>
       ) : (
         <>
-          <p className="duda-pregunta"><span className="etiqueta-chica">Tu pregunta:</span> {pregunta}</p>
+          <p className="duda-pregunta"><span className="etiqueta-chica">{t.tuPregunta}</span> {pregunta}</p>
           <div className="habla">
             <span className="sticker sticker-mini" style={{ background: a.colorFondo }}>
               <img src={a.imagen} alt="" />
@@ -101,11 +104,11 @@ export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
           </div>
           <div className="acciones fila">
             <button className="pildora pildora-grande" onClick={() => hablar(respuesta)}>
-              <IconoAltavoz /> Escuchar
+              <IconoAltavoz /> {todos.escuchar}
             </button>
-            <button className="pildora pildora-grande" onClick={otraPregunta}>Preguntar otra cosa</button>
+            <button className="pildora pildora-grande" onClick={otraPregunta}>{t.otraCosa}</button>
             <button className="pildora pildora-grande pildora-principal" onClick={() => { callar(); setAbierta(false) }}>
-              Ya entendí
+              {t.yaEntendi}
             </button>
           </div>
         </>

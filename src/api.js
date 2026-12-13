@@ -1,7 +1,14 @@
 // Todo lo que habla con el backend (AWS) pasa por aquí.
 // Si VITE_API_URL está vacía, usamos datos de ejemplo para poder trabajar sin AWS.
-// Formato acordado: sección 6 del PLAN.md.
-import ejemplo from './datos/ejemplo-explicacion.json'
+// Formato acordado: sección 6 del PLAN.md. Todas las llamadas mandan "idioma" (ver src/idiomas.js).
+import ejemploEs from './datos/ejemplo-explicacion.json'
+import ejemploEn from './datos/ejemplo-explicacion-en.json'
+import ejemploPt from './datos/ejemplo-explicacion-pt.json'
+import ejemploQu from './datos/ejemplo-explicacion-qu.json'
+import { textosPara } from './idioma'
+
+// Ejemplos para trabajar sin AWS. Si un idioma no tiene ejemplo, se usa el de español.
+const ejemplos = { es: ejemploEs, en: ejemploEn, pt: ejemploPt, qu: ejemploQu }
 
 const API = import.meta.env.VITE_API_URL // ej: https://abc123.execute-api.us-east-1.amazonaws.com
 export const usandoEjemplo = !API
@@ -11,28 +18,25 @@ const MAXIMO = 4000
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms))
 
-const errorAmable = (error, mensaje) => ({ ok: false, error, mensaje })
+// Mensaje amable en el idioma de la persona (textos en src/textos.js -> errores)
+const errorAmable = (error, idioma, clave = error) => ({ ok: false, error, mensaje: textosPara(idioma).errores[clave] })
 
 // Revisa el texto antes de mandarlo (también lo revisa el backend)
-export function revisarTexto(texto) {
+export function revisarTexto(texto, idioma = 'es') {
   const t = texto.trim()
-  if (t.length < MINIMO) {
-    return errorAmable('TEXTO_VACIO', 'Cuéntame un poquito más, así te puedo ayudar mejor.')
-  }
-  if (t.length > MAXIMO) {
-    return errorAmable('TEXTO_MUY_LARGO', 'Es bastante texto. ¿Me pegas solo la parte que no entiendes?')
-  }
+  if (t.length < MINIMO) return errorAmable('TEXTO_VACIO', idioma)
+  if (t.length > MAXIMO) return errorAmable('TEXTO_MUY_LARGO', idioma)
   return null
 }
 
 // POST /explicar
 export async function explicar(texto, acompanante, idioma = 'es') {
-  const problema = revisarTexto(texto)
+  const problema = revisarTexto(texto, idioma)
   if (problema) return problema
 
   if (usandoEjemplo) {
     await esperar(2500) // simulamos que la IA está pensando
-    return ejemplo
+    return ejemplos[idioma] || ejemplos.es
   }
 
   try {
@@ -45,26 +49,19 @@ export async function explicar(texto, acompanante, idioma = 'es') {
     if (typeof datos.ok !== 'boolean') throw new Error('Respuesta rara')
     return datos
   } catch {
-    return errorAmable('ERROR_INTERNO', 'Uy, se me fue la señal un momentito. ¿Probamos otra vez?')
+    return errorAmable('ERROR_INTERNO', idioma)
   }
 }
 
 // POST /preguntar: una duda sobre un paso
 export async function preguntar({ texto, paso, pregunta, acompanante, idioma = 'es' }) {
   const p = pregunta.trim()
-  if (p.length < 3) {
-    return errorAmable('PREGUNTA_VACIA', 'Cuéntame qué parte no entendiste, con tus palabras.')
-  }
-  if (p.length > 500) {
-    return errorAmable('PREGUNTA_MUY_LARGA', '¿Me lo preguntas un poquito más corto?')
-  }
+  if (p.length < 3) return errorAmable('PREGUNTA_VACIA', idioma)
+  if (p.length > 500) return errorAmable('PREGUNTA_MUY_LARGA', idioma)
 
   if (usandoEjemplo) {
     await esperar(1500)
-    return {
-      ok: true,
-      respuesta: `Claro, te lo explico de otra forma. En este paso solo tienes que hacer esto: ${paso.texto} Si algo sigue sin quedar claro, pregúntame otra vez, sin pena.`,
-    }
+    return { ok: true, respuesta: textosPara(idioma).respuestaEjemplo(paso) }
   }
 
   try {
@@ -77,11 +74,11 @@ export async function preguntar({ texto, paso, pregunta, acompanante, idioma = '
     if (typeof datos.ok !== 'boolean') throw new Error('Respuesta rara')
     return datos
   } catch {
-    return errorAmable('ERROR_INTERNO', 'Uy, se me fue la señal un momentito. ¿Me preguntas otra vez?')
+    return errorAmable('ERROR_INTERNO', idioma)
   }
 }
 
-// POST /logros
+// POST /logros  (logro = { texto, nombre, acompanante, idioma })
 export async function guardarLogro(logro) {
   if (usandoEjemplo) {
     const lista = JSON.parse(localStorage.getItem('logros') || '[]')
@@ -97,7 +94,7 @@ export async function guardarLogro(logro) {
     })
     return await r.json()
   } catch {
-    return errorAmable('ERROR_INTERNO', 'No pude guardar tu logro, pero igual lo lograste.')
+    return errorAmable('ERROR_INTERNO', logro.idioma, 'ERROR_LOGRO')
   }
 }
 

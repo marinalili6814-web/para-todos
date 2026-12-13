@@ -3,43 +3,35 @@ import { acompanantes } from '../acompanantes'
 import { IconoFlechaDerecha } from '../iconos'
 import { FlechaMano, Nota, DoodleLetra, DoodleVoz, DoodleEscalera, DoodleEstrella, DoodleCorazon, DoodleBurbuja } from '../dibujos'
 
-const pasos = [
-  { numero: 'I', texto: 'Me cuentas qué te llegó' },
-  { numero: 'II', texto: 'Te lo explico con palabras sencillas' },
-  { numero: 'III', texto: 'Lo hacemos paso a paso' },
-  { numero: 'IV', texto: 'Celebramos tu logro' },
-]
+import { useTextos } from '../idioma'
 
-const cosasBonitas = [
-  { Dibujo: DoodleLetra, texto: 'letra grandota, si la necesitas' },
-  { Dibujo: DoodleVoz, texto: 'te lo leo en voz alta' },
-  { Dibujo: DoodleEscalera, texto: 'un pasito a la vez' },
-  { Dibujo: DoodleCorazon, texto: 'sin juicio, con cariño' },
-  { Dibujo: DoodleBurbuja, texto: 'palabras sencillas, nada de enredos' },
-  { Dibujo: DoodleEstrella, texto: 'celebramos cada logro' },
-]
+// Los textos están en src/textos.js (inicio.pasos e inicio.cosas), aquí solo el orden y los dibujos
+const ROMANOS = ['I', 'II', 'III', 'IV']
+const DIBUJOS = [DoodleLetra, DoodleVoz, DoodleEscalera, DoodleCorazon, DoodleBurbuja, DoodleEstrella]
 
 export default function Inicio({ alEmpezar, alVerMuro }) {
+  const t = useTextos().inicio
+  const pasos = t.pasos.map((texto, i) => ({ numero: ROMANOS[i], texto }))
+  const cosasBonitas = t.cosas.map((texto, i) => ({ Dibujo: DIBUJOS[i % DIBUJOS.length], texto }))
   return (
     <>
       {/* ---- Portada: texto a la izquierda, acompañantes a la derecha ---- */}
       <section className="portada">
         <div className="portada-texto">
-          <Nota className="nota-saludo">para ti, que vas sin prisa,</Nota>
-          <h1 className="titulo-grande">lo vemos juntos</h1>
+          <Nota className="nota-saludo">{t.notaSaludo}</Nota>
+          <h1 className="titulo-grande">{t.titulo}</h1>
 
           <p className="bajada">
-            Ese papel del banco, de la luz o del médico que no entiendes, te lo explico con
-            palabras sencillas <Nota className="nota-junto">¡de verdad!</Nota>
+            {t.bajada} <Nota className="nota-junto">{t.notaJunto}</Nota>
           </p>
 
           <div className="acciones">
             <button className="pildora pildora-grande" onClick={alEmpezar}>
-              Empezar <IconoFlechaDerecha />
+              {t.empezar} <IconoFlechaDerecha />
             </button>
           </div>
-          <p className="aviso">Puedes escribirme o hablarme. Gratis, sin registrarte y sin apuro.</p>
-          <button className="enlace-muro" onClick={alVerMuro}>Ver el muro de logros</button>
+          <p className="aviso">{t.aviso}</p>
+          <button className="enlace-muro" onClick={alVerMuro}>{t.verMuro}</button>
         </div>
 
         <div className="portada-dibujo" aria-hidden="true">
@@ -49,7 +41,7 @@ export default function Inicio({ alEmpezar, alVerMuro }) {
           <div className="sticker sticker-chico" style={{ background: acompanantes.lucho.colorFondo }}>
             <img src={acompanantes.lucho.imagen} alt="" />
           </div>
-          <Nota className="nota-dibujo">¡hola, vecina!</Nota>
+          <Nota className="nota-dibujo">{t.notaDibujo}</Nota>
           <FlechaMano className="flecha-dibujo" girar={20} />
         </div>
       </section>
@@ -57,7 +49,7 @@ export default function Inicio({ alEmpezar, alVerMuro }) {
       {/* ---- Tarjeta con los pasos en números romanos ---- */}
       <section className="tarjeta-lista">
         <h2 className="tarjeta-titulo">
-          Es como una amiga que <span className="acento">te acompaña</span>
+          {t.tarjetaTitulo} <span className="acento">{t.tarjetaAcento}</span>
         </h2>
         <ol className="lista-romana">
           {pasos.map((p) => (
@@ -72,8 +64,8 @@ export default function Inicio({ alEmpezar, alVerMuro }) {
       {/* ---- Doodles dispersos con notas a mano ---- */}
       <section className="doodles">
         <h2 className="doodles-titulo">
-          <Nota className="nota-centro">y hay más</Nota>
-          Pensado para que nadie se quede atrás
+          <Nota className="nota-centro">{t.notaMas}</Nota>
+          {t.doodlesTitulo}
         </h2>
         <ul className="doodles-lista">
           {cosasBonitas.map(({ Dibujo, texto }, i) => (

@@ -52,7 +52,7 @@ Muchas personas se quedan trabadas frente a una carta del banco, una planilla de
 6. Muro de logros
 
 ### Si da tiempo (domingo en la tarde)
-- Explicación en kichwa (selector de idioma)
+- Varios idiomas: el frontend ya está listo (español, inglés, portugués y kichwa en borrador). Falta que el prompt responda en el idioma pedido (sección 6.6).
 
 ### No
 - **Fotos ni archivos** (nada de cámara, subir imágenes ni Textract)
@@ -146,7 +146,7 @@ Es **lo más importante para no estorbarnos**. Lo acordamos hoy y no se cambia s
 ```
 - `texto`: lo que escribió, pegó o dictó la persona. Entre 10 y 4000 caracteres.
 - `acompanante`: `"rosa"` o `"lucho"`
-- `idioma`: `"es"` (y `"qu"` para kichwa si da tiempo)
+- `idioma`: `"es"`, `"en"`, `"pt"` o `"qu"` (kichwa). La lista está en la sección 6.6.
 
 **Lo que responde el backend (todo bien)**
 ```json
@@ -186,11 +186,11 @@ Códigos: `TEXTO_VACIO`, `TEXTO_MUY_LARGO`, `NO_ENTIENDO`, `ERROR_INTERNO`. El f
 ### 6.2 `POST /logros`
 ```json
 // envía
-{ "texto": "pagó su planilla de luz", "nombre": "Carmen", "acompanante": "rosa" }
+{ "texto": "pagó su planilla de luz", "nombre": "Carmen", "acompanante": "rosa", "idioma": "es" }
 // responde
 { "ok": true, "id": "a1b2c3", "fecha": "2026-12-13T15:30:00Z" }
 ```
-`nombre` es opcional, solo el primer nombre (o "Alguien"), máximo 20 caracteres.
+`nombre` es opcional, solo el primer nombre (o "Alguien"), máximo 20 caracteres. `idioma` se guarda tal cual (el muro mezcla idiomas, y está bien).
 
 ### 6.3 `GET /logros`
 ```json
@@ -227,9 +227,34 @@ Cuando la persona se queda atrancada en un paso, toca "Tengo una duda con este p
 
 ### 6.5 Cómo trabaja el frontend sin AWS
 - `src/datos/ejemplo-explicacion.json` con la respuesta de ejemplo de arriba.
-- `src/api.js` con 4 funciones: `explicar(texto, acompanante)`, `preguntar()`, `guardarLogro()`, `leerLogros()`.
+- Un ejemplo por idioma: `ejemplo-explicacion-en.json`, `-pt.json`, `-qu.json` (si falta, se usa el de español).
+- `src/api.js` con 4 funciones: `explicar(texto, acompanante, idioma)`, `preguntar({ ..., idioma })`, `guardarLogro()`, `leerLogros()`.
 - Si `VITE_API_URL` está vacía, devuelven los datos de ejemplo (con 2 segundos de espera para simular) y los logros se guardan en `localStorage`. Cuando el compañero pase la URL, se pone en `.env` y **no se cambia nada más**.
 - **Plan B:** si AWS no llega a tiempo, la demo funciona igual con los datos de ejemplo y el muro en `localStorage`.
+
+### 6.6 Idiomas (para Alex: qué tiene que hacer el prompt)
+El frontend ya manda `idioma` en `POST /explicar`, `POST /preguntar` y `POST /logros`. Hoy los valores son:
+
+| `idioma` | Idioma | Notas |
+|---|---|---|
+| `es` | Español | por defecto |
+| `en` | Inglés | |
+| `pt` | Portugués | |
+| `qu` | Kichwa (Runa Shimi) de Ecuador | Kichwa unificado. Borrador: revisar con un hablante |
+
+**Qué hacer en las Lambdas `explicar` y `preguntar`:**
+1. Leer `idioma` del body. Si no viene o no está en la lista, usar `"es"` (no dar error).
+2. Tener un mapa en el código, por ejemplo `{ es: "español", en: "inglés (English)", pt: "portugués (português do Brasil)", qu: "kichwa de Ecuador (Kichwa unificado, Runa Shimi)" }`.
+3. Agregar al prompt del sistema:
+   > Responde SIEMPRE en {nombre del idioma}, con palabras muy sencillas, aunque el texto original esté en otro idioma. Las **claves** del JSON se quedan igual, en español (`tipoDocumento`, `saludo`, `resumen`, `datosClave`, `etiqueta`, `valor`, `pasos`, `titulo`, `texto`, `logroSugerido`, `despedida`); solo traduce los **valores**. Los números, fechas, montos y teléfonos se copian tal como están en el texto. Los nombres propios de instituciones no se traducen.
+4. Solo para `qu`, agregar:
+   > Escribe en Kichwa unificado de Ecuador, con frases cortas. Si una palabra técnica no tiene una palabra en kichwa (banco, planilla, cédula, código), déjala en español. No mezcles con quechua de Perú o Bolivia.
+5. Los mensajes de error (`mensaje`) también en ese idioma. Si es más fácil, la Lambda puede devolver solo `error` y el frontend ya tiene los mensajes amables en cada idioma (`src/textos.js` → `errores`).
+6. Probar en el playground de Bedrock con la planilla de luz en `en` y en `qu` antes de desplegar.
+
+**Agregar un idioma nuevo** (por ejemplo náhuatl `nah` o guaraní `gn`): una línea en `src/idiomas.js`, sus textos en `src/textos.js` (lo que falte sale en español) y una entrada en el mapa de la Lambda. Nada más.
+
+**Voz y micrófono:** usan el navegador. Español, inglés y portugués tienen voz propia. El kichwa no tiene voz ni dictado en ningún navegador, así que se lee con la voz en español (el alfabeto unificado se pronuncia casi igual) y la app lo avisa con una línea en pantalla. Con Amazon Polly pasa lo mismo: no tiene kichwa.
 
 ---
 
@@ -265,7 +290,7 @@ Cuando la persona se queda atrancada en un paso, toca "Tengo una duda con este p
 - [ ] Pasarle a Marina la URL para `VITE_API_URL`
 - [ ] Tabla DynamoDB `Logros` (clave `id`, bajo demanda) + Lambda `logros` con `POST` y `GET`
 - [ ] Publicar en **Amplify Hosting** desde el repo (rama `main`) con la variable `VITE_API_URL`
-- [ ] (Si da tiempo) prompt en kichwa para `idioma: "qu"`
+- [ ] (Si da tiempo) prompt multilingüe: responder en el `idioma` que llega (sección 6.6)
 
 ---
 
@@ -288,7 +313,7 @@ Cuando la persona se queda atrancada en un paso, toca "Tengo una duda con este p
 | 9:00 – 12:00 | "Pensando…", Explicación, Paso a paso con botón "Escuchar" | Lambda `explicar` + API Gateway + CORS |
 | 12:00 – 14:00 | **Conectar juntos**: poner la URL real y probar con textos reales | |
 | 14:00 – 17:00 | "¡Lo lograste!" + muro de logros, pulir accesibilidad | DynamoDB + Lambda `logros` · Publicar en Amplify |
-| 17:00 – 18:00 | Extra: selector de idioma (kichwa) | Extra: prompt en kichwa |
+| 17:00 – 18:00 | Hecho: selector de idioma (es, en, pt, kichwa) | Extra: prompt multilingüe (6.6) |
 | 18:00 → | Probar en celulares, ensayar la demo 3 veces, grabar video de respaldo, README | |
 
 Si a las 14:00 AWS todavía no responde, **no pelear con eso**: la demo va con datos de ejemplo y se explica la arquitectura con un dibujo.

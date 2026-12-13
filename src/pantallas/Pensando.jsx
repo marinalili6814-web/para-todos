@@ -1,10 +1,10 @@
 // Pantalla 5: el acompañante "lee" con calma mientras la IA responde
 import { useEffect } from 'react'
-import { acompanantes } from '../acompanantes'
+import { useAcompanante } from '../idioma'
 import { hablar } from '../voz'
 
 export default function Pensando({ acompanante, narracion }) {
-  const a = acompanantes[acompanante]
+  const a = useAcompanante(acompanante)
   useEffect(() => { if (narracion) hablar(a.frases.espera) }, [a, narracion])
 
   return (

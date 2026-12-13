@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { acompanantes } from '../acompanantes'
 import { leerLogros } from '../api'
+import { useIdioma, useTextos } from '../idioma'
 import { Nota, DoodleEstrella, DoodleCorazon, DoodleChispa, DoodleCheck } from '../dibujos'
 import pasto from '../assets/pasto.svg'
 import { IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
@@ -22,45 +23,51 @@ const letraPara = (fondo) => (contraste(fondo, '#ffffff') > contraste(fondo, '#2
 const GIROS = [-3, 2.5, -1.5, 3.5, -2.5, 1.5]
 const DIBUJOS = [DoodleChispa, null, DoodleCorazon, DoodleEstrella, null, DoodleCheck]
 
-function cuando(fecha) {
+// "Hoy", "Ayer" o "El 3 de diciembre", en el idioma elegido
+function cuando(fecha, t, idioma) {
   const d = new Date(fecha)
   const hoy = new Date()
   const ayer = new Date(Date.now() - 86400000)
-  if (d.toDateString() === hoy.toDateString()) return 'hoy'
-  if (d.toDateString() === ayer.toDateString()) return 'ayer'
-  return d.toLocaleDateString('es', { day: 'numeric', month: 'long' })
+  if (d.toDateString() === hoy.toDateString()) return t.hoy
+  if (d.toDateString() === ayer.toDateString()) return t.ayer
+  // El navegador no sabe fechas en kichwa: para "qu" usamos el formato en español
+  const formato = idioma === 'qu' ? 'es' : idioma
+  return t.elDia(d.toLocaleDateString(formato, { day: 'numeric', month: 'long' }))
 }
 
 export default function Muro({ alOtroPapel, alInicio }) {
   const [logros, setLogros] = useState(null)
+  const idioma = useIdioma()
+  const todos = useTextos()
+  const t = todos.muro
 
   useEffect(() => { leerLogros().then((r) => setLogros(r.logros || [])) }, [])
 
   return (
     <>
-      <Nota className="nota-saludo">mira todo lo que se logró,</Nota>
-      <h1 className="titulo-grande">Muro de logros</h1>
-      <p className="bajada">Personas como tú que entendieron su trámite y lo hicieron. Sin nombres completos ni datos personales.</p>
+      <Nota className="nota-saludo">{t.nota}</Nota>
+      <h1 className="titulo-grande">{t.titulo}</h1>
+      <p className="bajada">{t.bajada}</p>
 
-      {logros === null && <p role="status">Cargando…</p>}
-      {logros?.length === 0 && <p className="bajada">Todavía no hay logros. ¡El tuyo puede ser el primero!</p>}
+      {logros === null && <p role="status">{t.cargando}</p>}
+      {logros?.length === 0 && <p className="bajada">{t.vacio}</p>}
 
       <div className="muro-jardin">
         <ul className="muro">
           {logros?.map((l, n) => {
             const a = acompanantes[l.acompanante]
             const Dibujo = DIBUJOS[n % DIBUJOS.length]
-            const dia = cuando(l.fecha)
+            const dia = cuando(l.fecha, t, idioma)
             const fondo = COLORES[n % COLORES.length]
             return (
               <li key={l.id} className="postit"
                 style={{ '--giro': `${GIROS[n % GIROS.length]}deg`, '--fondo': fondo, '--letra': letraPara(fondo) }}>
                 {Dibujo && <span className="postit-dibujo"><Dibujo /></span>}
                 <p className="postit-texto">
-                  <strong>{dia === 'hoy' ? 'Hoy' : dia === 'ayer' ? 'Ayer' : `El ${dia}`}, {l.nombre}</strong>{' '}
+                  <strong>{dia}, {l.nombre}</strong>{' '}
                   {l.texto}
                 </p>
-                {a && <span className="postit-con">con {a.nombre}</span>}
+                {a && <span className="postit-con">{todos.celebracion.con(a.nombre)}</span>}
               </li>
             )
           })}
@@ -70,10 +77,10 @@ export default function Muro({ alOtroPapel, alInicio }) {
 
       <div className="acciones fila">
         <button className="pildora pildora-grande pildora-principal" onClick={alOtroPapel}>
-          Ayudarme con otro papel <IconoFlechaDerecha />
+          {t.otroPapel} <IconoFlechaDerecha />
         </button>
         <button className="pildora pildora-grande" onClick={alInicio}>
-          <IconoFlechaIzquierda /> Volver al inicio
+          <IconoFlechaIzquierda /> {t.volverInicio}
         </button>
       </div>
     </>

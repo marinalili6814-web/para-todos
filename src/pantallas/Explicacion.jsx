@@ -1,6 +1,6 @@
 // Pantalla 6: la explicación sencilla (o un error amable)
 import { useEffect } from 'react'
-import { acompanantes } from '../acompanantes'
+import { useAcompanante, useTextos } from '../idioma'
 import { hablar, callar } from '../voz'
 import { Nota } from '../dibujos'
 import {
@@ -17,7 +17,9 @@ const iconoPorTipo = {
 }
 
 export default function Explicacion({ acompanante, narracion, resultado, alPasoAPaso, alCorregir }) {
-  const a = acompanantes[acompanante]
+  const a = useAcompanante(acompanante)
+  const todos = useTextos()
+  const t = todos.explicacion
 
   const paraLeer = resultado.ok
     ? [resultado.saludo, resultado.resumen, ...resultado.datosClave.map((d) => `${d.etiqueta}: ${d.valor}.`)].join(' ')
@@ -39,7 +41,7 @@ export default function Explicacion({ acompanante, narracion, resultado, alPasoA
           <h1 className="globo">{resultado.mensaje}</h1>
         </div>
         <button className="pildora pildora-grande" onClick={alCorregir}>
-          <IconoFlechaIzquierda /> Intentar otra vez
+          <IconoFlechaIzquierda /> {t.intentarOtraVez}
         </button>
       </>
     )
@@ -53,11 +55,11 @@ export default function Explicacion({ acompanante, narracion, resultado, alPasoA
         </span>
         <p className="globo">{resultado.saludo}</p>
         <button className="pildora pildora-chica" onClick={() => hablar(paraLeer)}>
-          <IconoAltavoz /> Escuchar
+          <IconoAltavoz /> {todos.escuchar}
         </button>
       </div>
 
-      <Nota className="nota-saludo">mira, es tu</Nota>
+      <Nota className="nota-saludo">{t.notaEsTu}</Nota>
       <h1 className="titulo-grande">{resultado.tipoDocumento.toLowerCase()}</h1>
       <p className="bajada resumen">{resultado.resumen}</p>
 
@@ -78,10 +80,10 @@ export default function Explicacion({ acompanante, narracion, resultado, alPasoA
 
       <div className="acciones fila">
         <button className="pildora pildora-grande" onClick={alPasoAPaso}>
-          Vamos paso a paso <IconoFlechaDerecha />
+          {t.vamosPasoAPaso} <IconoFlechaDerecha />
         </button>
         <button className="pildora" onClick={alCorregir}>
-          <IconoFlechaIzquierda /> Cambiar el texto
+          <IconoFlechaIzquierda /> {t.cambiarTexto}
         </button>
       </div>
     </>
