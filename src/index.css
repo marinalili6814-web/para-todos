@@ -185,3 +185,38 @@ body {
   font-weight: 700;
   font-size: 1.3em;
 }
+
+/* ===== Mano que sigue al mouse (solo computadora) ===== */
+.barra-botones { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.solo-compu { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .solo-compu { display: inline-flex; }
+}
+
+/* Con la mano prendida escondemos la flecha normal (menos en cajas de texto) */
+html.con-mano, html.con-mano * { cursor: none !important; }
+html.con-mano input, html.con-mano textarea { cursor: text !important; }
+
+.mano-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;          /* nunca bloquea un clic */
+  will-change: transform;
+}
+.mano-cursor.escondida { opacity: 0; }
+.mano-dibujo { display: block; transition: transform 0.12s ease-out; }
+.mano-toque { opacity: 0; transition: opacity 0.12s; }
+
+/* Sobre algo que se puede tocar: crece y aparecen las rayitas */
+.mano-cursor.sobre-boton .mano-dibujo { transform: scale(1.18) rotate(-6deg); }
+.mano-cursor.sobre-boton .mano-toque { opacity: 1; }
+/* Al hacer clic: se "aprieta" un poquito */
+.mano-cursor.apretando .mano-dibujo { transform: scale(1.05) rotate(-6deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mano-dibujo, .mano-toque { transition: none; }
+  .mano-cursor.sobre-boton .mano-dibujo,
+  .mano-cursor.apretando .mano-dibujo { transform: none; }
+}

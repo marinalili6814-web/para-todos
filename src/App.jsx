@@ -3,6 +3,7 @@ import Inicio from './pantallas/Inicio'
 import ElegirAcompanante from './pantallas/ElegirAcompanante'
 import { acompanantes } from './acompanantes'
 import { IconoFlechaIzquierda } from './iconos'
+import ManoCursor from './ManoCursor'
 
 function App() {
   // A+ : se recuerda aunque se cierre la página
@@ -14,6 +15,14 @@ function App() {
   // 'rosa' o 'lucho' (se recuerda para la próxima vez)
   const [acompanante, setAcompanante] = useState(localStorage.getItem('acompanante'))
 
+  // Mano que sigue al mouse (solo en computadora). Prendida por defecto.
+  const [mano, setMano] = useState(localStorage.getItem('mano') !== 'no')
+
+  function cambiarMano() {
+    localStorage.setItem('mano', mano ? 'no' : 'si')
+    setMano(!mano)
+  }
+
   function cambiarTamano() {
     localStorage.setItem('grande', grande ? 'no' : 'si')
     setGrande(!grande)
@@ -23,10 +32,15 @@ function App() {
     <div className={grande ? 'pagina grande' : 'pagina'}>
       <header className="barra">
         <span className="marca">para todos</span>
-        <button className="pildora pildora-chica" onClick={cambiarTamano}
-          aria-pressed={grande} aria-label="Agrandar la letra">
-          A+ Letra grande
-        </button>
+        <div className="barra-botones">
+          <button className="pildora pildora-chica solo-compu" onClick={cambiarMano} aria-pressed={mano}>
+            {mano ? 'Quitar la mano' : 'Poner la mano'}
+          </button>
+          <button className="pildora pildora-chica" onClick={cambiarTamano}
+            aria-pressed={grande} aria-label="Agrandar la letra">
+            A+ Letra grande
+          </button>
+        </div>
       </header>
 
       <main className="contenido">
@@ -57,6 +71,8 @@ function App() {
       </main>
 
       <footer className="pie">Nadie se queda atrás</footer>
+
+      <ManoCursor activa={mano} />
     </div>
   )
 }
