@@ -52,7 +52,7 @@ Muchas personas se quedan trabadas frente a una carta del banco, una planilla de
 6. Muro de logros
 
 ### Si da tiempo (domingo en la tarde)
-- Varios idiomas: el frontend ya está listo (español, inglés, portugués y kichwa en borrador). Falta que el prompt responda en el idioma pedido (sección 6.6).
+- Varios idiomas: el frontend ya está listo (español, inglés, portugués, y en borrador kichwa, náhuatl y maya yucateco). Falta que el prompt responda en el idioma pedido (sección 6.6).
 
 ### No
 - **Fotos ni archivos** (nada de cámara, subir imágenes ni Textract)
@@ -146,7 +146,7 @@ Es **lo más importante para no estorbarnos**. Lo acordamos hoy y no se cambia s
 ```
 - `texto`: lo que escribió, pegó o dictó la persona. Entre 10 y 4000 caracteres.
 - `acompanante`: `"rosa"` o `"lucho"`
-- `idioma`: `"es"`, `"en"`, `"pt"` o `"qu"` (kichwa). La lista está en la sección 6.6.
+- `idioma`: `"es"`, `"en"`, `"pt"`, `"qu"` (kichwa), `"nah"` (náhuatl) o `"yua"` (maya yucateco). La lista está en la sección 6.6.
 
 **Lo que responde el backend (todo bien)**
 ```json
@@ -227,7 +227,7 @@ Cuando la persona se queda atrancada en un paso, toca "Tengo una duda con este p
 
 ### 6.5 Cómo trabaja el frontend sin AWS
 - `src/datos/ejemplo-explicacion.json` con la respuesta de ejemplo de arriba.
-- Un ejemplo por idioma: `ejemplo-explicacion-en.json`, `-pt.json`, `-qu.json` (si falta, se usa el de español).
+- Un ejemplo por idioma: `ejemplo-explicacion-en.json`, `-pt`, `-qu`, `-nah`, `-yua` (si falta, se usa el de español).
 - `src/api.js` con 4 funciones: `explicar(texto, acompanante, idioma)`, `preguntar({ ..., idioma })`, `guardarLogro()`, `leerLogros()`.
 - Si `VITE_API_URL` está vacía, devuelven los datos de ejemplo (con 2 segundos de espera para simular) y los logros se guardan en `localStorage`. Cuando el compañero pase la URL, se pone en `.env` y **no se cambia nada más**.
 - **Plan B:** si AWS no llega a tiempo, la demo funciona igual con los datos de ejemplo y el muro en `localStorage`.
@@ -241,20 +241,24 @@ El frontend ya manda `idioma` en `POST /explicar`, `POST /preguntar` y `POST /lo
 | `en` | Inglés | |
 | `pt` | Portugués | |
 | `qu` | Kichwa (Runa Shimi) de Ecuador | Kichwa unificado. Borrador: revisar con un hablante |
+| `nah` | Náhuatl (México) | Borrador: revisar con un hablante |
+| `yua` | Maya yucateco (México) | Borrador: revisar con un hablante |
 
 **Qué hacer en las Lambdas `explicar` y `preguntar`:**
 1. Leer `idioma` del body. Si no viene o no está en la lista, usar `"es"` (no dar error).
-2. Tener un mapa en el código, por ejemplo `{ es: "español", en: "inglés (English)", pt: "portugués (português do Brasil)", qu: "kichwa de Ecuador (Kichwa unificado, Runa Shimi)" }`.
+2. Tener un mapa en el código, por ejemplo `{ es: "español", en: "inglés (English)", pt: "portugués (português do Brasil)", qu: "kichwa de Ecuador (Kichwa unificado, Runa Shimi)", nah: "náhuatl de México (variante central, escritura moderna)", yua: "maya yucateco (Maayat'aan, alfabeto de 1984)" }`.
 3. Agregar al prompt del sistema:
    > Responde SIEMPRE en {nombre del idioma}, con palabras muy sencillas, aunque el texto original esté en otro idioma. Las **claves** del JSON se quedan igual, en español (`tipoDocumento`, `saludo`, `resumen`, `datosClave`, `etiqueta`, `valor`, `pasos`, `titulo`, `texto`, `logroSugerido`, `despedida`); solo traduce los **valores**. Los números, fechas, montos y teléfonos se copian tal como están en el texto. Los nombres propios de instituciones no se traducen.
 4. Solo para `qu`, agregar:
    > Escribe en Kichwa unificado de Ecuador, con frases cortas. Si una palabra técnica no tiene una palabra en kichwa (banco, planilla, cédula, código), déjala en español. No mezcles con quechua de Perú o Bolivia.
+
+   Para `nah` y `yua`, lo mismo: frases cortas y las palabras técnicas (banco, recibo, CURP, código) en español. Son idiomas con poco texto en internet, así que el modelo puede equivocarse más: probarlo y, si responde mal, que la Lambda conteste en español y el frontend igual funciona.
 5. Los mensajes de error (`mensaje`) también en ese idioma. Si es más fácil, la Lambda puede devolver solo `error` y el frontend ya tiene los mensajes amables en cada idioma (`src/textos.js` → `errores`).
 6. Probar en el playground de Bedrock con la planilla de luz en `en` y en `qu` antes de desplegar.
 
 **Agregar un idioma nuevo** (por ejemplo náhuatl `nah` o guaraní `gn`): una línea en `src/idiomas.js`, sus textos en `src/textos.js` (lo que falte sale en español) y una entrada en el mapa de la Lambda. Nada más.
 
-**Voz y micrófono:** usan el navegador. Español, inglés y portugués tienen voz propia. El kichwa no tiene voz ni dictado en ningún navegador, así que se lee con la voz en español (el alfabeto unificado se pronuncia casi igual) y la app lo avisa con una línea en pantalla. Con Amazon Polly pasa lo mismo: no tiene kichwa.
+**Voz y micrófono:** usan el navegador. Español, inglés y portugués tienen voz propia. El kichwa, el náhuatl y el maya no tienen voz ni dictado en ningún navegador, así que se leen con la voz en español (de Ecuador para kichwa, de México para náhuatl y maya) y la app lo avisa con una línea en pantalla. Con Amazon Polly pasa lo mismo: no tiene ninguno de los tres.
 
 ---
 
@@ -313,7 +317,7 @@ El frontend ya manda `idioma` en `POST /explicar`, `POST /preguntar` y `POST /lo
 | 9:00 – 12:00 | "Pensando…", Explicación, Paso a paso con botón "Escuchar" | Lambda `explicar` + API Gateway + CORS |
 | 12:00 – 14:00 | **Conectar juntos**: poner la URL real y probar con textos reales | |
 | 14:00 – 17:00 | "¡Lo lograste!" + muro de logros, pulir accesibilidad | DynamoDB + Lambda `logros` · Publicar en Amplify |
-| 17:00 – 18:00 | Hecho: selector de idioma (es, en, pt, kichwa) | Extra: prompt multilingüe (6.6) |
+| 17:00 – 18:00 | Hecho: selector de idioma (es, en, pt, kichwa, náhuatl, maya) | Extra: prompt multilingüe (6.6) |
 | 18:00 → | Probar en celulares, ensayar la demo 3 veces, grabar video de respaldo, README | |
 
 Si a las 14:00 AWS todavía no responde, **no pelear con eso**: la demo va con datos de ejemplo y se explica la arquitectura con un dibujo.

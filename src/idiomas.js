@@ -19,6 +19,9 @@ export const IDIOMAS = [
   // Kichwa de Ecuador (Kichwa unificado). Los navegadores no traen voz ni dictado en kichwa:
   // usamos la voz en español, que suena parecido porque el alfabeto unificado se lee casi igual.
   { codigo: 'qu', nombre: 'Kichwa (Runa Shimi)', voz: 'es-EC', dictado: 'es-EC', vozPropia: false, borrador: true },
+  // Náhuatl y maya yucateco (México). Tampoco hay voz ni dictado: usamos el español de México.
+  { codigo: 'nah', nombre: 'Náhuatl (Nawatlahtolli)', voz: 'es-MX', dictado: 'es-MX', vozPropia: false, borrador: true },
+  { codigo: 'yua', nombre: "Maya (Maayat'aan)", voz: 'es-MX', dictado: 'es-MX', vozPropia: false, borrador: true },
 ]
 
 export const IDIOMA_BASE = 'es'

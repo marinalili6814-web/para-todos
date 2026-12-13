@@ -5,10 +5,12 @@ import ejemploEs from './datos/ejemplo-explicacion.json'
 import ejemploEn from './datos/ejemplo-explicacion-en.json'
 import ejemploPt from './datos/ejemplo-explicacion-pt.json'
 import ejemploQu from './datos/ejemplo-explicacion-qu.json'
+import ejemploNah from './datos/ejemplo-explicacion-nah.json'
+import ejemploYua from './datos/ejemplo-explicacion-yua.json'
 import { textosPara } from './idioma'
 
 // Ejemplos para trabajar sin AWS. Si un idioma no tiene ejemplo, se usa el de español.
-const ejemplos = { es: ejemploEs, en: ejemploEn, pt: ejemploPt, qu: ejemploQu }
+const ejemplos = { es: ejemploEs, en: ejemploEn, pt: ejemploPt, qu: ejemploQu, nah: ejemploNah, yua: ejemploYua }
 
 const API = import.meta.env.VITE_API_URL // ej: https://abc123.execute-api.us-east-1.amazonaws.com
 export const usandoEjemplo = !API

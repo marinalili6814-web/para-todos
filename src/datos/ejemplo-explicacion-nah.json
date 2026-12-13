@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "tipoDocumento": "Amatl tlen tlahuilli",
+  "saludo": "Ma ahmo ximotequipacho, inin ce amatl tlen tlahuilli. Amo ohui.",
+  "resumen": "Inin amatl tlen tlahuilli ipan noviembre. Monequi tictlaxtlahuaz 23,40 dólares achtopa 20 de diciembre.",
+  "datosClave": [
+    {
+      "tipo": "fecha",
+      "etiqueta": "Pagar hasta",
+      "valor": "20 de diciembre"
+    },
+    {
+      "tipo": "monto",
+      "etiqueta": "Total a pagar",
+      "valor": "$23,40"
+    },
+    {
+      "tipo": "contacto",
+      "etiqueta": "Si tienes dudas, llama a",
+      "valor": "1800 123 456"
+    },
+    {
+      "tipo": "alerta",
+      "etiqueta": "Importante",
+      "valor": "Si pagas tarde te cobran un recargo."
+    }
+  ],
+  "pasos": [
+    {
+      "numero": 1,
+      "titulo": "Xictemo motlapohual",
+      "texto": "Ipan amatl onca ce tlapohualli tlen quihtoa 'Código de cliente'. Yehuatl moaxca."
+    },
+    {
+      "numero": 2,
+      "titulo": "Xiyauh xictlaxtlahui",
+      "texto": "Hueli tictlaxtlahuaz ipan banco, ipan ce tienda tlen quipia 'Pago de servicios' noso ipan app tlen mobanco."
+    },
+    {
+      "numero": 3,
+      "titulo": "Xicmaca motlapohual",
+      "texto": "Xiquilhui cajero ticnequi tictlaxtlahuaz tlahuilli huan xicmaca in código."
+    },
+    {
+      "numero": 4,
+      "titulo": "Xicpia in amatzintli",
+      "texto": "Mitzmacazque ce comprobante. Xicpia hasta occe metztli."
+    }
+  ],
+  "logroSugerido": "oquitlaxtlahuac itlahuil",
+  "despedida": "¡Cualli otiquichiuh! Nican nicah ic occeppa."
+}

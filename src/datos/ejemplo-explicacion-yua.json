@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "tipoDocumento": "U ju'unil sáasil",
+  "saludo": "Ma' a sajaktal, le je'ela' u ju'unil a sáasil. Ma' talamtak.",
+  "resumen": "U ju'unil u sáasil noviembre. K'a'abet a bo'otik 23,40 dólares tak 20 de diciembre.",
+  "datosClave": [
+    {
+      "tipo": "fecha",
+      "etiqueta": "Pagar hasta",
+      "valor": "20 de diciembre"
+    },
+    {
+      "tipo": "monto",
+      "etiqueta": "Total a pagar",
+      "valor": "$23,40"
+    },
+    {
+      "tipo": "contacto",
+      "etiqueta": "Si tienes dudas, llama a",
+      "valor": "1800 123 456"
+    },
+    {
+      "tipo": "alerta",
+      "etiqueta": "Importante",
+      "valor": "Si pagas tarde te cobran un recargo."
+    }
+  ],
+  "pasos": [
+    {
+      "numero": 1,
+      "titulo": "Kaxt a código",
+      "texto": "Ti' le ju'uno' yaan jump'éel número ku ya'alik 'Código de cliente'. Le je'elo' a ti'a'al."
+    },
+    {
+      "numero": 2,
+      "titulo": "Xi'iken bo'ol",
+      "texto": "Je'el u páajtal a bo'otik ti' banco, ti' jump'éel tienda yaan 'Pago de servicios' wa ti' u app a banco."
+    },
+    {
+      "numero": 3,
+      "titulo": "Ts'áa a código",
+      "texto": "A'al ti' cajero a k'áat a bo'otik le sáasil yéetel ts'áa ti' le código."
+    },
+    {
+      "numero": 4,
+      "titulo": "Kanáant le chan ju'uno'",
+      "texto": "Yaan u ts'a'abal ta k'ab jump'éel comprobante. Kanáant tak u jeel winal."
+    }
+  ],
+  "logroSugerido": "tu bo'otaj u sáasil",
+  "despedida": "¡Jach ma'alob a beetik! Waye' yaanen utia'al u jeel."
+}

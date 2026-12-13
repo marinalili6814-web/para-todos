@@ -1,8 +1,10 @@
 // Todos los textos fijos de la app, por idioma.
 // Si a un idioma le falta un texto, se muestra el de español (ver src/idioma.js).
 //
-// IMPORTANTE (kichwa, "qu"): ES UN BORRADOR. Lo escribimos sin un hablante nativo.
-// Antes de mostrarlo como definitivo, una persona que hable kichwa debe revisarlo.
+// IMPORTANTE (kichwa "qu", náhuatl "nah" y maya "yua"): SON BORRADORES.
+// Los escribimos sin un hablante nativo. Antes de mostrarlos como definitivos,
+// una persona que hable cada idioma debe revisarlos. En náhuatl y maya solo
+// traducimos los textos cortos; los largos salen en español (a propósito).
 // Inglés y portugués: revisar también si alguien del equipo los domina.
 //
 // Los textos que cambian (nombres, números) son funciones: (n) => `...${n}...`
@@ -673,6 +675,237 @@ export const textos = {
           espera: 'Allimanta, ñami charini…',
           animo: 'Shinami. Shuk pasu ashtawan.',
           celebracion: '¡Tukurkami! Ushankimi.',
+        },
+      },
+    },
+  },
+  // ===================== NÁHUATL (NAWATLAHTOLLI) =====================
+  // BORRADOR: falta revisión de un hablante. Los textos largos que no están aquí salen en español.
+  nah: {
+    pie: 'Ayac mocahua icampa',
+    avisoIdioma: 'Náhuatl en revisión. La voz y el micrófono funcionan en español.',
+    vozSi: 'Tlahtolli: quema',
+    vozNo: 'Tlahtolli: ahmo',
+    letra: 'tlahcuilolli',
+    quitarMano: 'Xiquixti in maitl',
+    ponerMano: 'Xictlali in maitl',
+    idioma: 'Tlahtolli',
+    tutorial: {
+      idiomaTitulo: 'xicpepena motlahtol',
+      vozTitulo: 'nimitzpohuiliz chicahuac',
+      letraTitulo: 'huei tlahcuilolli, tepiton tlahcuilolli',
+      manoTitulo: 'ce maitl mitzhuica',
+      contador: (n, total) => `${n} / ${total}`,
+      siguiente: 'Niman',
+      listo: '¡Ma tipehuacan!',
+      saltar: 'Xicpano',
+    },
+    escuchar: 'Xiccaqui',
+    volver: 'Ximocuepa',
+    inicio: {
+      titulo: 'ma tiquittacan tohuan',
+      empezar: 'Ma tipehuacan',
+      verMuro: 'Xiquitta in tepantli',
+      notaDibujo: '¡piyali!',
+      pasos: ['Xinechilhui tlen omitzmacaque', 'Nimitzilhuiz ica yolic tlahtolli', 'Ce ce tlamantli ticchihuazque', 'Ticpaquiltizque tlen otiquichiuh'],
+    },
+    elegir: {
+      titulo: '¿aquin mitzhuica axcan?',
+      elegida: 'pepentli',
+      elegido: 'pepentli',
+      seguirCon: (nombre) => `Ma tiyacan ica ${nombre}`,
+      vamos: '¡ma tiyacan!',
+    },
+    narracion: {
+      nota: (nombre) => `${nombre} motlahtlania,`,
+      titulo: '¿ticnequi ma nimitzpohuili chicahuac?',
+      si: 'Quema, xinechpohuili',
+      no: 'Ahmo, nehhuatl nipohuaz',
+    },
+    cuentame: {
+      explicame: 'Xinechilhui',
+      escuchando: 'Nimitzcaqui… xicpachoa ic tlami',
+      microfono: 'Xitlahto ica micrófono',
+    },
+    explicacion: {
+      intentarOtraVez: 'Occeppa',
+      vamosPasoAPaso: 'Ce ce tlamantli',
+    },
+    pasos: {
+      loHaremos: 'Ticchihuazque ipan',
+      nPasos: (n) => `${n} tlamantli`,
+      pasoDe: (n, total) => `${n} / ${total}`,
+      paso: (n) => `Tlamantli ${n}`,
+      yaLoHice: '¡Onicchiuh!',
+      siguiente: 'Niman',
+      anterior: 'Achtopa',
+    },
+    duda: {
+      boton: 'Nicpia ce tlatlaniliztli',
+      preguntar: 'Xitlatlani',
+      pensando: (nombre) => `${nombre} moyolnonotza…`,
+      cerrar: 'Xictzacua',
+      tuPregunta: 'Motlatlaniliz:',
+      otraCosa: 'Occe tlatlaniliztli',
+      yaEntendi: 'Onicmat',
+    },
+    celebracion: {
+      dice: (nombre) => `${nombre} quihtoa,`,
+      titulo: '¡otiquichiuh!',
+      hoy: (quien) => `Axcan, ${quien}`,
+      con: (nombre) => `ica ${nombre}`,
+      comoTeLlamas: '¿Quen motoca? (intla ticnequi)',
+      ponerEnMuro: 'Xictlali ipan tepantli',
+      alguien: 'Aca',
+    },
+    muro: {
+      titulo: 'Tepantli tlen otiquichiuhque',
+      hoy: 'Axcan',
+      ayer: 'Yalhua',
+      elDia: (dia) => dia,
+      otroPapel: 'Xinechpalehui ica occe amatl',
+      volverInicio: 'Ximocuepa ipan pehualiztli',
+    },
+    errores: {
+      TEXTO_VACIO: 'Xinechilhui achi ocachi, ic nimitzpalehuiz cualli.',
+      ERROR_INTERNO: 'Ayoh, opoliuh in internet. ¿Occeppa?',
+    },
+    respuestaEjemplo: (paso) => `Quema, nimitzilhuiz occequi. Ipan inin tlamantli zan xicchihua inin: ${paso.texto} Intla ahmo ticmati, occeppa xinechtlatlani.`,
+    acompanantes: {
+      rosa: {
+        presentacion: 'Ma ahmo ximotequipacho, nopiltzin, ma tiquittacan tohuan.',
+        frases: {
+          saludo: '¡Piyali, nopiltzin! Xinechilhui tlen omitzmacaque.',
+          preguntaVoz: 'Nopiltzin, ¿ticnequi ma nimitzpohuili chicahuac?',
+          instruccion: 'Nican xicuilo tlen ticnequi, noso xicpachoa in micrófono huan xinechnotza.',
+          espera: 'Yolic nicpohuaz, achitzin…',
+          animo: '¡Cualli! Ma tiyacan occe.',
+          celebracion: '¡Cualli otiquichiuh! Nipaqui mopampa.',
+        },
+      },
+      lucho: {
+        presentacion: 'Yolic, ce ce tlamantli.',
+        frases: {
+          saludo: 'Piyali. ¿Tlen nican onca?',
+          preguntaVoz: '¿Ticnequi ma nimitzpohuili chicahuac?',
+          instruccion: 'Nican xicuilo tlen ticnequi, noso xicpachoa in micrófono huan xinechnotza.',
+          espera: 'Yolic, ye nicpia…',
+          animo: 'Quema. Occe tlamantli.',
+          celebracion: '¡Ye otlan! Tihueli.',
+        },
+      },
+    },
+  },
+
+  // ===================== MAYA YUCATECO (MAAYAT'AAN) =====================
+  // BORRADOR: falta revisión de un hablante. Los textos largos que no están aquí salen en español.
+  yua: {
+    pie: "Mix máak ku p'áatal paachil",
+    avisoIdioma: 'Maya en revisión. La voz y el micrófono funcionan en español.',
+    vozSi: "T'aan: je'el",
+    vozNo: "T'aan: ma'",
+    letra: "ts'íib",
+    quitarMano: "Luk'es k'ab",
+    ponerMano: "Ts'áa k'ab",
+    idioma: "T'aan",
+    tutorial: {
+      idiomaTitulo: "yéey a t'aan",
+      vozTitulo: "kin xookik k'a'amkach",
+      letraTitulo: "nojoch ts'íib, chichan ts'íib",
+      manoTitulo: "juntúul k'ab ku láak'intikech",
+      contador: (n, total) => `${n} / ${total}`,
+      siguiente: 'U jeel',
+      listo: "¡Ko'ox káajal!",
+      saltar: 'Máan',
+    },
+    escuchar: "U'uy",
+    volver: 'Suunaj',
+    inicio: {
+      titulo: "ko'ox ilik múul",
+      empezar: "Ko'ox káajal",
+      verMuro: "Il u pak'il le ts'o'oko'",
+      notaDibujo: "¡ba'ax ka wa'alik!",
+      pasos: ["A wa'alik ten ba'ax k'uch ta k'ab", "Kin tsolik ti' teech yéetel chéen t'aano'ob", "Jun p'éel jun p'éel k-beetik", "K-ki'imakkuunsik a meyaj"],
+    },
+    elegir: {
+      titulo: "¿máax ku láak'intikech bejla'e'?",
+      elegida: "yéeyta'an",
+      elegido: "yéeyta'an",
+      seguirCon: (nombre) => `Ko'ox yéetel ${nombre}`,
+      vamos: "¡ko'ox!",
+    },
+    narracion: {
+      nota: (nombre) => `${nombre} ku k'áatik,`,
+      titulo: "¿a k'áat in xookik k'a'amkach?",
+      si: "Je'el, xook ten",
+      no: "Ma', teen kin xookik",
+    },
+    cuentame: {
+      explicame: 'Tsol ten',
+      escuchando: "Tin wu'uyikech… pe'ech ti' utia'al ts'o'okol",
+      microfono: "T'aan yéetel micrófono",
+    },
+    explicacion: {
+      intentarOtraVez: "Ka'ats'it",
+      vamosPasoAPaso: "Ko'ox jun p'éel jun p'éel",
+    },
+    pasos: {
+      yaLoHice: "¡Ts'o'ok in beetik!",
+      siguiente: 'U jeel',
+      anterior: 'Paachil',
+    },
+    duda: {
+      boton: "Yaan in k'áatchi'",
+      preguntar: "K'áat",
+      pensando: (nombre) => `${nombre} ku tuukul…`,
+      cerrar: "K'al",
+      tuPregunta: "A k'áatchi':",
+      otraCosa: "K'áat u jeel",
+      yaEntendi: "Ts'o'ok in na'atik",
+    },
+    celebracion: {
+      dice: (nombre) => `${nombre} ku ya'alik,`,
+      titulo: "¡ts'o'ok a beetik!",
+      hoy: (quien) => `Bejla'e', ${quien}`,
+      con: (nombre) => `yéetel ${nombre}`,
+      comoTeLlamas: "¿Bix a k'aaba'? (wa a k'áat)",
+      ponerEnMuro: "Ts'áa ti' u pak'il",
+      alguien: "Juntúul máak",
+    },
+    muro: {
+      titulo: "U pak'il le ts'o'oko'",
+      hoy: "Bejla'e'",
+      ayer: "Ho'olje'",
+      elDia: (dia) => dia,
+      otroPapel: "Áanten yéetel u jeel ju'un",
+      volverInicio: "Suunaj tu káajbal",
+    },
+    errores: {
+      TEXTO_VACIO: "Tsikbalt ten u ya'abil, beyo' je'el u páajtal in wáantikech ma'alob.",
+      ERROR_INTERNO: "Ay, sa'at le internet. ¿Ka'ats'it?",
+    },
+    respuestaEjemplo: (paso) => `Je'el, kin tsolik u jeel bix. Te' jun p'éela' chéen ka beetik le je'ela': ${paso.texto} Wa ma' ta na'atik, k'áat ten ka'ats'it.`,
+    acompanantes: {
+      rosa: {
+        presentacion: "Ma' a sajaktal, chan x-ch'úupal, ko'ox ilik múul.",
+        frases: {
+          saludo: "¡Ba'ax ka wa'alik, chan x-ch'úupal! Tsikbalt ten ba'ax k'uch ta k'ab.",
+          preguntaVoz: "Chan x-ch'úupal, ¿a k'áat in xookik tuláakal k'a'amkach?",
+          instruccion: "Ts'íibt waye' ba'ax a k'áat, wa pe'ech' le micrófono ka t'aanen.",
+          espera: "Ch'a'a sáasil ka in xok, jun súutuk…",
+          animo: "¡Ma'alob! Ko'ox ti' u jeel.",
+          celebracion: "¡Jach ma'alob a beetik! Kiimak in wóol tumen teech.",
+        },
+      },
+      lucho: {
+        presentacion: "Káakbal, jun p'éel jun p'éel.",
+        frases: {
+          saludo: "Ma'alob k'iin. ¿Ba'ax yaan waye'?",
+          preguntaVoz: "¿A k'áat in xookik tuláakal k'a'amkach?",
+          instruccion: "Ts'íibt waye' ba'ax a k'áat, wa pe'ech' le micrófono ka t'aanen.",
+          espera: "Káakbal, ts'o'ok in náats'al…",
+          animo: "Beyo'. U jeel.",
+          celebracion: "¡Ts'o'ok! Je'el u páajtal a beetik.",
         },
       },
     },

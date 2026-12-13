@@ -31,7 +31,7 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 | Motriz o de escritura | Puede contarlo con su voz en vez de escribir |
 | Tecnológica | Sin registro ni contraseña; un solo botón para empezar |
 | Emocional | Un acompañante amable que nunca culpa y celebra cada logro |
-| Lingüística | Español, inglés, portugués y kichwa (Runa Shimi). Se agregan más idiomas con una línea |
+| Lingüística | Español, inglés, portugués y tres lenguas originarias: kichwa (Ecuador), náhuatl y maya yucateco (México). Se agregan más con una línea |
 
 ---
 
@@ -53,8 +53,8 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 
 ### Accesibilidad
 
-- **Idioma**: selector arriba (español, inglés, portugués y kichwa). La primera vez usa el idioma del navegador y luego lo recuerda. Toda la interfaz, la voz, el micrófono y la respuesta de la IA cambian de idioma.
-- **Voz**: lectura en voz alta y dictado con las APIs del navegador (`speechSynthesis` y `SpeechRecognition`). Funciona mejor en Chrome y Edge. En kichwa no existe voz en los navegadores: se usa la voz en español y la app lo dice con honestidad.
+- **Idioma**: selector arriba (español, inglés, portugués, kichwa, náhuatl y maya). La primera vez usa el idioma del navegador y luego lo recuerda. Toda la interfaz, la voz, el micrófono y la respuesta de la IA cambian de idioma.
+- **Voz**: lectura en voz alta y dictado con las APIs del navegador (`speechSynthesis` y `SpeechRecognition`). Funciona mejor en Chrome y Edge. En kichwa, náhuatl y maya no existe voz en los navegadores: se usa la voz en español y la app lo dice con honestidad. Las traducciones a lenguas originarias son borradores que deben revisar hablantes nativos.
 - **Letra**: 5 tamaños con A– y A+, y todo el diseño crece con la letra.
 - **Mano que sigue al mouse** (solo en computadora): señala con claridad lo que vas a tocar. No bloquea clics, se esconde al usar el teclado y se puede quitar.
 - **Teclado y lector de pantalla**: botones con texto y `aria-label`, foco visible, tutorial como diálogo accesible (Esc para saltar).
@@ -150,7 +150,7 @@ Respuesta:
 ```
 
 - `acompanante`: `rosa` o `lucho`.
-- `idioma`: `es`, `en`, `pt` o `qu` (kichwa). La IA responde en ese idioma con las mismas claves del JSON. Detalle del prompt en [PLAN.md](PLAN.md), sección 6.6.
+- `idioma`: `es`, `en`, `pt`, `qu` (kichwa), `nah` (náhuatl) o `yua` (maya yucateco). La IA responde en ese idioma con las mismas claves del JSON. Detalle del prompt en [PLAN.md](PLAN.md), sección 6.6.
 - `datosClave[].tipo`: `fecha`, `monto`, `contacto`, `alerta` u `otro`.
 - `pasos`: de 2 a 6.
 - Si algo sale mal: `{ "ok": false, "error": "NO_ENTIENDO", "mensaje": "Uy, no te entendí bien..." }`. Errores posibles: `TEXTO_VACIO`, `TEXTO_MUY_LARGO`, `NO_ENTIENDO`, `ERROR_INTERNO`.
@@ -227,7 +227,7 @@ src/
 ## Lo que sigue
 
 - **Modo ayudante**: un funcionario o voluntario carga la guía oficial de un trámite una vez y comparte un código; la IA explica solo con esa información.
-- **Revisión del kichwa** con hablantes nativos, y más lenguas originarias (náhuatl, guaraní, quechua sureño, aimara).
+- **Revisión del kichwa, náhuatl y maya** con hablantes nativos, y más lenguas originarias (guaraní, quechua sureño, aimara).
 - **Amazon Bedrock Guardrails** para filtrar datos personales.
 - **Amazon Cognito** para el acceso de los ayudantes.
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { acompanantes } from '../acompanantes'
 import { leerLogros } from '../api'
 import { useIdioma, useTextos } from '../idioma'
+import { infoIdioma } from '../idiomas'
 import { Nota, DoodleEstrella, DoodleCorazon, DoodleChispa, DoodleCheck } from '../dibujos'
 import pasto from '../assets/pasto.svg'
 import { IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
@@ -30,9 +31,8 @@ function cuando(fecha, t, idioma) {
   const ayer = new Date(Date.now() - 86400000)
   if (d.toDateString() === hoy.toDateString()) return t.hoy
   if (d.toDateString() === ayer.toDateString()) return t.ayer
-  // El navegador no sabe fechas en kichwa: para "qu" usamos el formato en español
-  const formato = idioma === 'qu' ? 'es' : idioma
-  return t.elDia(d.toLocaleDateString(formato, { day: 'numeric', month: 'long' }))
+  // El navegador no sabe fechas en kichwa, náhuatl ni maya: usamos el idioma de su voz (español)
+  return t.elDia(d.toLocaleDateString(infoIdioma(idioma).voz, { day: 'numeric', month: 'long' }))
 }
 
 export default function Muro({ alOtroPapel, alInicio }) {
