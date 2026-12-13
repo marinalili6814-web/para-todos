@@ -313,19 +313,31 @@ Un crucigrama cortito para relajarse, desde el inicio o desde el muro. **Ya func
 
 ### ‍Persona A: Marina · la experiencia (frontend)
 
-- [x] Proyecto Vite + React y pantalla de inicio con A+
-- [ ] Cambiar los botones del inicio a Escribir o pegar / Contarlo con mi voz
-- [ ] `src/api.js` + `src/datos/ejemplo-explicacion.json` (sección 6.4)
-- [ ] Manejar las pantallas con un estado sencillo (`pantalla` en `useState`), sin React Router
-- [ ] `src/acompanantes.js`: Tía Rosa y Don Lucho (nombre, emoji o imagen, color, frases de saludo/espera/ánimo/celebración)
-- [ ] Pantalla "Elige tu acompañante"; el acompañante aparece arriba en las demás pantallas (carita + globo)
-- [ ] Pantalla "Cuéntame": cuadro de texto grande + botón de micrófono que dicta con `SpeechRecognition` (`lang = 'es-EC'`)
-- [ ] Pantalla "Pensando…" con frases del acompañante
-- [ ] Explicación: saludo, resumen y tarjetas de `datosClave`
-- [ ] Paso a paso: un paso por pantalla, "Paso X de N", barra de progreso, Anterior/Siguiente, "Escuchar" con `speechSynthesis` (velocidad 0.9)
-- [ ] Pantalla de error amable usando `mensaje`
-- [ ] "¡Lo lograste!" + nombre opcional + muro de logros
-- [ ] Probar en el celular con Chrome y con letra grande
+- [x] ~~Proyecto Vite + React y pantalla de inicio con A+~~
+- [x] ~~Cambiar los botones del inicio a Escribir o pegar / Contarlo con mi voz~~ (cambió: un solo botón "Empezar"; el micrófono está en "Cuéntame")
+- [x] ~~`src/api.js` + `src/datos/ejemplo-explicacion.json` (sección 6.4)~~
+- [x] ~~Manejar las pantallas con un estado sencillo (`pantalla` en `useState`), sin React Router~~
+- [x] ~~`src/acompanantes.js`: Tía Rosa y Don Lucho (nombre, emoji o imagen, color, frases de saludo/espera/ánimo/celebración)~~
+- [x] ~~Pantalla "Elige tu acompañante"; el acompañante aparece arriba en las demás pantallas (carita + globo)~~
+- [x] ~~Pantalla "Cuéntame": cuadro de texto grande + botón de micrófono que dicta con `SpeechRecognition` (`lang = 'es-EC'`)~~
+- [x] ~~Pantalla "Pensando…" con frases del acompañante~~
+- [x] ~~Explicación: saludo, resumen y tarjetas de `datosClave`~~
+- [x] ~~Paso a paso: un paso por pantalla, "Paso X de N", barra de progreso, Anterior/Siguiente, "Escuchar" con `speechSynthesis` (velocidad 0.9)~~
+- [x] ~~Pantalla de error amable usando `mensaje`~~
+- [x] ~~"¡Lo lograste!" + nombre opcional + muro de logros~~
+- [ ] Probar en un celular de verdad con Chrome y con letra grande (ya se probó en simulador de celular)
+
+**Además ya está hecho (no estaba en el plan):**
+- [x] ~~Mini tutorial animado la primera vez (idioma, voz, letra, mano) y letra A– / A+ con 5 tamaños~~
+- [x] ~~Mano que sigue al mouse (solo en computadora), con botón para quitarla~~
+- [x] ~~Pregunta "¿quieres que te lea en voz alta?" y botón Voz sí/no~~
+- [x] ~~"Tengo una duda con este paso" (sección 6.4, modo sin AWS listo)~~
+- [x] ~~Muro de logros con post-its de colores y pasto~~
+- [x] ~~Idiomas: español, inglés, portugués, kichwa, náhuatl y maya (sección 6.6)~~
+- [x] ~~Voz de mujer para Tía Rosa y de hombre para Don Lucho (sección 6.7)~~
+- [x] ~~Crucigrama "Para despejarte" con 18 de respaldo (sección 6.8)~~
+- [x] ~~Inicio con tarjetas del muro y del crucigrama, dividido por colores~~
+- [x] ~~README en español con diagrama de arquitectura y capturas~~
 
 ### ‍Persona B: Alex · el cerebro (AWS + IA)
 
@@ -413,9 +425,9 @@ git push
 
 - [ ] Una persona que no conoce la app pega o dicta un texto real y llega hasta "¡Lo lograste!" sin ayuda
 - [ ] Funciona en el celular y con letra grande (A+)
-- [ ] Los errores se muestran con un mensaje amable
-- [ ] La web está publicada (Amplify) o, como mínimo, corre local con datos de ejemplo
-- [ ] El README explica qué es, cómo correrlo y qué servicios de AWS usa
+- [x] ~~Los errores se muestran con un mensaje amable~~
+- [ ] La web está publicada (Amplify) o, como mínimo, ~~corre local con datos de ejemplo~~ (lo local ya funciona; falta Amplify)
+- [x] ~~El README explica qué es, cómo correrlo y qué servicios de AWS usa~~ (faltan los `_PENDIENTE_` de AWS)
 - [ ] Hay un video de la demo de respaldo
 
 ---
