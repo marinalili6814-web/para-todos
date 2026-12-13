@@ -63,3 +63,14 @@ export const DoodleBurbuja = () => (
     <path d="M15 15 L 33 15.4" /><path d="M15 22 L 27 22.2" />
   </Doodle>
 )
+export const DoodleChispa = () => (
+  <Doodle>
+    <path d="M18 8 C 19 16, 21 18, 29 19 C 21 20, 19 22, 18 30 C 17 22, 15 20, 7 19 C 15 18, 17 16, 18 8 Z" />
+    <path d="M35 28 C 35.5 32, 36.5 33, 40 33.5 C 36.5 34, 35.5 35, 35 39 C 34.5 35, 33.5 34, 30 33.5 C 33.5 33, 34.5 32, 35 28 Z" />
+  </Doodle>
+)
+export const DoodleCheck = () => (
+  <Doodle>
+    <path d="M9 25 C 13 28, 16 32, 19 37 C 24 26, 31 16, 41 9" />
+  </Doodle>
+)

@@ -29,3 +29,18 @@ export const IconoAltavoz = () => (
 export const IconoAltavozApagado = () => (
   <Icono><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M17 9.5l5 5" /><path d="M22 9.5l-5 5" /></Icono>
 )
+export const IconoCalendario = () => (
+  <Icono><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17" /><path d="M8 3v4" /><path d="M16 3v4" /></Icono>
+)
+export const IconoMonto = () => (
+  <Icono><circle cx="12" cy="12" r="8.5" /><path d="M14.8 9.2c-.5-1-1.6-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2.1 0 2.8 5.8 1.6 5.8 4.4 0 1.3-1.3 2.1-3 2.1-1.3 0-2.4-.6-2.9-1.6" /><path d="M12 6v1.7" /><path d="M12 16.3V18" /></Icono>
+)
+export const IconoTelefono = () => (
+  <Icono><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" /></Icono>
+)
+export const IconoAlerta = () => (
+  <Icono><path d="M12 4 2.8 19.5h18.4z" /><path d="M12 10v4.5" /><path d="M12 17.3v.2" /></Icono>
+)
+export const IconoPin = () => (
+  <Icono><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></Icono>
+)

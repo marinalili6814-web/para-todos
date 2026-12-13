@@ -3,6 +3,12 @@ import Inicio from './pantallas/Inicio'
 import ElegirAcompanante from './pantallas/ElegirAcompanante'
 import Narracion from './pantallas/Narracion'
 import Cuentame from './pantallas/Cuentame'
+import Pensando from './pantallas/Pensando'
+import Explicacion from './pantallas/Explicacion'
+import PasoAPaso from './pantallas/PasoAPaso'
+import Celebracion from './pantallas/Celebracion'
+import Muro from './pantallas/Muro'
+import { explicar } from './api'
 import Tutorial from './Tutorial'
 import { BotonVoz, BotonesLetra, BotonMano } from './Controles'
 import { NIVELES_LETRA, NIVEL_NORMAL } from './letra'
@@ -15,9 +21,13 @@ function App() {
     const n = Number(localStorage.getItem('nivelLetra'))
     return Number.isInteger(n) && n >= 0 && n < NIVELES_LETRA.length && localStorage.getItem('nivelLetra') !== null ? n : NIVEL_NORMAL
   })
+  // Lo que escribió la persona y lo que respondió la IA
+  const [texto, setTexto] = useState('')
+  const [resultado, setResultado] = useState(null)
+
   // ¿Se está mostrando el mini tutorial?
   const [tutorial, setTutorial] = useState(false)
-  // En qué pantalla estamos: 'inicio' | 'elegir' | 'narracion' | 'cuentame'
+  // En qué pantalla estamos: 'inicio' | 'elegir' | 'narracion' | 'cuentame' | 'pensando' | 'explicacion' | 'pasos' | 'logro' | 'muro'
   const [pantalla, setPantalla] = useState('inicio')
   // 'rosa' o 'lucho' (se recuerda para la próxima vez)
   const [acompanante, setAcompanante] = useState(localStorage.getItem('acompanante'))
@@ -44,6 +54,13 @@ function App() {
     const nuevo = Math.min(Math.max(n, 0), NIVELES_LETRA.length - 1) // con límites
     localStorage.setItem('nivelLetra', String(nuevo))
     setNivel(nuevo)
+  }
+
+  async function pedirExplicacion() {
+    setPantalla('pensando')
+    const r = await explicar(texto, acompanante)
+    setResultado(r)
+    setPantalla('explicacion')
   }
 
   function empezar() {
@@ -92,7 +109,7 @@ function App() {
 
       <main className="contenido" key={pantalla}>
         {pantalla === 'inicio' && (
-          <Inicio alEmpezar={empezar} />
+          <Inicio alEmpezar={empezar} alVerMuro={() => setPantalla('muro')} />
         )}
 
         {pantalla === 'elegir' && (
@@ -120,7 +137,51 @@ function App() {
           <Cuentame
             acompanante={acompanante}
             narracion={narracion === true}
+            texto={texto}
+            setTexto={setTexto}
+            alExplicar={pedirExplicacion}
             alVolver={() => setPantalla('elegir')}
+          />
+        )}
+
+        {pantalla === 'pensando' && (
+          <Pensando acompanante={acompanante} narracion={narracion === true} />
+        )}
+
+        {pantalla === 'explicacion' && resultado && (
+          <Explicacion
+            acompanante={acompanante}
+            narracion={narracion === true}
+            resultado={resultado}
+            alCorregir={() => setPantalla('cuentame')}
+            alPasoAPaso={() => setPantalla('pasos')}
+          />
+        )}
+
+        {pantalla === 'pasos' && resultado?.ok && (
+          <PasoAPaso
+            acompanante={acompanante}
+            narracion={narracion === true}
+            pasos={resultado.pasos}
+            alVolver={() => setPantalla('explicacion')}
+            alTerminar={() => setPantalla('logro')}
+          />
+        )}
+
+        {pantalla === 'logro' && resultado?.ok && (
+          <Celebracion
+            acompanante={acompanante}
+            narracion={narracion === true}
+            logro={resultado.logroSugerido}
+            despedida={resultado.despedida}
+            alVerMuro={() => setPantalla('muro')}
+          />
+        )}
+
+        {pantalla === 'muro' && (
+          <Muro
+            alOtroPapel={() => { setTexto(''); setResultado(null); setPantalla(acompanante ? 'cuentame' : 'elegir') }}
+            alInicio={() => setPantalla('inicio')}
           />
         )}
       </main>

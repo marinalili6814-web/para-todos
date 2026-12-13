@@ -19,7 +19,7 @@ const cosasBonitas = [
   { Dibujo: DoodleEstrella, texto: 'celebramos cada logro' },
 ]
 
-export default function Inicio({ alEmpezar }) {
+export default function Inicio({ alEmpezar, alVerMuro }) {
   return (
     <>
       {/* ---- Portada: texto a la izquierda, acompañantes a la derecha ---- */}
@@ -39,6 +39,7 @@ export default function Inicio({ alEmpezar }) {
             </button>
           </div>
           <p className="aviso">Puedes escribirme o hablarme. Gratis, sin registrarte y sin apuro.</p>
+          <button className="enlace-muro" onClick={alVerMuro}>Ver el muro de logros</button>
         </div>
 
         <div className="portada-dibujo" aria-hidden="true">

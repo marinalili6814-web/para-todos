@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { acompanantes } from '../acompanantes'
 import { hablar, callar, hayDictado, crearDictado } from '../voz'
-import { IconoAltavoz, IconoMicrofono, IconoFlechaIzquierda } from '../iconos'
+import { IconoAltavoz, IconoMicrofono, IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
+import { revisarTexto } from '../api'
 
-export default function Cuentame({ acompanante, narracion, alVolver }) {
+export default function Cuentame({ acompanante, narracion, texto, setTexto, alExplicar, alVolver }) {
   const a = acompanantes[acompanante]
-  const [texto, setTexto] = useState('')
+  const [aviso, setAviso] = useState('')
   const [escuchando, setEscuchando] = useState(false)
   const dictado = useRef(null)
 
@@ -15,6 +16,18 @@ export default function Cuentame({ acompanante, narracion, alVolver }) {
     if (narracion) hablar(a.frases.instruccion)
     return () => { callar(); dictado.current?.stop() }
   }, [a, narracion])
+
+  function pedirExplicacion() {
+    dictado.current?.stop()
+    const problema = revisarTexto(texto)
+    if (problema) {
+      setAviso(problema.mensaje)
+      if (narracion) hablar(problema.mensaje)
+      return
+    }
+    setAviso('')
+    alExplicar()
+  }
 
   function microfono() {
     if (escuchando) { dictado.current?.stop(); return }
@@ -51,10 +64,16 @@ export default function Cuentame({ acompanante, narracion, alVolver }) {
 
       <label className="etiqueta" htmlFor="texto">Lo que te llegó o lo que necesitas</label>
       <textarea id="texto" className="caja-texto" rows={6} value={texto}
-        onChange={(e) => setTexto(e.target.value)}
+        onChange={(e) => { setTexto(e.target.value); setAviso('') }}
+        aria-describedby="aviso-texto" aria-invalid={aviso ? true : undefined}
         placeholder="Por ejemplo: me llegó un mensaje del banco que dice que tengo un saldo vencido" />
 
+      <p id="aviso-texto" className="aviso-amable" role="alert">{aviso}</p>
+
       <div className="acciones fila">
+        <button className="pildora pildora-grande pildora-principal" onClick={pedirExplicacion}>
+          Explícame <IconoFlechaDerecha />
+        </button>
         {hayDictado() && (
           <button className={escuchando ? 'pildora pildora-grande escuchando' : 'pildora pildora-grande'}
             onClick={microfono} aria-pressed={escuchando}>

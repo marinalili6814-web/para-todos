@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "tipoDocumento": "Planilla de luz",
+  "saludo": "Tranquila, esto es tu planilla de la luz. Es más fácil de lo que parece.",
+  "resumen": "Es la cuenta de la luz de noviembre. Tienes que pagar 23,40 dólares hasta el 20 de diciembre.",
+  "datosClave": [
+    { "tipo": "fecha", "etiqueta": "Pagar hasta", "valor": "20 de diciembre" },
+    { "tipo": "monto", "etiqueta": "Total a pagar", "valor": "$23,40" },
+    { "tipo": "contacto", "etiqueta": "Si tienes dudas, llama a", "valor": "1800 123 456" },
+    { "tipo": "alerta", "etiqueta": "Importante", "valor": "Si pagas tarde te cobran un recargo." }
+  ],
+  "pasos": [
+    { "numero": 1, "titulo": "Busca tu código", "texto": "En la planilla hay un número que dice 'Código de cliente'. Ese es el tuyo." },
+    { "numero": 2, "titulo": "Ve a pagar", "texto": "Puedes pagar en el banco, en una tienda con 'Pago de servicios' o en la app de tu banco." },
+    { "numero": 3, "titulo": "Da tu código", "texto": "Dile al cajero que quieres pagar la luz y dale el código." },
+    { "numero": 4, "titulo": "Guarda el papelito", "texto": "Te darán un comprobante. Guárdalo hasta el próximo mes." }
+  ],
+  "logroSugerido": "pagó su planilla de luz",
+  "despedida": "¡Lo hiciste muy bien! Ya sabes que aquí estoy para la próxima."
+}
