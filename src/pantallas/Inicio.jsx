@@ -1,5 +1,6 @@
 // Pantalla 1: Inicio
 import { acompanantes } from '../acompanantes'
+import { IconoFlechaDerecha } from '../iconos'
 import { FlechaMano, Nota, DoodleLetra, DoodleVoz, DoodleEscalera, DoodleEstrella, DoodleCorazon, DoodleBurbuja } from '../dibujos'
 
 const pasos = [
@@ -18,7 +19,7 @@ const cosasBonitas = [
   { Dibujo: DoodleEstrella, texto: 'celebramos cada logro' },
 ]
 
-export default function Inicio({ alElegirModo }) {
+export default function Inicio({ alEmpezar }) {
   return (
     <>
       {/* ---- Portada: texto a la izquierda, acompañantes a la derecha ---- */}
@@ -33,14 +34,11 @@ export default function Inicio({ alElegirModo }) {
           </p>
 
           <div className="acciones">
-            <button className="pildora" onClick={() => alElegirModo('escribir')}>
-              Escribir o pegar el texto
-            </button>
-            <button className="pildora" onClick={() => alElegirModo('voz')}>
-              Contarlo con mi voz
+            <button className="pildora pildora-grande" onClick={alEmpezar}>
+              Empezar <IconoFlechaDerecha />
             </button>
           </div>
-          <p className="aviso">Gratis, sin registrarte y sin apuro.</p>
+          <p className="aviso">Puedes escribirme o hablarme. Gratis, sin registrarte y sin apuro.</p>
         </div>
 
         <div className="portada-dibujo" aria-hidden="true">
