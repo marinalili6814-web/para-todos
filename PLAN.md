@@ -203,9 +203,31 @@ Códigos: `TEXTO_VACIO`, `TEXTO_MUY_LARGO`, `NO_ENTIENDO`, `ERROR_INTERNO`. El f
 ```
 Los últimos 30, del más nuevo al más viejo.
 
-### 6.4 Cómo trabaja el frontend sin AWS
+### 6.4 `POST /preguntar` (dudas sobre un paso)
+Cuando la persona se queda atrancada en un paso, toca "Tengo una duda con este paso" y escribe o dicta su pregunta.
+
+```json
+// envía
+{
+  "texto": "Estimado cliente, su planilla de energía eléctrica...",
+  "paso": { "numero": 1, "titulo": "Busca tu código", "texto": "En la planilla hay un número que dice 'Código de cliente'..." },
+  "pregunta": "¿dónde encuentro el código de cliente?",
+  "acompanante": "rosa",
+  "idioma": "es"
+}
+// responde (todo bien)
+{ "ok": true, "respuesta": "Mira arriba, a la derecha de tu planilla. Hay un número largo que dice 'Código de cliente'. Ese es." }
+// responde (algo salió mal)
+{ "ok": false, "error": "PREGUNTA_VACIA", "mensaje": "Cuéntame qué parte no entendiste, con tus palabras." }
+```
+- `pregunta`: entre 3 y 500 caracteres.
+- `respuesta`: máximo 3 frases cortas, con la voz del acompañante, **solo con información del texto original y del paso**. Si la respuesta no está en el texto, decirlo con honestidad y sugerir a quién llamar (si aparece un contacto).
+- Errores: `PREGUNTA_VACIA`, `PREGUNTA_MUY_LARGA`, `ERROR_INTERNO`.
+- Backend: Lambda `preguntar` (o una ruta más en la Lambda `explicar`) con el mismo prompt del acompañante + "responde esta duda sobre este paso". La respuesta es texto, no hace falta JSON complejo.
+
+### 6.5 Cómo trabaja el frontend sin AWS
 - `src/datos/ejemplo-explicacion.json` con la respuesta de ejemplo de arriba.
-- `src/api.js` con 3 funciones: `explicar(texto, acompanante)`, `guardarLogro()`, `leerLogros()`.
+- `src/api.js` con 4 funciones: `explicar(texto, acompanante)`, `preguntar()`, `guardarLogro()`, `leerLogros()`.
 - Si `VITE_API_URL` está vacía, devuelven los datos de ejemplo (con 2 segundos de espera para simular) y los logros se guardan en `localStorage`. Cuando el compañero pase la URL, se pone en `.env` y **no se cambia nada más**.
 - **Plan B:** si AWS no llega a tiempo, la demo funciona igual con los datos de ejemplo y el muro en `localStorage`.
 
@@ -238,6 +260,7 @@ Los últimos 30, del más nuevo al más viejo.
   - Tía Rosa: cariñosa, dice "mijita/mijito". Don Lucho: calmado y práctico, dice "vamos con calma".
   - No dar consejos médicos o legales más allá del texto; si es algo urgente, recomendar llamar al número que aparezca.
 - [ ] Lambda `explicar`: valida el texto (vacío / más de 4000 caracteres), llama a Bedrock (API `Converse`), revisa que la respuesta sea JSON y la devuelve. Timeout 30 s.
+- [ ] Lambda `preguntar` + ruta `POST /preguntar` (sección 6.4): responde dudas sobre un paso
 - [ ] API Gateway (HTTP API) `POST /explicar` con **CORS** para `localhost:5173` y el dominio de Amplify
 - [ ] Pasarle a Marina la URL para `VITE_API_URL`
 - [ ] Tabla DynamoDB `Logros` (clave `id`, bajo demanda) + Lambda `logros` con `POST` y `GET`

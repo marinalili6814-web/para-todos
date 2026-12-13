@@ -535,13 +535,14 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
   justify-content: center;
   aspect-ratio: 1 / 1;
   padding: 40px 20px 16px;
-  background: linear-gradient(180deg, #ffd84d 0%, #ffe066 18%, #ffdf5e 100%);
-  color: var(--tinta-cafe);
+  /* franja de arriba un poquito más oscura, como la parte pegajosa */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.07) 0%, rgba(0, 0, 0, 0) 18%), var(--fondo, #ffdf5e);
+  color: var(--letra, #2b1a07);
   transform: rotate(var(--giro, -2deg));
   filter: drop-shadow(3px 7px 6px rgba(0, 0, 0, 0.18)); /* sombra suave abajo */
   list-style: none;
 }
-.postit-dibujo { position: absolute; top: 10px; left: 12px; color: var(--tinta); }
+.postit-dibujo { position: absolute; top: 10px; left: 12px; color: inherit; }
 .postit-dibujo svg { width: 38px; height: 38px; }
 .postit-texto {
   margin: 0;
@@ -552,7 +553,7 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
   text-align: center;
 }
 .postit-texto strong { display: block; font-weight: 700; margin-bottom: 4px; }
-.postit-con { margin-top: 10px; font-family: var(--letra-mano); font-weight: 700; font-size: 1.05em; color: #6b4a12; text-align: right; }
+.postit-con { margin-top: 10px; font-family: var(--letra-mano); font-weight: 700; font-size: 1.05em; color: inherit; text-align: right; }
 .postit.vista-previa { width: 260px; margin: 24px auto 12px; }
 
 /* Pasto con florcitas debajo de los post-its */
@@ -563,3 +564,24 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
   background-position: bottom left;
   background-size: auto 120px;
 }
+
+/* ===== Tengo una duda ===== */
+.boton-duda { margin-top: 8px; background: #f9d5d3; border-color: #a63a32; border-style: dashed; }
+.boton-duda:hover { background: #f4c2bf; }
+.duda {
+  margin-top: 16px;
+  padding: 20px;
+  max-width: 820px;
+  background: var(--papel-tibio);
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  animation: entrar 0.3s ease-out;
+}
+.duda .etiqueta { margin-top: 0; }
+.duda .globo { background: var(--papel); }
+.duda .globo::before { background: var(--papel); }
+.duda-pregunta { margin: 0 0 8px; font-style: italic; }
+.etiqueta-chica { font-style: normal; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .duda { animation: none; } }
+.duda .habla { flex-wrap: nowrap; align-items: flex-start; }
+.duda .habla .globo { flex: 1; min-width: 0; }

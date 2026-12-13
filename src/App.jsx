@@ -163,6 +163,7 @@ function App() {
             acompanante={acompanante}
             narracion={narracion === true}
             pasos={resultado.pasos}
+            textoOriginal={texto}
             alVolver={() => setPantalla('explicacion')}
             alTerminar={() => setPantalla('logro')}
           />

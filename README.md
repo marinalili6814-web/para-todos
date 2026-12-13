@@ -44,8 +44,9 @@ No es que la persona "no pueda". Es que el texto no fue escrito para ella. Para 
 5. **Cuéntame**: un cuadro grande para escribir o pegar, y un botón para **dictar con el micrófono**.
 6. **Explicación**: saludo del acompañante, qué es el documento, un resumen y tarjetas con los **datos clave** (fecha límite, monto, a quién llamar, lo importante).
 7. **Paso a paso**: un paso por pantalla, "paso 2 de 4", barra de avance, *Anterior / Siguiente / Escuchar* y una lista con números romanos para saltar a cualquier paso.
-8. **¡Lo lograste!**: celebración y un post-it con el logro ("Hoy, Carmen pagó su planilla de luz"). El nombre es opcional.
-9. **Muro de logros**: post-its de personas que lo lograron, para dar confianza a la próxima persona. Sin datos personales.
+8. **Tengo una duda con este paso**: si la persona se queda atrancada, escribe o dicta su pregunta y el acompañante le responde en un globito (y en voz alta si la voz está prendida). Puede preguntar las veces que quiera.
+9. **¡Lo lograste!**: celebración y un post-it con el logro ("Hoy, Carmen pagó su planilla de luz"). El nombre es opcional.
+10. **Muro de logros**: post-its de personas que lo lograron, para dar confianza a la próxima persona. Sin datos personales.
 
 | Explicación | Paso a paso | Muro de logros |
 |---|---|---|
@@ -74,6 +75,7 @@ flowchart LR
       AMP[AWS Amplify Hosting<br/>web React + Vite<br/>desde GitHub]
       APIGW[Amazon API Gateway<br/>HTTP API + CORS]
       LEX[AWS Lambda<br/>explicar<br/>POST /explicar]
+      LPR[AWS Lambda<br/>preguntar<br/>POST /preguntar]
       LLO[AWS Lambda<br/>logros<br/>GET y POST /logros]
       BR[Amazon Bedrock<br/>modelo Claude<br/>prompt del acompañante]
       DDB[(Amazon DynamoDB<br/>tabla Logros)]
@@ -84,8 +86,10 @@ flowchart LR
     U -->|1 abre la web| AMP
     U -->|2 fetch JSON| APIGW
     APIGW -->|3| LEX
+    APIGW --> LPR
     APIGW --> LLO
     LEX -->|4 Converse| BR
+    LPR --> BR
     LLO -->|5| DDB
     LEX -.-> POL
     LEX --> CW
@@ -102,6 +106,7 @@ flowchart LR
 | **Amazon API Gateway** (HTTP API) | La puerta HTTPS de la app. Recibe el JSON del navegador y llama a la Lambda que corresponde. CORS solo para el dominio de Amplify y `localhost`. |
 | **AWS Lambda** `explicar` | Revisa el texto, arma el prompt del acompañante elegido, llama a Bedrock y devuelve un JSON con resumen, datos clave y pasos. Si la IA no responde en JSON válido, reintenta una vez. |
 | **Amazon Bedrock** (Claude) | La IA generativa que entiende el texto y lo explica con la personalidad de la Tía Rosa o Don Lucho. El prompt le prohíbe inventar datos que no están en el texto. |
+| **AWS Lambda** `preguntar` | Responde las dudas de la persona sobre un paso, en 2 o 3 frases y con la voz del acompañante, usando solo el texto original. |
 | **AWS Lambda** `logros` | Guarda un logro (`POST`) y devuelve los últimos 30 (`GET`). |
 | **Amazon DynamoDB** | Tabla `Logros`, en modo bajo demanda. Guarda solo el logro, el primer nombre (opcional), el acompañante y la fecha. |
 | **Amazon CloudWatch** | Logs de las Lambdas para revisar errores. |
@@ -118,6 +123,7 @@ flowchart LR
 | Frontend completo (todas las pantallas, voz, accesibilidad) | Listo |
 | Funciona sin AWS con datos de ejemplo | Listo |
 | Lambda `explicar` + Bedrock + API Gateway | _PENDIENTE_ |
+| Lambda `preguntar` (dudas sobre un paso) | _PENDIENTE_ |
 | DynamoDB + Lambda `logros` | _PENDIENTE_ |
 | Publicación en Amplify | _PENDIENTE_ |
 
@@ -152,6 +158,8 @@ Respuesta:
 - `datosClave[].tipo`: `fecha`, `monto`, `contacto`, `alerta` u `otro`.
 - `pasos`: de 2 a 6.
 - Si algo sale mal: `{ "ok": false, "error": "NO_ENTIENDO", "mensaje": "Uy, no te entendí bien..." }`. Errores posibles: `TEXTO_VACIO`, `TEXTO_MUY_LARGO`, `NO_ENTIENDO`, `ERROR_INTERNO`.
+
+**`POST /preguntar`** envía `{ "texto", "paso", "pregunta", "acompanante", "idioma" }` y responde `{ "ok": true, "respuesta": "..." }`. Sirve para las dudas sobre un paso.
 
 **`POST /logros`** envía `{ "texto", "nombre", "acompanante" }` y responde `{ "ok", "id", "fecha" }`.
 
@@ -212,7 +220,7 @@ src/
 ├── datos/               respuesta de ejemplo
 └── pantallas/           Inicio, Elegir acompañante, Cuéntame,
                          Pensando, Explicación, Paso a paso,
-                         Celebración y Muro
+                         Duda, Celebración y Muro
 ```
 
 ---

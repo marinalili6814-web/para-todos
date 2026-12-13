@@ -49,6 +49,38 @@ export async function explicar(texto, acompanante, idioma = 'es') {
   }
 }
 
+// POST /preguntar: una duda sobre un paso
+export async function preguntar({ texto, paso, pregunta, acompanante, idioma = 'es' }) {
+  const p = pregunta.trim()
+  if (p.length < 3) {
+    return errorAmable('PREGUNTA_VACIA', 'Cuéntame qué parte no entendiste, con tus palabras.')
+  }
+  if (p.length > 500) {
+    return errorAmable('PREGUNTA_MUY_LARGA', '¿Me lo preguntas un poquito más corto?')
+  }
+
+  if (usandoEjemplo) {
+    await esperar(1500)
+    return {
+      ok: true,
+      respuesta: `Claro, te lo explico de otra forma. En este paso solo tienes que hacer esto: ${paso.texto} Si algo sigue sin quedar claro, pregúntame otra vez, sin pena.`,
+    }
+  }
+
+  try {
+    const r = await fetch(`${API}/preguntar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ texto, paso, pregunta: p, acompanante, idioma }),
+    })
+    const datos = await r.json()
+    if (typeof datos.ok !== 'boolean') throw new Error('Respuesta rara')
+    return datos
+  } catch {
+    return errorAmable('ERROR_INTERNO', 'Uy, se me fue la señal un momentito. ¿Me preguntas otra vez?')
+  }
+}
+
 // POST /logros
 export async function guardarLogro(logro) {
   if (usandoEjemplo) {

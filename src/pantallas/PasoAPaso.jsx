@@ -3,11 +3,12 @@ import { useEffect, useState } from 'react'
 import { acompanantes } from '../acompanantes'
 import { hablar, callar } from '../voz'
 import { Nota } from '../dibujos'
+import Duda from './Duda'
 import { IconoAltavoz, IconoFlechaDerecha, IconoFlechaIzquierda, IconoCheck } from '../iconos'
 
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
-export default function PasoAPaso({ acompanante, narracion, pasos, alVolver, alTerminar }) {
+export default function PasoAPaso({ acompanante, narracion, pasos, textoOriginal, alVolver, alTerminar }) {
   const a = acompanantes[acompanante]
   const [i, setI] = useState(0)
   const paso = pasos[i]
@@ -79,6 +80,9 @@ export default function PasoAPaso({ acompanante, narracion, pasos, alVolver, alT
               <IconoAltavoz /> Escuchar
             </button>
           </div>
+
+          {/* Si se quedó atrancada: puede preguntar sobre este paso */}
+          <Duda acompanante={acompanante} narracion={narracion} textoOriginal={textoOriginal} paso={paso} />
         </section>
       </div>
     </>
