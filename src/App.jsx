@@ -2,26 +2,33 @@ import { useState } from 'react'
 
 function App() {
   const [grande, setGrande] = useState(false)
-  const t = grande ? 1.4 : 1
-
-  const boton = {
-    fontSize: 28 * t, padding: '24px 32px', margin: 12, width: '90%', maxWidth: 420,
-    borderRadius: 24, border: 'none', background: '#E07A1F', color: 'white', cursor: 'pointer',
-  }
 
   return (
-    <main  style={{ textAlign: 'center', padding: 24 }}>
-      <button onClick={() => setGrande(!grande)} aria-label="Cambiar tamaño de letra"
-        style={{ fontSize: 20, padding: '8px 16px', borderRadius: 12, float: 'right' }}>
-        A+ Letra grande
-      </button>
-      <h1 style={{ fontSize: 44 * t, marginTop: 60 }}>Hola, estoy aquí para ayudarte 💛</h1>
-      <p style={{ fontSize: 26 * t }}>¿Qué trámite o mensaje no entiendes? Lo vemos juntos, sin prisa.</p>
-      <div>
-        <button style={boton}>✍️ Escribir o pegar el texto</button><br />
-        <button style={boton}>🎤 Contarlo con mi voz</button>
-      </div>
-    </main>
+    <div className={grande ? 'pagina grande' : 'pagina'}>
+      <header className="barra">
+        <span className="marca">💛 Para todos</span>
+        <button className="boton-chico" onClick={() => setGrande(!grande)}
+          aria-pressed={grande} aria-label="Agrandar la letra">
+          A+ Letra grande
+        </button>
+      </header>
+
+      <main className="contenido">
+        <h1 className="titulo">Hola, estoy aquí para ayudarte</h1>
+        <p className="subtitulo">
+          ¿Qué trámite o mensaje no entiendes? Lo vemos juntos, <span className="resaltado">sin prisa</span>.
+        </p>
+
+        <button className="boton">
+          <span className="icono" aria-hidden="true">✍️</span> Escribir o pegar el texto
+        </button>
+        <button className="boton">
+          <span className="icono" aria-hidden="true">🎤</span> Contarlo con mi voz
+        </button>
+      </main>
+
+      <footer className="pie">Nadie se queda atrás 🌱</footer>
+    </div>
   )
 }
 export default App

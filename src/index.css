@@ -1,2 +1,130 @@
-body { margin: 0; background: #FFF8EE; color: #2B2B2B; font-family: system-ui, sans-serif; }
-button:focus-visible { outline: 4px solid #E07A1F; outline-offset: 4px; }
+/* ===== Colores y estilo de "Para todos" =====
+   Inspirado en DESIGN.md: papel crema, tinta oscura y un solo acento naranja.
+   Ajustado para accesibilidad: letra grande y buen contraste. */
+:root {
+  --papel: #fdfbf9;        /* fondo: papel crema */
+  --papel-tibio: #f7efe9;  /* tarjetas */
+  --tinta: #171717;        /* texto, bordes y botones */
+  --tinta-cafe: #2b1a07;   /* títulos */
+  --naranja: #ff6f1e;      /* acento (solo fondos y subrayados) */
+  --naranja-oscuro: #b84506; /* naranja para TEXTO: se lee bien sobre crema */
+  --sombra-boton: rgba(0, 0, 0, 0.25) 0 2px 3px 0;
+  --sombra-tarjeta: rgba(0, 0, 0, 0.06) 0 2px 20px 0;
+
+  --letra-titulo: 'Fraunces', Georgia, serif;
+  --letra-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  line-height: 1.5;
+}
+
+/* Contorno bien visible al navegar con teclado */
+:focus-visible { outline: 4px solid var(--naranja-oscuro); outline-offset: 4px; }
+
+/* ===== Página ===== */
+.pagina {
+  font-size: 22px;            /* tamaño normal */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.pagina.grande { font-size: 30px; }   /* con A+ todo crece */
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+}
+.marca { font-family: var(--letra-titulo); font-weight: 600; font-size: 1.1em; color: var(--tinta-cafe); }
+
+/* ===== Textos ===== */
+.titulo {
+  font-family: var(--letra-titulo);
+  font-weight: 600;
+  font-size: 2.2em;
+  line-height: 1.1;
+  color: var(--tinta-cafe);
+  margin: 0.6em 0 0.3em;
+}
+.subtitulo { font-size: 1.15em; margin: 0 0 1.2em; }
+
+/* Palabra resaltada con subrayado de plumón */
+.resaltado {
+  color: var(--naranja-oscuro);
+  text-decoration: underline;
+  text-decoration-color: var(--naranja);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+/* ===== Botones ===== */
+.boton {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: 72px;
+  margin: 0 0 16px;
+  padding: 0.7em 1.2em;
+  font-family: var(--letra-texto);
+  font-size: 1.2em;
+  font-weight: 600;
+  text-align: left;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  border-radius: 20px;
+  box-shadow: var(--sombra-boton);
+  cursor: pointer;
+}
+.boton:hover { background: var(--papel-tibio); }
+.boton:active { transform: translateY(2px); box-shadow: none; }
+.boton .icono { font-size: 1.4em; }
+
+.boton-chico {
+  font-family: var(--letra-texto);
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 20px;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  border-radius: 20px;
+  box-shadow: var(--sombra-boton);
+  cursor: pointer;
+}
+.boton-chico[aria-pressed="true"] { background: var(--papel-tibio); }
+
+/* ===== Tarjeta ===== */
+.tarjeta {
+  background: var(--papel-tibio);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* ===== Pie naranja ===== */
+.pie {
+  background: var(--naranja);
+  color: var(--tinta);
+  border-radius: 56px 56px 0 0;
+  padding: 28px 24px;
+  text-align: center;
+  font-weight: 600;
+}
