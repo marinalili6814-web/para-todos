@@ -241,6 +241,8 @@ src/
 - **Revisión del kichwa, náhuatl y maya** con hablantes nativos, y más lenguas originarias (guaraní, quechua sureño, aimara).
 - **Amazon Bedrock Guardrails** para filtrar datos personales.
 - **Amazon Cognito** para el acceso de los ayudantes.
+- **Leer fotos de documentos**: tomar o subir una foto del papel desde el celular o la compu, y sacar el texto con Amazon Textract o con la visión de Bedrock.
+- **Crucigramas generados con IA** (Bedrock, `POST /crucigrama`) y **voces neuronales de Amazon Polly** para la Tía Rosa y Don Lucho (`POST /voz`). La web ya está lista para usarlos.
 
 ---
 
