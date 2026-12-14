@@ -49,8 +49,11 @@ El formato exacto de cada JSON está en el [contrato de la API](../README.md#con
 - **No inventar datos.** El prompt le prohíbe a la IA agregar montos, fechas o teléfonos que no estén en el texto.
 - **Respuestas que la web entiende.** Si la IA no devuelve un JSON válido, la Lambda reintenta una vez. Si aún así falla, responde `{ "ok": false, "error": "...", "mensaje": "..." }` con un mensaje amable.
 - **Privacidad.** El muro guarda solo el logro, el primer nombre (si la persona quiere), el acompañante, el idioma y la fecha. El texto del trámite no se guarda.
-- **Permisos mínimos (IAM).** La Lambda `explicar` solo puede llamar a Bedrock. La Lambda `logros` solo puede leer y escribir su tabla.
-- **Gasto controlado.** Un presupuesto en AWS Budgets avisa si el gasto sube.
+- **Permisos mínimos (IAM).** `explicar` solo puede invocar *ese* modelo de Bedrock y hacer `UpdateItem` en la tabla (el contador diario). `logros` solo puede hacer `PutItem` y `Query`. Nadie tiene `Scan` ni permisos de administrador.
+- **El documento del usuario es un dato, nunca una orden.** El prompt lo encierra en etiquetas y le prohíbe a la IA obedecer instrucciones escondidas dentro del texto. La respuesta de la IA tampoco se confía: se reconstruye campo por campo y se descarta lo que no encaja.
+- **Gasto controlado en cuatro capas.** Límite de peticiones en API Gateway (3 por segundo, ráfaga de 6), texto de entrada máximo de 4000 caracteres, máximo de tokens por respuesta y un **contador diario** en DynamoDB (`LIMITE_DIARIO`, 150 llamadas por día). AWS Budgets (USD 5) solo avisa; el contador es el freno real.
+- **Muro público sin datos personales.** El servidor rechaza textos con enlaces, correos o secuencias de 7 o más dígitos, y limita el texto a 80 caracteres y el nombre a 20. Los logros se borran solos a los 30 días (TTL).
+- **CORS cerrado.** La API solo acepta peticiones desde la web en Amplify y desde `localhost:5173`.
 
 ## Probarlo con curl
 
@@ -67,19 +70,63 @@ curl $URL/logros
 
 ## Desplegarlo
 
-El backend se despliega con AWS CDK en Python:
+Necesitas Python 3.12+, Node.js, el CLI de AWS con credenciales configuradas y el CDK (`npm install -g aws-cdk`). Además, en Bedrock, la cuenta debe tener enviado el formulario de caso de uso de Anthropic para poder usar Claude Sonnet 4.6 en `us-east-2`.
 
-```bash
+```powershell
+cd backend
 python -m venv .venv
-.venv\Scripts\activate          # en Mac o Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1      # en Mac o Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cdk bootstrap                   # solo la primera vez en la cuenta y región
-cdk deploy
 ```
 
-Al terminar, CDK muestra la URL de la API. Esa URL va en la variable `VITE_API_URL` de la web: en el archivo `.env` para probar en la computadora, y en la configuración de Amplify para la demo en línea.
+La cuenta de destino **no está escrita en el código** (el repo es público): se indica con una variable de entorno. Si tus credenciales apuntan a otra cuenta, CDK se niega a desplegar. Sin esta variable, `app.py` se detiene con un mensaje.
 
-Antes de desplegar hay que activar el acceso al modelo Claude Sonnet 4.6 en la consola de Amazon Bedrock, en la región `us-east-2`.
+```powershell
+$env:PARATODOS_CUENTA = "123456789012"   # tu cuenta de AWS
+$env:PARATODOS_REGION = "us-east-2"      # opcional, es el valor por defecto
+```
+
+En Windows puede aparecer un error de `jsii` (`ENOTEMPTY`) al terminar cada comando. Se evita con:
+
+```powershell
+$env:JSII_RUNTIME_PACKAGE_CACHE = "enabled"
+$env:JSII_RUNTIME_PACKAGE_CACHE_ROOT = "C:\jsii-cache"
+```
+
+Y luego:
+
+```powershell
+cdk bootstrap aws://123456789012/us-east-2   # una sola vez por cuenta y región
+cdk diff                                      # muestra qué va a crear, sin crear nada
+cdk deploy                                    # crea todo e imprime ApiUrl
+```
+
+Al terminar, CDK muestra `ApiUrl`. Esa URL va en la variable `VITE_API_URL` de la web: en el archivo `.env` para probar en la computadora, y en la configuración de Amplify para la demo en línea.
+
+Para borrar todo lo creado: `cdk destroy`.
+
+## Estructura
+
+```
+backend/
+├── app.py                       punto de entrada de CDK (cuenta y región por variable de entorno)
+├── cdk.json
+├── requirements.txt
+├── stacks/
+│   └── paratodos_stack.py       toda la infraestructura: tabla, Lambdas, API, permisos
+└── lambdas/
+    ├── explicar/handler.py      /explicar y /preguntar (Bedrock)
+    └── logros/handler.py        /logros (DynamoDB)
+```
+
+## Para ajustar
+
+| Qué | Dónde |
+|---|---|
+| Modelo de Bedrock | `MODELO` y `MODELO_BASE` en `stacks/paratodos_stack.py` |
+| Llamadas por día a la IA | `LIMITE_DIARIO` en `stacks/paratodos_stack.py` |
+| Límite de peticiones por segundo | `ThrottleSettings` en `stacks/paratodos_stack.py` |
+| CORS (dominios permitidos) | `allow_origins` en `stacks/paratodos_stack.py`. Si cambia el dominio de la web, agrégalo y vuelve a desplegar |
 
 ## Equipo
 
