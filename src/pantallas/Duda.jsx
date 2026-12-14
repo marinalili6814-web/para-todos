@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react'
 import { useAcompanante, useIdioma, useTextos } from '../idioma'
 import { preguntar } from '../api'
-import { hablar, callar, hayDictado, crearDictado } from '../voz'
+import { hablar, callar, hayDictado, empezarDictado, unirTexto } from '../voz'
 import { IconoAltavoz, IconoMicrofono, IconoFlechaDerecha } from '../iconos'
 
 export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
@@ -26,7 +26,7 @@ export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
   }
 
   async function enviar() {
-    dictado.current?.stop()
+    dictado.current?.parar()
     setPensando(true)
     setAviso('')
     const r = await preguntar({ texto: textoOriginal, paso, pregunta, acompanante, idioma })
@@ -48,17 +48,20 @@ export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
   }
 
   function microfono() {
-    if (escuchando) { dictado.current?.stop(); return }
-    callar()
-    const r = crearDictado()
-    r.onresult = (e) => {
-      const nuevo = Array.from(e.results).slice(e.resultIndex).map((x) => x[0].transcript).join(' ')
-      setPregunta((t) => (t ? t + ' ' : '') + nuevo.trim())
-    }
-    r.onend = () => setEscuchando(false)
-    r.onerror = () => setEscuchando(false)
-    dictado.current = r
-    r.start()
+    if (escuchando) { dictado.current?.parar(); return }
+    callar() // que no se escuche la voz mientras la persona habla
+    const antes = pregunta
+    setAviso('')
+    dictado.current = empezarDictado({
+      alCambiar: (dicho, enProceso) => setPregunta(unirTexto(antes, unirTexto(dicho, enProceso))),
+      alTerminar: () => setEscuchando(false),
+      alError: (error) => {
+        setEscuchando(false)
+        const m = todos.cuentame
+        if (error === 'not-allowed' || error === 'service-not-allowed' || error === 'audio-capture') setAviso(m.sinMicrofono)
+        else setAviso(m.dictadoFallo)
+      },
+    })
     setEscuchando(true)
   }
 
@@ -87,7 +90,10 @@ export default function Duda({ acompanante, narracion, textoOriginal, paso }) {
             {hayDictado() && (
               <button className={escuchando ? 'pildora pildora-grande escuchando' : 'pildora pildora-grande'}
                 onClick={microfono} aria-pressed={escuchando}>
-                <IconoMicrofono /> {escuchando ? todos.cuentame.escuchando : t.conMiVoz}
+                <IconoMicrofono /> <span className="dos-etiquetas">
+              <span aria-hidden={escuchando}>{t.conMiVoz}</span>
+              <span aria-hidden={!escuchando}>{todos.cuentame.escuchando}</span>
+            </span>
               </button>
             )}
             <button className="pildora pildora-grande" onClick={() => { callar(); setAbierta(false) }}>{t.cerrar}</button>

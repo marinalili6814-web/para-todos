@@ -268,6 +268,10 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
 .caja-texto::placeholder { color: #6b5a48; }
 .acciones.fila { flex-direction: row; flex-wrap: wrap; margin-top: 16px; }
 .pildora.escuchando { background: var(--naranja); }
+/* El botón del micrófono guarda el espacio de sus dos textos, así no cambia de tamaño al prenderlo */
+.dos-etiquetas { display: inline-grid; }
+.dos-etiquetas > span { grid-area: 1 / 1; }
+.dos-etiquetas > span[aria-hidden="true"] { visibility: hidden; }
 
 /* ===== Tamaño de letra: A– letra A+ ===== */
 .control-letra {

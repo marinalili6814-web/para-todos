@@ -1,7 +1,7 @@
 // Pantalla 4: Cuéntame (escribir, pegar o dictar)
 import { useEffect, useRef, useState } from 'react'
 import { useAcompanante, useIdioma, useTextos } from '../idioma'
-import { hablar, callar, hayDictado, crearDictado } from '../voz'
+import { hablar, callar, hayDictado, empezarDictado, unirTexto } from '../voz'
 import { IconoAltavoz, IconoMicrofono, IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
 import { revisarTexto } from '../api'
 
@@ -17,11 +17,11 @@ export default function Cuentame({ acompanante, narracion, texto, setTexto, alEx
   // Al entrar: instrucción cortita, en voz alta si la narración está prendida
   useEffect(() => {
     if (narracion) hablar(a.frases.instruccion)
-    return () => { callar(); dictado.current?.stop() }
+    return () => { callar(); dictado.current?.parar() }
   }, [a, narracion])
 
   function pedirExplicacion() {
-    dictado.current?.stop()
+    dictado.current?.parar()
     const problema = revisarTexto(texto, idioma)
     if (problema) {
       setAviso(problema.mensaje)
@@ -33,17 +33,20 @@ export default function Cuentame({ acompanante, narracion, texto, setTexto, alEx
   }
 
   function microfono() {
-    if (escuchando) { dictado.current?.stop(); return }
+    if (escuchando) { dictado.current?.parar(); return }
     callar() // que no se escuche la voz mientras la persona habla
-    const r = crearDictado()
-    r.onresult = (e) => {
-      const nuevo = Array.from(e.results).slice(e.resultIndex).map((x) => x[0].transcript).join(' ')
-      setTexto((t) => (t ? t + ' ' : '') + nuevo.trim())
-    }
-    r.onend = () => setEscuchando(false)
-    r.onerror = () => setEscuchando(false)
-    dictado.current = r
-    r.start()
+    const antes = texto
+    setAviso('')
+    dictado.current = empezarDictado({
+      alCambiar: (dicho, enProceso) => setTexto(unirTexto(antes, unirTexto(dicho, enProceso))),
+      alTerminar: () => setEscuchando(false),
+      alError: (error) => {
+        setEscuchando(false)
+        const m = todos.cuentame
+        if (error === 'not-allowed' || error === 'service-not-allowed' || error === 'audio-capture') setAviso(m.sinMicrofono)
+        else setAviso(m.dictadoFallo)
+      },
+    })
     setEscuchando(true)
   }
 
@@ -80,7 +83,10 @@ export default function Cuentame({ acompanante, narracion, texto, setTexto, alEx
         {hayDictado() && (
           <button className={escuchando ? 'pildora pildora-grande escuchando' : 'pildora pildora-grande'}
             onClick={microfono} aria-pressed={escuchando}>
-            <IconoMicrofono /> {escuchando ? t.escuchando : t.microfono}
+            <IconoMicrofono /> <span className="dos-etiquetas">
+              <span aria-hidden={escuchando}>{t.microfono}</span>
+              <span aria-hidden={!escuchando}>{t.escuchando}</span>
+            </span>
           </button>
         )}
       </div>

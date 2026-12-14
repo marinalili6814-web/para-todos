@@ -152,11 +152,75 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 export const hayDictado = () =>
   typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
 
-export function crearDictado() {
+const unir = (a, b) => (a && b ? a + ' ' + b : a || b)
+
+// En Android el modo continuo repite frases, así que ahí escuchamos frase por frase
+// y volvemos a empezar solos.
+const esAndroid = () => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent)
+
+// Escucha hasta que la persona toca "terminar". El navegador corta solo después de un
+// silencio o de cada frase; cuando pasa, volvemos a prender el micrófono sin perder lo dicho.
+// alCambiar(dicho, enProceso): dicho = frases ya seguras, enProceso = lo que todavía está oyendo.
+export function empezarDictado({ alCambiar, alTerminar, alError }) {
   const Reconocer = window.SpeechRecognition || window.webkitSpeechRecognition
-  const r = new Reconocer()
-  r.lang = idiomaActual.dictado
-  r.continuous = true
-  r.interimResults = false
-  return r
+  let activo = true
+  let terminado = false
+  let dicho = ''
+  let silencios = 0
+  let r = null
+
+  function terminar() {
+    if (terminado) return
+    terminado = true
+    activo = false
+    alTerminar?.()
+  }
+
+  function arrancar() {
+    r = new Reconocer()
+    r.lang = idiomaActual.dictado
+    r.continuous = !esAndroid()
+    r.interimResults = true
+    r.onresult = (e) => {
+      silencios = 0
+      let enProceso = ''
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const frase = e.results[i][0].transcript.trim()
+        if (e.results[i].isFinal) dicho = unir(dicho, frase)
+        else enProceso = unir(enProceso, frase)
+      }
+      alCambiar(dicho, enProceso)
+    }
+    r.onstart = () => console.info('[dictado] escuchando en', r.lang)
+    r.onerror = (e) => {
+      console.warn('[dictado] error:', e.error, e.message || '')
+      if (e.error === 'no-speech') { silencios++; return }
+      if (e.error === 'aborted') return
+      activo = false
+      alError?.(e.error)
+    }
+    r.onend = () => {
+      alCambiar(dicho, '')
+      // Si la persona no dijo nada en un buen rato (unos 3 cortes seguidos), paramos.
+      if (activo && silencios < 3) {
+        setTimeout(() => {
+          if (!activo) return terminar()
+          try { arrancar() } catch { terminar() }
+        }, 120)
+      } else {
+        terminar()
+      }
+    }
+    r.start()
+  }
+
+  try { arrancar() } catch { terminar(); alError?.('start') }
+  return {
+    parar() {
+      activo = false
+      try { r?.stop() } catch { terminar() }
+    },
+  }
 }
+
+export { unir as unirTexto }

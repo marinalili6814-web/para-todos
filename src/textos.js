@@ -93,6 +93,8 @@ export const textos = {
       explicame: 'Explícame',
       escuchando: 'Te escucho… toca para terminar',
       microfono: 'Hablar con el micrófono',
+      dictadoFallo: 'El micrófono no pudo convertir tu voz en texto. Funciona mejor en Google Chrome o Microsoft Edge, con internet. Mientras tanto, puedes escribirlo.',
+      sinMicrofono: 'No pude usar el micrófono. Revisa que el navegador tenga permiso (el candadito junto a la dirección) y vuelve a tocar el botón.',
     },
 
     // Explicación
@@ -293,6 +295,8 @@ export const textos = {
       explicame: 'Explain it to me',
       escuchando: "I'm listening… tap to finish",
       microfono: 'Talk with the microphone',
+      dictadoFallo: "The microphone couldn't turn your voice into text. It works best in Google Chrome or Microsoft Edge, with internet. Meanwhile, you can type it.",
+      sinMicrofono: "I couldn't use the microphone. Check that the browser has permission (the lock next to the address) and tap the button again.",
     },
     explicacion: {
       intentarOtraVez: 'Try again',
@@ -477,6 +481,8 @@ export const textos = {
       explicame: 'Me explica',
       escuchando: 'Estou ouvindo… toque para terminar',
       microfono: 'Falar com o microfone',
+      dictadoFallo: 'O microfone não conseguiu transformar sua voz em texto. Funciona melhor no Google Chrome ou Microsoft Edge, com internet. Enquanto isso, você pode escrever.',
+      sinMicrofono: 'Não consegui usar o microfone. Veja se o navegador tem permissão (o cadeado ao lado do endereço) e toque no botão de novo.',
     },
     explicacion: {
       intentarOtraVez: 'Tentar de novo',
