@@ -702,9 +702,14 @@ html.con-mano input, html.con-mano textarea { cursor: text !important; }
 .papel-flotando {
   width: 170px; height: auto; transform: rotate(-8deg);
   filter: drop-shadow(5px 8px 0 rgba(23, 23, 23, 0.12));
-  animation: flotar 6s ease-in-out infinite;
+  animation: flotar 3.4s ease-in-out infinite;
 }
-@keyframes flotar { 50% { transform: rotate(-6deg) translateY(-8px); } }
+@keyframes flotar {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  25% { transform: rotate(-1deg) translate(5px, -14px); }
+  50% { transform: rotate(-12deg) translateY(-22px); }
+  75% { transform: rotate(-3deg) translate(-5px, -10px); }
+}
 @media (min-width: 800px) {
   .papel-y-lista { grid-template-columns: 1fr 1fr; justify-items: stretch; }
   .papel-flotando { width: 240px; justify-self: center; }
