@@ -114,7 +114,7 @@ flowchart LR
 
 > **Desplegado en la región `us-east-2` (Ohio)** con AWS CDK (Python). Modelo de Bedrock: **Claude Sonnet 4.6**. Las filas marcadas como *planeado* todavía no existen en AWS: la app ya está lista para usarlas y mientras tanto usa crucigramas de respaldo y la voz del navegador.
 >
-> Detalle del backend (código, despliegue con CDK y permisos): [backend/README.md](backend/README.md).
+> Detalle del backend (rutas, permisos, cómo probarlo y desplegarlo con CDK): [backend/README.md](backend/README.md).
 
 ### Estado
 
