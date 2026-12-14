@@ -47,3 +47,20 @@ export const IconoPin = () => (
 export const IconoGlobo = () => (
   <Icono tamano="1.1em"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" /></Icono>
 )
+
+// Íconos de los temas del crucigrama
+export const IconoComida = () => (
+  <Icono><path d="M3 11h18a9 9 0 0 1-18 0z" /><path d="M8 20h8" /><path d="M9 3c-1 1.5 1 2.5 0 4" /><path d="M14 3c-1 1.5 1 2.5 0 4" /></Icono>
+)
+export const IconoAnimales = () => (
+  <Icono><ellipse cx="12" cy="16" rx="4.5" ry="3.8" /><circle cx="5.5" cy="10.5" r="1.8" /><circle cx="9.5" cy="6.5" r="1.8" /><circle cx="14.5" cy="6.5" r="1.8" /><circle cx="18.5" cy="10.5" r="1.8" /></Icono>
+)
+export const IconoRefranes = () => (
+  <Icono><path d="M4 5h16v11H10l-5 4v-4H4z" /><path d="M9 9v2.5" /><path d="M12 9v2.5" /></Icono>
+)
+export const IconoTramites = () => (
+  <Icono><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 11h6" /><path d="M9 15l2 2 4-4" /></Icono>
+)
+export const IconoSorpresa = () => (
+  <Icono><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 16v4" /><path d="M17 18h4" /></Icono>
+)

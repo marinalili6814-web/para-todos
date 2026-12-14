@@ -7,7 +7,18 @@ import { crucigramaLocal, TEMAS } from '../datos/crucigramas'
 import { useAcompanante, useIdioma, useTextos } from '../idioma'
 import { hablar, callar } from '../voz'
 import { Nota } from '../dibujos'
-import { IconoAltavoz, IconoFlechaIzquierda, IconoFlechaDerecha } from '../iconos'
+import {
+  IconoAltavoz, IconoFlechaIzquierda, IconoFlechaDerecha,
+  IconoComida, IconoAnimales, IconoRefranes, IconoTramites, IconoSorpresa,
+} from '../iconos'
+
+const ICONOS_TEMA = {
+  comida: <IconoComida />,
+  animales: <IconoAnimales />,
+  refranes: <IconoRefranes />,
+  tramites: <IconoTramites />,
+  sorpresa: <IconoSorpresa />,
+}
 
 export default function Crucigrama({ acompanante, narracion, alVolver }) {
   const a = useAcompanante(acompanante || 'rosa')
@@ -127,7 +138,9 @@ export default function Crucigrama({ acompanante, narracion, alVolver }) {
         <p className="bajada">{t.bajada}</p>
         <div className="acciones fila temas-crucigrama">
           {[...TEMAS, 'sorpresa'].map((id) => (
-            <button key={id} className="pildora pildora-grande" onClick={() => empezar(id)}>{t.temas[id]}</button>
+            <button key={id} className="pildora pildora-grande" onClick={() => empezar(id)}>
+              {ICONOS_TEMA[id]} {t.temas[id]}
+            </button>
           ))}
         </div>
       </>
