@@ -9,7 +9,7 @@ Para todos es una web donde una persona **escribe, pega o dicta** el texto de un
 | | |
 |---|---|
 | **Demo en línea** | https://para-todos.amplify.app/ |
-| **Video (máx. 5 min)** | _PENDIENTE: enlace del video_ |
+| **Video (máx. 5 min)** | https://youtu.be/HfZoA3H6WWE |
 | **Repositorio** | https://github.com/marinalili6814-web/para-todos |
 
 ![Pantalla de inicio](docs/capturas/inicio.png)
@@ -73,7 +73,7 @@ Todo es **serverless**: no hay servidores que prender ni apagar, y se paga solo 
 flowchart LR
     U([Persona<br/>celular o compu<br/>voz del navegador])
     subgraph AWS["Nube de AWS"]
-      AMP[AWS Amplify Hosting<br/>web React + Vite<br/>desde GitHub]
+      AMP[AWS Amplify Hosting<br/>web React + Vite<br/>subida manual]
       APIGW[Amazon API Gateway<br/>HTTP API + CORS]
       LEX[AWS Lambda<br/>explicar<br/>POST /explicar<br/>POST /preguntar]
       LLO[AWS Lambda<br/>logros<br/>GET y POST /logros]
@@ -100,7 +100,7 @@ flowchart LR
 
 | Servicio | Para qué lo usamos |
 |---|---|
-| **AWS Amplify Hosting** | Publica la web React desde la rama `main` de GitHub. Cada `push` vuelve a publicar. |
+| **AWS Amplify Hosting** | Publica la web React (build de Vite subido a mano a Amplify Hosting), con su dominio para-todos.amplify.app y HTTPS. |
 | **Amazon API Gateway** (HTTP API) | La puerta HTTPS de la app. Recibe el JSON del navegador y llama a la Lambda que corresponde. CORS solo para el dominio de Amplify y `localhost`. |
 | **AWS Lambda** `explicar` | Atiende `POST /explicar` y `POST /preguntar`. Revisa el texto, arma el prompt del acompañante elegido, llama a Bedrock y devuelve un JSON con resumen, datos clave y pasos. Si la IA no responde en JSON válido, reintenta una vez. |
 | **Amazon Bedrock** (Claude Sonnet 4.6) | La IA generativa que entiende el texto y lo explica con la personalidad de la Tía Rosa o Don Lucho. El prompt le prohíbe inventar datos que no están en el texto. |

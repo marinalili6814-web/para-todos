@@ -25,3 +25,13 @@ dist-ssr
 
 # Claves y URLs locales (no se suben)
 .env
+
+# Video del hackathon (se sube a YouTube, no al repo)
+video/
+referencias/
+
+# Materiales con que se hizo el video (no son parte de la app)
+films/
+_revision/
+GUION-VIDEO.md
+PROMPTS-OPUSCAR.md
