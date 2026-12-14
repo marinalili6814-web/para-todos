@@ -8,7 +8,7 @@ Para todos es una web donde una persona **escribe, pega o dicta** el texto de un
 
 | | |
 |---|---|
-| **Demo en línea** | _PENDIENTE: enlace de AWS Amplify_ |
+| **Demo en línea** | https://para-todos.amplify.app/ |
 | **Video (máx. 5 min)** | _PENDIENTE: enlace del video_ |
 | **Repositorio** | https://github.com/marinalili6814-web/para-todos |
 
@@ -75,10 +75,10 @@ flowchart LR
     subgraph AWS["Nube de AWS"]
       AMP[AWS Amplify Hosting<br/>web React + Vite<br/>desde GitHub]
       APIGW[Amazon API Gateway<br/>HTTP API + CORS]
-      LEX[AWS Lambda<br/>explicar<br/>POST /explicar]
+      LEX[AWS Lambda<br/>explicar<br/>POST /explicar<br/>POST /preguntar]
       LLO[AWS Lambda<br/>logros<br/>GET y POST /logros]
-      BR[Amazon Bedrock<br/>modelo Claude<br/>prompt del acompañante]
-      DDB[(Amazon DynamoDB<br/>tabla Logros)]
+      BR[Amazon Bedrock<br/>Claude Sonnet 4.6<br/>prompt del acompañante]
+      DDB[(Amazon DynamoDB<br/>tabla paratodos-logros)]
       POL[Amazon Polly<br/>voz natural<br/>opcional]
       CW[Amazon CloudWatch<br/>logs]
       BUD[AWS Budgets<br/>alerta de gasto]
@@ -102,17 +102,19 @@ flowchart LR
 |---|---|
 | **AWS Amplify Hosting** | Publica la web React desde la rama `main` de GitHub. Cada `push` vuelve a publicar. |
 | **Amazon API Gateway** (HTTP API) | La puerta HTTPS de la app. Recibe el JSON del navegador y llama a la Lambda que corresponde. CORS solo para el dominio de Amplify y `localhost`. |
-| **AWS Lambda** `explicar` | Revisa el texto, arma el prompt del acompañante elegido, llama a Bedrock y devuelve un JSON con resumen, datos clave y pasos. Si la IA no responde en JSON válido, reintenta una vez. |
-| **Amazon Bedrock** (Claude) | La IA generativa que entiende el texto y lo explica con la personalidad de la Tía Rosa o Don Lucho. El prompt le prohíbe inventar datos que no están en el texto. |
+| **AWS Lambda** `explicar` | Atiende `POST /explicar` y `POST /preguntar`. Revisa el texto, arma el prompt del acompañante elegido, llama a Bedrock y devuelve un JSON con resumen, datos clave y pasos. Si la IA no responde en JSON válido, reintenta una vez. |
+| **Amazon Bedrock** (Claude Sonnet 4.6) | La IA generativa que entiende el texto y lo explica con la personalidad de la Tía Rosa o Don Lucho. El prompt le prohíbe inventar datos que no están en el texto. |
 | **AWS Lambda** `logros` | Guarda un logro (`POST`) y devuelve los últimos 30 (`GET`). |
-| **Amazon DynamoDB** | Tabla `Logros`, en modo bajo demanda. Guarda solo el logro, el primer nombre (opcional), el acompañante y la fecha. |
+| **Amazon DynamoDB** | Tabla `paratodos-logros`, en modo bajo demanda. Guarda solo el logro, el primer nombre (opcional), el acompañante y la fecha. |
 | **Amazon CloudWatch** | Logs de las Lambdas para revisar errores. |
 | **AWS IAM** | Roles con permisos mínimos: cada Lambda solo puede hacer lo que necesita. |
 | **AWS Budgets** | Presupuesto con alerta para que el gasto no se pase. |
-| **AWS Lambda** `crucigrama` (opcional) | Pide a Bedrock palabras y pistas nuevas para el crucigrama y las guarda en DynamoDB (tabla `Crucigramas`) para reusarlas. |
-| **Amazon Polly** (opcional) | Voz neural más natural: Tía Rosa con voz de mujer (Lupe, Mia, Joanna, Camila) y Don Lucho con voz de hombre (Pedro, Andrés, Matthew, Thiago). |
+| **AWS Lambda** `crucigrama` (planeado) | Pide a Bedrock palabras y pistas nuevas para el crucigrama y las guarda en DynamoDB (tabla `Crucigramas`) para reusarlas. |
+| **Amazon Polly** (planeado) | Voz neural más natural: Tía Rosa con voz de mujer (Lupe, Mia, Joanna, Camila) y Don Lucho con voz de hombre (Pedro, Andrés, Matthew, Thiago). |
 
-> _PENDIENTE: completar con lo que quede realmente desplegado (región, modelo exacto de Bedrock, nombre de las funciones y capturas de la consola)._
+> **Desplegado en la región `us-east-2` (Ohio)** con AWS CDK (Python). Modelo de Bedrock: **Claude Sonnet 4.6**. Las filas marcadas como *planeado* todavía no existen en AWS: la app ya está lista para usarlas y mientras tanto usa crucigramas de respaldo y la voz del navegador.
+>
+> Detalle del backend (código, despliegue con CDK y permisos): [backend/README.md](backend/README.md).
 
 ### Estado
 
@@ -120,9 +122,10 @@ flowchart LR
 |---|---|
 | Frontend completo (todas las pantallas, voz, accesibilidad) | Listo |
 | Funciona sin AWS con datos de ejemplo | Listo |
-| Lambda `explicar` + Bedrock + API Gateway | _PENDIENTE_ |
-| DynamoDB + Lambda `logros` | _PENDIENTE_ |
-| Publicación en Amplify | _PENDIENTE_ |
+| Lambda `explicar` (explicar y preguntar) + Bedrock + API Gateway | Listo |
+| DynamoDB (`paratodos-logros`) + Lambda `logros` | Listo |
+| Publicación en Amplify | Listo |
+| Crucigrama con Bedrock y voces de Polly | Planeado |
 
 ---
 
@@ -187,7 +190,7 @@ Abre http://localhost:5173 en Chrome.
 **Con AWS:** crea un archivo `.env` en la raíz del proyecto con la URL de API Gateway y vuelve a correr `npm run dev`:
 
 ```bash
-VITE_API_URL=https://xxxxxxxx.execute-api.us-east-1.amazonaws.com
+VITE_API_URL=https://xxxxxxxx.execute-api.us-east-2.amazonaws.com
 # opcional: voces de Amazon Polly (necesita la ruta POST /voz)
 VITE_VOZ_POLLY=si
 ```
@@ -202,7 +205,8 @@ Otros comandos: `npm run build` (versión para publicar) y `npm run lint` (revis
 
 - **Frontend**: React 19 + Vite, CSS propio (sin librerías de componentes), letras Fredoka, Lora y Caveat.
 - **Voz**: Web Speech API del navegador.
-- **Backend**: AWS Lambda, Amazon API Gateway, Amazon Bedrock, Amazon DynamoDB.
+- **Backend**: Python 3.12 en AWS Lambda, Amazon API Gateway, Amazon Bedrock (Claude Sonnet 4.6), Amazon DynamoDB.
+- **Infraestructura como código**: AWS CDK (Python).
 - **Publicación**: AWS Amplify Hosting.
 - **Ilustraciones**: personajes de [Open Peeps](https://www.openpeeps.com/) (licencia CC0); dibujitos e íconos hechos a mano en SVG.
 
