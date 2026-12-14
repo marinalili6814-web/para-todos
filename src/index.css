@@ -35,7 +35,8 @@ body {
 .contenido { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px 24px 48px; }
 
 .barra { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1100px; width: 100%; margin: 0 auto; }
-.marca { font-family: var(--letra-titulo); font-weight: 700; font-size: 1.3em; color: var(--tinta-cafe); }
+.marca { font-family: var(--letra-titulo); font-weight: 700; font-size: 1.3em; color: var(--tinta-cafe); display: inline-flex; align-items: center; gap: 8px; }
+.marca-logo { height: 2.5em; margin: -6px 0; width: auto; transform: rotate(-4deg); }
 
 /* ===== Títulos y textos ===== */
 .titulo-grande {

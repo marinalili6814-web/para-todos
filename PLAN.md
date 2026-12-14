@@ -345,19 +345,19 @@ Un crucigrama cortito para relajarse, desde el inicio o desde el muro. **Ya func
 
 **Prioridad 1 · Sin esto no hay demo con IA**
 - [ ] 1. Cuenta AWS, **presupuesto de USD 5 con alertas** (AWS Budgets) y región con Bedrock (ej. `us-east-1`).
-- [ ] 2. **Bedrock:** activar el acceso al modelo (Claude; si la cuenta nueva no lo da, plan B Amazon Nova Lite) y probar el prompt en el playground con 3 textos reales (planilla de luz, mensaje del banco, receta médica).
+- [x] ~~2. **Bedrock:** activar el acceso al modelo (Claude; si la cuenta nueva no lo da, plan B Amazon Nova Lite) y probar el prompt en el playground con 3 textos reales (planilla de luz, mensaje del banco, receta médica).~~ (ya responde desde la Lambda)
   - "Eres {Tía Rosa / Don Lucho}… explicas trámites a personas mayores o con poca experiencia… lenguaje muy sencillo… sin juicio… **nunca inventes datos que no estén en el texto**… si el texto no se entiende devuelve `NO_ENTIENDO`… responde SOLO con JSON con esta forma: (sección 6.1)"
   - Tía Rosa: cariñosa, dice "mijita/mijito". Don Lucho: calmado y práctico, dice "vamos con calma".
   - No dar consejos médicos o legales más allá del texto; si es algo urgente, recomendar llamar al número que aparezca.
-- [ ] 3. **Lambda `explicar` + `POST /explicar`** (sección 6.1): valida el texto (10 a 4000 caracteres), llama a Bedrock (API `Converse`), revisa que la respuesta sea JSON (si no, reintenta una vez) y la devuelve. Timeout 30 s.
-- [ ] 4. **API Gateway (HTTP API)** con **CORS** para `http://localhost:5173` y el dominio de Amplify. Pasarle a Marina la URL para `VITE_API_URL`.
-- [ ] 5. **Probar juntos** con la URL real: el recorrido completo de punta a punta.
+- [x] ~~3. **Lambda `explicar` + `POST /explicar`** (sección 6.1): valida el texto (10 a 4000 caracteres), llama a Bedrock (API `Converse`), revisa que la respuesta sea JSON (si no, reintenta una vez) y la devuelve. Timeout 30 s.~~ (probado el 13 dic: responde bien con un texto real)
+- [x] ~~4. **API Gateway (HTTP API)** con **CORS** para `http://localhost:5173` y el dominio de Amplify. Pasarle a Marina la URL para `VITE_API_URL`.~~ (URL en us-east-2, CORS bien)
+- [ ] 5. **Probar juntos** con la URL real: el recorrido completo de punta a punta. (falta: si la persona describe su problema con sus palabras, hoy responde NO_ENTIENDO; ver mensaje para Alex)
 
 **Prioridad 2 · Completa la experiencia**
-- [ ] 6. **Lambda `preguntar` + `POST /preguntar`** (sección 6.4): responde dudas sobre un paso, máximo 3 frases, solo con lo que dice el texto.
-- [ ] 7. **Tabla DynamoDB `Logros`** (clave `id`, bajo demanda) + **Lambda `logros`** con `POST /logros` y `GET /logros` (secciones 6.2 y 6.3).
+- [x] ~~6. **Lambda `preguntar` + `POST /preguntar`** (sección 6.4): responde dudas sobre un paso, máximo 3 frases, solo con lo que dice el texto.~~ (probado: responde bien)
+- [ ] 7. **Tabla DynamoDB `Logros`** (clave `id`, bajo demanda) + **Lambda `logros`** con `POST /logros` y `GET /logros` (secciones 6.2 y 6.3). (GET /logros ya responde; falta probar guardar uno desde la app)
 - [ ] 8. **Amplify Hosting:** publicar desde el repo (rama `main`) con la variable `VITE_API_URL`. Pasar el enlace para el README y la entrega.
-- [ ] 9. **Idiomas en el prompt** (sección 6.6): leer `idioma` (`es`, `en`, `pt`, `qu`, `nah`, `yua`) y responder en ese idioma con las mismas claves del JSON.
+- [x] ~~9. **Idiomas en el prompt** (sección 6.6): leer `idioma` (`es`, `en`, `pt`, `qu`, `nah`, `yua`) y responder en ese idioma con las mismas claves del JSON.~~ (probado en inglés)
 
 **Prioridad 3 · Extras que suman en "uso de AWS"**
 - [ ] 10. **Amazon Polly** (sección 6.7): Lambda `voz` + `POST /voz`, voz de mujer para Tía Rosa y de hombre para Don Lucho. Luego `VITE_VOZ_POLLY=si`.

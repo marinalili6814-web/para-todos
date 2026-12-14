@@ -17,6 +17,7 @@ import { hayVoz, callar, usarIdiomaDeVoz, usarAcompananteDeVoz } from './voz'
 import { idiomaInicial, infoIdioma } from './idiomas'
 import { IdiomaContext, textosPara } from './idioma'
 import ManoCursor from './ManoCursor'
+import logoManos from './assets/logo-manos.svg'
 
 function App() {
   // Tamaño de letra (A– / A+): se recuerda aunque se cierre la página
@@ -129,7 +130,10 @@ function App() {
     <IdiomaContext.Provider value={idioma}>
     <div className="pagina" style={{ fontSize: NIVELES_LETRA[nivel] }}>
       <header className={tutorial ? 'barra encima' : 'barra'}>
-        <span className="marca">para todos</span>
+        <span className="marca">
+          <img className="marca-logo" src={logoManos} alt="" aria-hidden="true" />
+          para todos
+        </span>
         <div className="barra-botones">
           <SelectorIdioma id="control-idioma" idioma={idioma} alCambiar={cambiarIdioma} />
           {hayVoz() && (
