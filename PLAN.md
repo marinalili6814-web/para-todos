@@ -344,19 +344,19 @@ Un crucigrama cortito para relajarse, desde el inicio o desde el muro. **Ya func
 **Lista completa de lo que hace Alex, en orden de prioridad.** Lo de arriba es lo que tiene que estar sí o sí; lo de abajo suma puntos si da tiempo. El frontend ya está listo para todo: solo hay que poner las URLs en el `.env` (sección 6.5) y nada más se cambia.
 
 **Prioridad 1 · Sin esto no hay demo con IA**
-- [ ] 1. Cuenta AWS, **presupuesto de USD 5 con alertas** (AWS Budgets) y región con Bedrock (ej. `us-east-1`).
+- [x] ~~1. Cuenta AWS, **presupuesto de USD 5 con alertas** (AWS Budgets) y región con Bedrock (ej. `us-east-1`).~~ (Budgets USD 5; región `us-east-2`)
 - [x] ~~2. **Bedrock:** activar el acceso al modelo (Claude; si la cuenta nueva no lo da, plan B Amazon Nova Lite) y probar el prompt en el playground con 3 textos reales (planilla de luz, mensaje del banco, receta médica).~~ (ya responde desde la Lambda)
   - "Eres {Tía Rosa / Don Lucho}… explicas trámites a personas mayores o con poca experiencia… lenguaje muy sencillo… sin juicio… **nunca inventes datos que no estén en el texto**… si el texto no se entiende devuelve `NO_ENTIENDO`… responde SOLO con JSON con esta forma: (sección 6.1)"
   - Tía Rosa: cariñosa, dice "mijita/mijito". Don Lucho: calmado y práctico, dice "vamos con calma".
   - No dar consejos médicos o legales más allá del texto; si es algo urgente, recomendar llamar al número que aparezca.
 - [x] ~~3. **Lambda `explicar` + `POST /explicar`** (sección 6.1): valida el texto (10 a 4000 caracteres), llama a Bedrock (API `Converse`), revisa que la respuesta sea JSON (si no, reintenta una vez) y la devuelve. Timeout 30 s.~~ (probado el 13 dic: responde bien con un texto real)
 - [x] ~~4. **API Gateway (HTTP API)** con **CORS** para `http://localhost:5173` y el dominio de Amplify. Pasarle a Marina la URL para `VITE_API_URL`.~~ (URL en us-east-2, CORS bien)
-- [ ] 5. **Probar juntos** con la URL real: el recorrido completo de punta a punta. (falta: si la persona describe su problema con sus palabras, hoy responde NO_ENTIENDO; ver mensaje para Alex)
+- [x] ~~5. **Probar juntos** con la URL real: el recorrido completo de punta a punta.~~ (el prompt ya acepta que la persona cuente su problema con sus palabras)
 
 **Prioridad 2 · Completa la experiencia**
 - [x] ~~6. **Lambda `preguntar` + `POST /preguntar`** (sección 6.4): responde dudas sobre un paso, máximo 3 frases, solo con lo que dice el texto.~~ (probado: responde bien)
-- [ ] 7. **Tabla DynamoDB `Logros`** (clave `id`, bajo demanda) + **Lambda `logros`** con `POST /logros` y `GET /logros` (secciones 6.2 y 6.3). (GET /logros ya responde; falta probar guardar uno desde la app)
-- [ ] 8. **Amplify Hosting:** publicar desde el repo (rama `main`) con la variable `VITE_API_URL`. Pasar el enlace para el README y la entrega.
+- [x] ~~7. **Tabla DynamoDB `Logros`** (clave `id`, bajo demanda) + **Lambda `logros`** con `POST /logros` y `GET /logros` (secciones 6.2 y 6.3).~~ (tabla `paratodos-logros`; el muro en línea ya muestra logros guardados desde la app)
+- [x] ~~8. **Amplify Hosting:** publicar desde el repo (rama `main`) con la variable `VITE_API_URL`. Pasar el enlace para el README y la entrega.~~ (https://para-todos.amplify.app/)
 - [x] ~~9. **Idiomas en el prompt** (sección 6.6): leer `idioma` (`es`, `en`, `pt`, `qu`, `nah`, `yua`) y responder en ese idioma con las mismas claves del JSON.~~ (probado en inglés)
 
 **Prioridad 3 · Extras que suman en "uso de AWS"**
@@ -364,10 +364,10 @@ Un crucigrama cortito para relajarse, desde el inicio o desde el muro. **Ya func
 - [ ] 11. **Crucigramas con IA** (sección 6.8): Lambda `crucigrama` + `POST /crucigrama`, Bedrock inventa palabras y pistas; guardar en DynamoDB (tabla `Crucigramas`) para reusar.
 
 **Prioridad 4 · Para el README, el video y la entrega (antes del lunes 14, 23:59 UTC-6)**
-- [ ] 12. Pasarle a Marina: región, **modelo exacto** de Bedrock, nombres de las Lambdas, enlace de Amplify y **capturas de la consola** (Lambda, API Gateway, DynamoDB, Bedrock, Budgets). Van en los `_PENDIENTE_` del README.
-- [ ] 13. Revisar que el diagrama de arquitectura del README coincida con lo desplegado.
+- [x] ~~12. Pasarle a Marina: región, **modelo exacto** de Bedrock, nombres de las Lambdas, enlace de Amplify y **capturas de la consola** (Lambda, API Gateway, DynamoDB, Bedrock, Budgets). Van en los `_PENDIENTE_` del README.~~ (datos ya en el README; las capturas de la consola son opcionales y pueden ir en `docs/capturas` o mostrarse en el video)
+- [x] ~~13. Revisar que el diagrama de arquitectura del README coincida con lo desplegado.~~ (también hay diagrama en `backend/README.md`)
 - [ ] 14. En el video, explicar 1 minuto cómo usamos AWS (es el 35 % de la nota).
-- [ ] 15. Seguridad mínima: roles IAM con solo los permisos necesarios (`bedrock:InvokeModel`, `dynamodb:PutItem/Query/Scan`, `polly:SynthesizeSpeech`), sin llaves en el código, y `.env` fuera del repo.
+- [x] ~~15. Seguridad mínima: roles IAM con solo los permisos necesarios (`bedrock:InvokeModel`, `dynamodb:PutItem/Query/Scan`, `polly:SynthesizeSpeech`), sin llaves en el código, y `.env` fuera del repo.~~ (más estricto: sin `Scan`, límite de peticiones y contador diario; ver `backend/README.md`)
 
 ---
 
@@ -426,8 +426,9 @@ git push
 - [ ] Una persona que no conoce la app pega o dicta un texto real y llega hasta "¡Lo lograste!" sin ayuda
 - [ ] Funciona en el celular y con letra grande (A+)
 - [x] ~~Los errores se muestran con un mensaje amable~~
-- [ ] La web está publicada (Amplify) o, como mínimo, ~~corre local con datos de ejemplo~~ (lo local ya funciona; falta Amplify)
-- [x] ~~El README explica qué es, cómo correrlo y qué servicios de AWS usa~~ (faltan los `_PENDIENTE_` de AWS)
+- [x] ~~La web está publicada (Amplify)~~ (https://para-todos.amplify.app/, conectada a AWS)
+- [x] ~~El README explica qué es, cómo correrlo y qué servicios de AWS usa~~ (solo falta el enlace del video)
+- [x] ~~El código del backend está en el repo (`backend/`, con AWS CDK)~~
 - [ ] Hay un video de la demo de respaldo
 
 ---
